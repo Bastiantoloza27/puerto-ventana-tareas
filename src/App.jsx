@@ -19,7 +19,6 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
 import Usuarios from '@/pages/Usuarios';
-import Configuracion from '@/pages/Configuracion';
 import Inicio from '@/pages/Inicio';
 import Vigilantes from '@/pages/Vigilantes';
 import Coordinacion from '@/pages/Coordinacion';
@@ -67,7 +66,6 @@ const AuthenticatedApp = () => {
           <Route path="/reportes" element={<Reportes />} />
           <Route path="/catalogo" element={<Catalogo />} />
           <Route path="/usuarios" element={<Usuarios />} />
-          <Route path="/configuracion" element={<Configuracion />} />
           <Route path="/vigilantes" element={<Vigilantes />} />
           <Route path="/coordinacion" element={<Coordinacion />} />
           <Route path="/incidentes" element={<Incidentes />} />

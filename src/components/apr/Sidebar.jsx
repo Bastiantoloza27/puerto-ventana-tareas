@@ -46,7 +46,7 @@ export default function Sidebar({ turnoBadge, novBadge, progBadge }) {
       </>}
       <Label>TRAZABILIDAD</Label>
       <Item to="/reportes" label="Reportes" />
-      {isAdmin && <><Label>ADMINISTRACIÓN</Label><Item to="/configuracion" label="Configuración inicial" /><Item to="/usuarios" label="Usuarios y perfiles" /></>}
+      {isAdmin && <><Label>ADMINISTRACIÓN</Label><Item to="/usuarios" label="Usuarios y perfiles" /></>}
       </>}
       {realAdmin && perfil === "jefatura" && (
         <button onClick={() => setViewAs("asesor")} className="mt-3 mx-2.5 inline-flex items-center gap-1.5 text-xs text-[#9cc0f0] hover:text-white">
