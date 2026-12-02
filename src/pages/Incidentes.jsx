@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Plus, ShieldAlert } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import useLista from "@/hooks/useLista";
+import useEnVivo from "@/hooks/useEnVivo";
 import { card } from "@/lib/apr";
 import { btnP } from "@/lib/coord";
 import IncidenteForm from "@/components/inc/IncidenteForm";
@@ -14,6 +15,8 @@ export default function Incidentes() {
   const [nuevo, setNuevo] = useState(false);
   const [sel, setSel] = useState(null);
   const lista = useLista("ReporteIncidente", { created_by_id: user?.id }, { sort: "-created_date", limit: 100, enabled: !!user?.id });
+  // El estado que deja Coordinación aparece sin recargar la página.
+  useEnVivo("ReporteIncidente", lista.refresh);
   const abierto = sel && lista.items.find((r) => r.id === sel);
   return (
     <div className="flex flex-col gap-4 max-w-4xl">

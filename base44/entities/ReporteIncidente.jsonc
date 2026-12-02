@@ -3,7 +3,8 @@
   "type": "object",
   "properties": {
     "folio": {
-      "type": "string"
+      "type": "string",
+      "description": "Folio \u00fanico emitido por el servidor"
     },
     "fecha": {
       "type": "string",
@@ -155,6 +156,10 @@
     "reportante_email": {
       "type": "string"
     },
+    "idempotencia": {
+      "type": "string",
+      "description": "Clave \u00fanica del env\u00edo: impide reportes duplicados por reintentos"
+    },
     "estado": {
       "type": "string",
       "enum": [
@@ -173,21 +178,55 @@
     },
     "gestiones": {
       "type": "array",
-      "description": "Gestiones del P-011 realizadas por Coordinaci\u00f3n",
+      "description": "Gestiones del P-011 registradas por Coordinaci\u00f3n, con su historial",
       "items": {
         "type": "object",
         "properties": {
           "clave": {
             "type": "string"
           },
-          "fecha": {
+          "estado": {
+            "type": "string",
+            "enum": [
+              "pendiente",
+              "cumplida",
+              "no_aplica"
+            ],
+            "enumColors": [
+              "yellow",
+              "green",
+              "gray"
+            ]
+          },
+          "aplica": {
+            "type": "boolean"
+          },
+          "responsable": {
             "type": "string"
           },
-          "hora": {
+          "responsable_email": {
             "type": "string"
           },
-          "autor": {
+          "fecha_efectiva": {
+            "type": "string",
+            "format": "date"
+          },
+          "hora_efectiva": {
             "type": "string"
+          },
+          "registrado_en": {
+            "type": "string",
+            "description": "Momento en que qued\u00f3 registrado en la plataforma"
+          },
+          "observaciones": {
+            "type": "string"
+          },
+          "historial": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
           }
         }
       }
@@ -212,6 +251,33 @@
           "estado": {
             "type": "string"
           }
+        }
+      }
+    },
+    "anulado": {
+      "type": "boolean",
+      "description": "Reporte anulado: se conserva completo, con su motivo e historial"
+    },
+    "anulacion": {
+      "type": "object",
+      "properties": {
+        "motivo": {
+          "type": "string"
+        },
+        "usuario": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "fecha": {
+          "type": "string"
+        },
+        "hora": {
+          "type": "string"
+        },
+        "registrado_en": {
+          "type": "string"
         }
       }
     },
@@ -265,18 +331,9 @@
       ]
     },
     "update": {
-      "$or": [
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        {
-          "user_condition": {
-            "data.coordinador": true
-          }
-        }
-      ]
+      "user_condition": {
+        "role": "admin"
+      }
     },
     "delete": {
       "user_condition": {

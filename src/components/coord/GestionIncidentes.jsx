@@ -2,25 +2,44 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import useLista from "@/hooks/useLista";
+import useEnVivo from "@/hooks/useEnVivo";
 import { card } from "@/lib/apr";
 import { ESTADOS_INC } from "@/lib/incidentes";
 import IncidenteCard from "@/components/inc/IncidenteCard";
 import IncidenteDetalle from "@/components/inc/IncidenteDetalle";
 
-// Gestión de Incidentes: Coordinación revisa los reportes recibidos y deja el seguimiento.
+// Gestión de Incidentes: los reportes llegan y se actualizan en vivo, sin recargar.
 export default function GestionIncidentes() {
   const [filtro, setFiltro] = useState("abiertos");
   const [sel, setSel] = useState(null);
-  const query = filtro === "abiertos" ? { estado: { $ne: "cerrado" } } : filtro === "todos" ? {} : { estado: filtro };
+  const query = filtro === "abiertos"
+    ? { anulado: { $ne: true }, estado: { $ne: "cerrado" } }
+    : filtro === "anulados" ? { anulado: true }
+    : filtro === "todos" ? {}
+    : { anulado: { $ne: true }, estado: filtro };
   const lista = useLista("ReporteIncidente", query, { sort: "-created_date", limit: 100 });
+  useEnVivo("ReporteIncidente", lista.refresh);
+
   const conteo = useQuery({
     queryKey: ["coord", "ReporteIncidente", "conteo"],
-    queryFn: async () => Object.fromEntries((await base44.entities.ReporteIncidente.aggregate({ groupBy: "estado" })).rows.map((x) => [x.estado, x.count])),
-  }).data || {};
-  const total = Object.values(conteo).reduce((a, b) => a + b, 0);
-  const abiertos = total - (conteo.cerrado || 0);
+    queryFn: async () => {
+      const [ag, anulados] = await Promise.all([
+        base44.entities.ReporteIncidente.aggregate({ groupBy: "estado" }),
+        base44.entities.ReporteIncidente.count({ anulado: true }),
+      ]);
+      return { estados: Object.fromEntries(ag.rows.map((x) => [x.estado, x.count])), anulados };
+    },
+  }).data || { estados: {}, anulados: 0 };
+
+  const total = Object.values(conteo.estados).reduce((a, b) => a + b, 0);
+  const abiertos = total - (conteo.estados.cerrado || 0) - (conteo.anulados || 0);
   const abierto = sel && lista.items.find((r) => r.id === sel);
-  const filtros = [["abiertos", "Abiertos", abiertos], ...Object.entries(ESTADOS_INC).map(([k, [l]]) => [k, l, conteo[k] || 0]), ["todos", "Todos", total]];
+  const filtros = [
+    ["abiertos", "Abiertos", abiertos],
+    ...Object.entries(ESTADOS_INC).map(([k, [l]]) => [k, l, conteo.estados[k] || 0]),
+    ["anulados", "Anulados", conteo.anulados || 0],
+    ["todos", "Todos", total],
+  ];
   return (
     <div className="flex flex-col gap-4 max-w-4xl">
       <div className="overflow-x-auto"><div className="inline-flex gap-1.5">

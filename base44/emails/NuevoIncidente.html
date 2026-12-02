@@ -1,0 +1,57 @@
+<mjml>
+  <mj-head>
+    <mj-title>Nuevo reporte de incidente {{folio}}</mj-title>
+    <mj-preview>{{tipo}} reportado en {{lugar}}</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" />
+      <mj-text color="#0a0a0a" font-size="15px" line-height="1.6" padding="0" />
+      <mj-button background-color="#2a64b8" color="#ffffff" border-radius="6px" font-weight="600" inner-padding="13px 26px" align="left" />
+      <mj-class name="h" font-family="Newsreader, Georgia, serif" font-weight="500" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#ffffff" width="600px">
+    <mj-section background-color="#2a64b8" padding="20px 36px">
+      <mj-column>
+        <mj-image src="https://media.base44.com/images/public/6acfba2bbe6123d4e500ba2b/1501f8158_logo.png" alt="Puerto Ventana Tareas" width="42px" align="left" padding="0 0 8px 0" />
+        <mj-text color="#ffffff" font-size="13px" font-weight="600" letter-spacing="1px" padding="0">PUERTO VENTANA TAREAS</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#ffffff" padding="36px 36px 8px">
+      <mj-column>
+        <mj-text mj-class="h" font-size="30px" line-height="1.15" padding="0 0 6px 0">Nuevo reporte de incidente</mj-text>
+        <mj-text color="#5b6b80" font-size="15px" padding="0">Se recibió un reporte que requiere revisión de Coordinación.</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#f5f8fc" padding="24px 36px">
+      <mj-column>
+        <mj-text color="#5b6b80" font-size="11px" letter-spacing="1px" padding="0 0 4px 0">FOLIO</mj-text>
+        <mj-text font-size="17px" font-weight="600" padding="0 0 14px 0">{{folio}}</mj-text>
+        <mj-text color="#5b6b80" font-size="11px" letter-spacing="1px" padding="0 0 4px 0">TIPO REPORTADO</mj-text>
+        <mj-text font-size="16px" padding="0 0 14px 0">{{tipo}}</mj-text>
+        <mj-text color="#5b6b80" font-size="11px" letter-spacing="1px" padding="0 0 4px 0">CUÁNDO Y DÓNDE</mj-text>
+        <mj-text font-size="15px" padding="0 0 14px 0">{{fecha}} {{hora}} · {{lugar}}</mj-text>
+        <mj-text color="#5b6b80" font-size="11px" letter-spacing="1px" padding="0 0 4px 0">DESCRIPCIÓN</mj-text>
+        <mj-text font-size="15px" padding="0 0 14px 0">{{descripcion}}</mj-text>
+        <mj-text color="#5b6b80" font-size="11px" letter-spacing="1px" padding="0 0 4px 0">REPORTA</mj-text>
+        <mj-text font-size="15px" padding="0">{{reportante}}</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#ffffff" padding="20px 36px 4px">
+      <mj-column>
+        <mj-text color="#9b3b2e" font-size="14px" font-weight="600" padding="0 0 8px 0">{{alerta}}</mj-text>
+        <mj-text color="#5b6b80" font-size="13px" padding="0 0 18px 0">Este correo avisa que el reporte llegó. Las notificaciones a Capitanía de Puerto, Inspección del Trabajo o SEREMI se realizan por los canales del procedimiento y se registran en la plataforma.</mj-text>
+        <mj-button href="https://pvsatareas.cl/incidentes">Abrir Gestión de Incidentes</mj-button>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#ffffff" padding="28px 36px 36px">
+      <mj-column>
+        <mj-divider border-color="#e5e7eb" padding="0 0 16px 0" />
+        <mj-text color="#5b6b80" font-size="12px" padding="0">Puerto Ventana Tareas · Aviso automático de reportes de incidente.</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

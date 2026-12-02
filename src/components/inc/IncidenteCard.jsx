@@ -11,6 +11,7 @@ export default function IncidenteCard({ r, onOpen, gestor }) {
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-mono text-xs text-[#2a64b8]">{r.folio}</span>
           <span className={"text-[11px] px-2 py-0.5 rounded-full " + cls}>{est}</span>
+          {r.anulado && <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#f6e4e0] text-[#9b3b2e]">Anulado</span>}
           {r.alto_potencial && <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#f6e4e0] text-[#9b3b2e]">Alto potencial</span>}
           {gestor && requiereInvestigacion(r) && <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#eef1f1] text-[#3c4849] inline-flex items-center gap-1"><Search className="w-3 h-3" />Requiere investigación</span>}
         </div>

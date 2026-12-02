@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { Loader2, Send } from "lucide-react";
 import { base44 } from "@/api/base44Client";
-import { useAuth } from "@/lib/AuthContext";
 import { card, LUG, turnoActual } from "@/lib/apr";
 import { inp, btnP, btnS } from "@/lib/coord";
 import { attempt } from "@/lib/safe";
-import { ahora, nuevoFolio } from "@/lib/incidentes";
+import { ahora } from "@/lib/incidentes";
 import { Campo } from "@/components/inc/Opciones";
 import ClasificacionFields from "@/components/inc/ClasificacionFields";
 import PersonasFields from "@/components/inc/PersonasFields";
@@ -19,7 +18,8 @@ const Seccion = ({ n, titulo, children }) => (
 );
 
 export default function IncidenteForm({ onClose, onSaved }) {
-  const { user } = useAuth();
+  // Clave fija del envío: si la conexión falla y se reintenta, no se duplica el reporte.
+  const [clave] = useState(() => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`));
   const [f, setF] = useState({ ...ahora(), evidencias: [], criterios_grave: [] });
   const [busy, setBusy] = useState(false);
   const set = (p) => setF((x) => ({ ...x, ...p }));
@@ -28,14 +28,12 @@ export default function IncidenteForm({ onClose, onSaved }) {
     .concat(f.alto_potencial == null ? ["alto potencial"] : [], f.jurisdiccion_maritima == null ? ["muelle"] : []);
   const enviar = async () => {
     setBusy(true);
-    const t = ahora();
-    const ok = await attempt(() => base44.entities.ReporteIncidente.create({
-      ...f, folio: nuevoFolio(), turno: turnoActual().turno, estado: "recibido",
-      reportante: user?.full_name || "", reportante_email: (user?.email || "").toLowerCase(),
-      seguimiento: [{ ...t, texto: "Reporte enviado", autor: user?.full_name || "", estado: "recibido" }],
-    }), "Reporte enviado a Coordinación", "No se pudo enviar el reporte");
+    const res = await attempt(
+      () => base44.functions.invoke("crearReporteIncidente", { ...f, idempotencia: clave, turno: turnoActual().turno }),
+      "Reporte enviado a Coordinación", "No se pudo enviar el reporte"
+    );
     setBusy(false);
-    if (ok) { onSaved(); onClose(); }
+    if (res) { onSaved(); onClose(); }
   };
   return (
     <div className={card + " p-4 md:p-6 flex flex-col gap-4"}>
