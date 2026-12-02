@@ -1,0 +1,101 @@
+{
+  "name": "DeclaracionInvestigacion",
+  "type": "object",
+  "properties": {
+    "expediente_id": {
+      "type": "string"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "testigo",
+        "afectado"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow"
+      ]
+    },
+    "nombre": {
+      "type": "string",
+      "description": "Nombre completo del declarante"
+    },
+    "datos": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Campos del R1: antecedentes del declarante, descripci\u00f3n y declaraci\u00f3n"
+    },
+    "adjuntos": {
+      "type": "array",
+      "description": "Declaraci\u00f3n original firmada, escaneada (archivos privados)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "uri": {
+            "type": "string"
+          },
+          "is_img": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "fecha": {
+      "type": "string",
+      "format": "date",
+      "description": "Fecha de registro en la plataforma"
+    },
+    "registrada_por": {
+      "type": "string"
+    },
+    "registrada_email": {
+      "type": "string"
+    },
+    "anulada": {
+      "type": "boolean"
+    },
+    "anulacion": {
+      "type": "object",
+      "properties": {
+        "motivo": {
+          "type": "string"
+        },
+        "usuario": {
+          "type": "string"
+        },
+        "fecha": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "required": [
+    "expediente_id",
+    "nombre"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "collaborator_role": "editor"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "collaborator_role": "editor"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "collaborator_role": "editor"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "collaborator_role": "editor"
+      }
+    }
+  }
+}

@@ -24,6 +24,7 @@ import Vigilantes from '@/pages/Vigilantes';
 import Coordinacion from '@/pages/Coordinacion';
 import Incidentes from '@/pages/Incidentes';
 import Mfa from '@/pages/Mfa';
+import Investigacion from '@/pages/Investigacion';
 // Add page imports here
 
 const AuthenticatedApp = () => {
@@ -69,6 +70,7 @@ const AuthenticatedApp = () => {
           <Route path="/vigilantes" element={<Vigilantes />} />
           <Route path="/coordinacion" element={<Coordinacion />} />
           <Route path="/incidentes" element={<Incidentes />} />
+          <Route path="/investigacion" element={<Investigacion />} />
         </Route>
       </Route>
       <Route path="*" element={<PageNotFound />} />

@@ -1,0 +1,52 @@
+{
+  "name": "AuditoriaInvestigacion",
+  "type": "object",
+  "properties": {
+    "expediente_id": {
+      "type": "string"
+    },
+    "accion": {
+      "type": "string"
+    },
+    "detalle": {
+      "type": "string",
+      "description": "Qu\u00e9 cambi\u00f3, sin copiar el contenido sensible"
+    },
+    "usuario": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "fecha": {
+      "type": "string",
+      "description": "Momento del cambio (ISO)"
+    }
+  },
+  "required": [
+    "expediente_id",
+    "accion"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "collaborator_role": "editor"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "collaborator_role": "editor"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "collaborator_role": "editor"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "collaborator_role": "editor"
+      }
+    }
+  }
+}

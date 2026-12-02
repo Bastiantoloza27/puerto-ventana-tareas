@@ -1,0 +1,136 @@
+{
+  "name": "ExpedienteInvestigacion",
+  "type": "object",
+  "properties": {
+    "incidente_id": {
+      "type": "string",
+      "description": "Identificador permanente del ReporteIncidente original"
+    },
+    "incidente_folio": {
+      "type": "string"
+    },
+    "folio": {
+      "type": "string",
+      "description": "Folio del expediente de investigaci\u00f3n"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "en_curso",
+        "en_revision",
+        "cerrado"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green"
+      ],
+      "default": "en_curso"
+    },
+    "versiones": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Versiones del procedimiento y formularios con que se abri\u00f3 el expediente"
+    },
+    "responsable": {
+      "type": "string",
+      "description": "Quien inici\u00f3 la investigaci\u00f3n"
+    },
+    "responsable_email": {
+      "type": "string"
+    },
+    "equipo": {
+      "type": "array",
+      "description": "Equipo responsable de la investigaci\u00f3n (R2)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string"
+          },
+          "cargo": {
+            "type": "string"
+          },
+          "rol": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "equipo_emails": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Correos con acceso al expediente"
+    },
+    "antecedentes": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "R2: datos del trabajador accidentado y del accidente"
+    },
+    "observacion": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "R2: cuadro de observaci\u00f3n"
+    },
+    "recoleccion": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "R3: formulario de recolecci\u00f3n de informaci\u00f3n"
+    },
+    "evidencias": {
+      "type": "array",
+      "description": "Levantamiento fotogr\u00e1fico (archivos privados)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "uri": {
+            "type": "string"
+          },
+          "is_img": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "secciones_listas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Secciones que el equipo marc\u00f3 como completas"
+    }
+  },
+  "required": [
+    "incidente_id"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "collaborator_role": "editor"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "collaborator_role": "editor"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "collaborator_role": "editor"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "collaborator_role": "editor"
+      }
+    }
+  }
+}

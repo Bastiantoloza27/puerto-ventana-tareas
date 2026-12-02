@@ -1,0 +1,61 @@
+{
+  "name": "HabilitacionModulo",
+  "type": "object",
+  "properties": {
+    "clave": {
+      "type": "string",
+      "description": "Identificador del m\u00f3dulo comercial, por ejemplo incident_investigation_enabled"
+    },
+    "modo": {
+      "type": "string",
+      "enum": [
+        "desactivado",
+        "pruebas",
+        "activado"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "green"
+      ],
+      "default": "desactivado",
+      "description": "desactivado = bloqueado para todos; pruebas = solo los correos de probadores; activado = disponible seg\u00fan permisos"
+    },
+    "probadores": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Correos que pueden usar el m\u00f3dulo mientras est\u00e1 en modo pruebas"
+    },
+    "nota": {
+      "type": "string",
+      "description": "Motivo y fecha del \u00faltimo cambio de habilitaci\u00f3n"
+    }
+  },
+  "required": [
+    "clave"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "collaborator_role": "editor"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "collaborator_role": "editor"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "collaborator_role": "editor"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "collaborator_role": "editor"
+      }
+    }
+  }
+}

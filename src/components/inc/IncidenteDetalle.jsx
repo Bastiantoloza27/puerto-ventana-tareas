@@ -5,6 +5,7 @@ import DetalleDatos from "@/components/inc/DetalleDatos";
 import Seguimiento from "@/components/inc/Seguimiento";
 import GestionPanel from "@/components/inc/GestionPanel";
 import AnularReporte from "@/components/inc/AnularReporte";
+import BotonInvestigacion from "@/components/inc/BotonInvestigacion";
 
 const Titulo = ({ children }) => <span className="font-mono text-[10.5px] tracking-[.12em] text-[#2a64b8]">{children}</span>;
 
@@ -22,9 +23,7 @@ export default function IncidenteDetalle({ r, gestor, onClose, onSaved }) {
           </DialogTitle>
         </DialogHeader>
         <div className="text-xs text-[#6b7778] font-mono break-all">Expediente: {r.id}</div>
-        {gestor && requiereInvestigacion(r) && (
-          <div className="rounded-lg bg-[#eef1f1] border border-[#d8dfdf] p-3 text-sm text-[#3c4849]">Según el P-011 este incidente debe analizarse e investigarse (CTP, STP o alto potencial). La apertura de la investigación se habilitará en una próxima etapa.</div>
-        )}
+        {gestor && requiereInvestigacion(r) && !r.anulado && <BotonInvestigacion r={r} />}
         <div className="flex flex-col gap-5">
           <section className="flex flex-col gap-3"><Titulo>REPORTE</Titulo><DetalleDatos r={r} /></section>
           {gestor && (
