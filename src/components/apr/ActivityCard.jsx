@@ -62,7 +62,9 @@ export default function ActivityCard({ a, e, dot, editable, onSet, analisisReq }
         <div className="flex flex-col gap-2 p-3 rounded-lg bg-[#f4f7fc]">
           <ControlChips value={e.controles} editable={editable && !busy} onChange={(controles) => act({ controles }, null)} />
           {(editable ? analisisReq : true) && (
-            <AnalisisTarea e={e} editable={editable && !busy} requerido={analisisReq} onChange={(patch) => act(patch, null)} />
+            <div className="mt-2 pt-3.5 border-t border-[#d7e1f0]">
+              <AnalisisTarea e={e} editable={editable && !busy} requerido={analisisReq} onChange={(patch) => act(patch, null)} />
+            </div>
           )}
           {evid}
           <textarea value={obs} onChange={(ev) => setObs(ev.target.value)} {...obsProps} disabled={!editable} placeholder="Observación (obligatoria si no adjuntas foto)" rows={2} className="w-full text-base md:text-[13px] px-3 py-2.5 md:py-2 rounded-md border border-[#cdd4d4] bg-white resize-y focus:outline-none focus:border-[#2a64b8]" />
