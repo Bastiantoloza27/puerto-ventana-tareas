@@ -8,6 +8,7 @@ import NotPublished from "@/components/apr/NotPublished";
 import FaenasPanel from "@/components/apr/FaenasPanel";
 import ExtraForm from "@/components/apr/ExtraForm";
 import { now, actsDelPlan } from "@/lib/apr";
+import { analisisRequerido } from "@/lib/analisis";
 import { dotacionDe } from "@/lib/faenaMatch";
 import { saveExec, addExtraExec, addLog, bumpMin } from "@/lib/aprActions";
 import { attempt } from "@/lib/safe";
@@ -79,7 +80,7 @@ export default function MiTurno() {
                   <span className="flex items-baseline gap-2"><span className="text-base font-semibold">{title}</span><span className="font-mono text-[13px] text-[#6b7778]">{it.length}</span></span>
                   <span className="text-[13px] text-[#6b7778]">{sub}</span>
                 </div>
-                {it.map((a) => <ActivityCard key={a.id} a={a} e={E[a.id]} dot={dotOf(a)} editable={editable} onSet={onSet(a)} />)}
+                {it.map((a) => <ActivityCard key={a.id} a={a} e={E[a.id]} dot={dotOf(a)} editable={editable} analisisReq={analisisRequerido(plan)} onSet={onSet(a)} />)}
               </div>
             );
           })}

@@ -3,13 +3,14 @@ import { card, MOT } from "@/lib/apr";
 import EvidenceList from "@/components/apr/EvidenceList";
 import ControlChips from "@/components/apr/ControlChips";
 import PersonasInput from "@/components/apr/PersonasInput";
+import AnalisisTarea from "@/components/apr/AnalisisTarea";
 
 const CHIP = {
   ok: ["#e4ecf8", "#1d4a8c", "#3b82d0"], no: ["#f6e4e0", "#9b3b2e", "#b9574a"],
   na: ["#eef1f1", "#5b6667", "#b8c1c2"], none: ["#fbf3dc", "#7a5d0e", "#e3c77a"],
 };
 
-export default function ActivityCard({ a, e, dot, editable, onSet }) {
+export default function ActivityCard({ a, e, dot, editable, onSet, analisisReq }) {
   const st = e?.estado;
   const [obs, setObs] = useState(e?.observaciones || "");
   const [busy, setBusy] = useState(false);
@@ -60,6 +61,9 @@ export default function ActivityCard({ a, e, dot, editable, onSet }) {
       {st === "ok" && (
         <div className="flex flex-col gap-2 p-3 rounded-lg bg-[#f4f7fc]">
           <ControlChips value={e.controles} editable={editable && !busy} onChange={(controles) => act({ controles }, null)} />
+          {(editable ? analisisReq : true) && (
+            <AnalisisTarea e={e} editable={editable && !busy} requerido={analisisReq} onChange={(patch) => act(patch, null)} />
+          )}
           {evid}
           <textarea value={obs} onChange={(ev) => setObs(ev.target.value)} {...obsProps} disabled={!editable} placeholder="Observación (obligatoria si no adjuntas foto)" rows={2} className="w-full text-base md:text-[13px] px-3 py-2.5 md:py-2 rounded-md border border-[#cdd4d4] bg-white resize-y focus:outline-none focus:border-[#2a64b8]" />
           {aviso}

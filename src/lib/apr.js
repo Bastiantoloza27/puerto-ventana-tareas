@@ -1,4 +1,5 @@
 import { format } from "date-fns";
+import { analisisPendientes, analisisRequerido } from "@/lib/analisis";
 
 export const LOGO = "https://raw.githubusercontent.com/Bastiantoloza27/Puerto-Ventana-Tareas-Diarias-Muestra./main/handoff_programa_apr/assets/pvsa-logo.png";
 export const SH = {
@@ -62,12 +63,13 @@ export function kpi(plan, execs, catalog) {
     const st = e?.estado;
     const sinMotivo = st === "no" && !e.motivo;
     const sinRespaldo = (st === "ok" || st === "no") && !respaldoOk(e);
+    const faltaAnalisis = st === "ok" && analisisRequerido(plan) && analisisPendientes(e).length > 0;
     if (st === "ok") c.ok++;
     else if (st === "no") { c.no++; if (e.motivo) c.motivos[e.motivo] = (c.motivos[e.motivo] || 0) + 1; }
     else if (st === "na") c.na++;
-    if (!st || sinMotivo || sinRespaldo) {
+    if (!st || sinMotivo || sinRespaldo || faltaAnalisis) {
       if (!st) c.pend++;
-      c.pendList.push(a.proceso + " · " + a.sitio + (sinMotivo ? " (falta motivo)" : sinRespaldo ? " (falta foto u observación)" : ""));
+      c.pendList.push(a.proceso + " · " + a.sitio + (sinMotivo ? " (falta motivo)" : sinRespaldo ? " (falta foto u observación)" : " (falta análisis de tarea)"));
     }
   });
   c.pct = c.prog - c.na > 0 ? Math.round((c.ok / (c.prog - c.na)) * 100) : 0;

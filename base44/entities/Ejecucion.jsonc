@@ -49,6 +49,22 @@
       },
       "description": "M\u00ednimos del mes realizados en esta actividad"
     },
+    "permiso_trabajo": {
+      "type": "string",
+      "description": "An\u00e1lisis de tarea \u00b7 permiso de trabajo: aplica | no_aplica. Campo ausente = sin registro (ejecuciones anteriores al 03-12-2026)."
+    },
+    "permiso_validado": {
+      "type": "string",
+      "description": "An\u00e1lisis de tarea \u00b7 permiso de trabajo correctamente validado: si | no. Vac\u00edo = no aplica el permiso o sin registro."
+    },
+    "art": {
+      "type": "string",
+      "description": "An\u00e1lisis de tarea \u00b7 ART (An\u00e1lisis de Riesgo en Tarea): aplica | no_aplica. Campo ausente = sin registro."
+    },
+    "bloqueo": {
+      "type": "string",
+      "description": "An\u00e1lisis de tarea \u00b7 bloqueo: aplica | no_aplica. Campo ausente = sin registro."
+    },
     "evidencias": {
       "type": "array",
       "items": {

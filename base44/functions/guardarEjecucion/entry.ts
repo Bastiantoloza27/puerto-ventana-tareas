@@ -2,8 +2,12 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 import { esAsesorDelTurno } from '../../shared/team.ts';
 
 // Campos que el asesor puede registrar: resultado, respaldo y datos de ejecución. La planificación queda para Jefatura.
-const CAMPOS = ['estado', 'motivo', 'observaciones', 'personas', 'controles', 'evidencias', 'hora'];
+const CAMPOS = ['estado', 'motivo', 'observaciones', 'personas', 'controles', 'evidencias', 'hora', 'permiso_trabajo', 'permiso_validado', 'art', 'bloqueo'];
 const ESTADOS = ['ok', 'no', 'na'];
+// Análisis de tarea: «aplica» y «no_aplica» son respuestas; el campo ausente significa sin registro (ejecuciones anteriores).
+const APLICA = ['aplica', 'no_aplica'];
+const APLICA_CAMPOS = ['permiso_trabajo', 'art', 'bloqueo'];
+const SI_NO = ['si', 'no'];
 const txt = (v, n) => String(v ?? '').slice(0, n);
 
 function limpiar(patch) {
@@ -17,6 +21,13 @@ function limpiar(patch) {
   if ('controles' in out) out.controles = (Array.isArray(out.controles) ? out.controles : []).slice(0, 10).map((c) => txt(c, 40));
   if ('evidencias' in out) out.evidencias = (Array.isArray(out.evidencias) ? out.evidencias : []).slice(0, 30)
     .map((e) => ({ name: txt(e?.name, 200), uri: txt(e?.uri, 500), is_img: !!e?.is_img }));
+  for (const k of APLICA_CAMPOS) {
+    if (!(k in out) || out[k] == null || out[k] === '') continue;
+    if (!APLICA.includes(out[k])) return null;
+  }
+  if ('permiso_validado' in out && out.permiso_validado != null && out.permiso_validado !== '' && !SI_NO.includes(out.permiso_validado)) return null;
+  // Si el permiso no aplica, la validación deja de tener sentido y se limpia.
+  if (out.permiso_trabajo === 'no_aplica') out.permiso_validado = '';
   return out;
 }
 
