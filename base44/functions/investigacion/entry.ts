@@ -3,7 +3,7 @@ import { txt, fechaLocal, moduloHabilitado, limpiarDatos, limpiarArchivos, requi
 
 // Investigación de Incidentes: única puerta de entrada a los expedientes.
 // Cada llamada revisa primero la habilitación comercial y después el permiso de la persona.
-const BLOQUEO = 'Funcionalidad pendiente de habilitación institucional';
+const BLOQUEO = 'En implementación';
 const SECCIONES = {
   antecedentes: 'Antecedentes generales',
   observacion: 'Cuadro de observación',

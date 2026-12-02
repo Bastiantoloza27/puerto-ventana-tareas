@@ -1,7 +1,7 @@
 // Investigación de Incidentes (P-011-SGI v12, formularios R1 y R2 y recolección de información).
 import { base44 } from "@/api/base44Client";
 
-export const BLOQUEO = "Funcionalidad pendiente de habilitación institucional";
+export const BLOQUEO = "En implementación";
 
 // Toda lectura y escritura del expediente pasa por el servidor.
 export const inv = async (accion, body = {}) => (await base44.functions.invoke("investigacion", { accion, ...body })).data;

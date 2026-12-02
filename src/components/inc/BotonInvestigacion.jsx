@@ -24,12 +24,12 @@ export default function BotonInvestigacion({ r }) {
       <div className="flex-1 min-w-[220px] text-sm text-[#3c4849]">
         Según el P-011 este incidente debe analizarse e investigarse (CTP, STP o alto potencial).
         {e?.habilitado && exp && !exp.acceso && <span className="block text-xs mt-1">Investigación {exp.folio} en curso. No integras su equipo investigador.</span>}
-        {!q.isLoading && !e?.habilitado && <span className="block text-xs mt-1 text-[#5b6b80]">{BLOQUEO}</span>}
+        {!q.isLoading && !e?.habilitado && <span className="inline-flex items-center gap-1 mt-1 text-[11px] font-mono uppercase tracking-[.1em] text-[#5b6b80]"><Lock className="w-3 h-3" /> {BLOQUEO}</span>}
       </div>
       {q.isLoading && <Loader2 className="w-4 h-4 animate-spin text-[#5b6b80]" />}
       {!q.isLoading && !e?.habilitado && (
         <button disabled title={BLOQUEO} className="px-4 py-2.5 rounded-md bg-white border border-[#cdd4d4] text-sm font-medium text-[#6b7778] inline-flex items-center gap-1.5 cursor-not-allowed">
-          <Lock className="w-4 h-4" /> Comenzar investigación
+          <Lock className="w-4 h-4" /> {BLOQUEO}
         </button>
       )}
       {e?.habilitado && exp?.acceso && <button onClick={() => nav(`/investigacion?id=${exp.id}`)} className={btnP}><FolderOpen className="w-4 h-4" /> Abrir expediente</button>}
