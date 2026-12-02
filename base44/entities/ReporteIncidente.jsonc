@@ -1,0 +1,287 @@
+{
+  "name": "ReporteIncidente",
+  "type": "object",
+  "properties": {
+    "folio": {
+      "type": "string"
+    },
+    "fecha": {
+      "type": "string",
+      "format": "date",
+      "description": "Fecha en que ocurri\u00f3 el incidente"
+    },
+    "hora": {
+      "type": "string",
+      "description": "Hora aproximada del evento"
+    },
+    "turno": {
+      "type": "string"
+    },
+    "lugar": {
+      "type": "string"
+    },
+    "proceso": {
+      "type": "string",
+      "description": "Proceso que se estaba ejecutando"
+    },
+    "descripcion": {
+      "type": "string"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "cuasi",
+        "stp",
+        "ctp",
+        "grave",
+        "fatal",
+        "trayecto",
+        "danio",
+        "ambiental",
+        "falla"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red",
+        "red",
+        "red",
+        "gray",
+        "blue",
+        "green",
+        "purple"
+      ],
+      "description": "Clasificaci\u00f3n preliminar de quien reporta"
+    },
+    "tipo_confirmado": {
+      "type": "string",
+      "enum": [
+        "cuasi",
+        "stp",
+        "ctp",
+        "grave",
+        "fatal",
+        "trayecto",
+        "danio",
+        "ambiental",
+        "falla"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red",
+        "red",
+        "red",
+        "gray",
+        "blue",
+        "green",
+        "purple"
+      ],
+      "description": "Clasificaci\u00f3n confirmada por Coordinaci\u00f3n"
+    },
+    "alto_potencial": {
+      "type": "boolean"
+    },
+    "jurisdiccion_maritima": {
+      "type": "boolean",
+      "description": "Ocurri\u00f3 en el muelle (jurisdicci\u00f3n de la Autoridad Mar\u00edtima)"
+    },
+    "criterios_grave": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "afectados_tipo": {
+      "type": "string",
+      "enum": [
+        "pvsa",
+        "contratista",
+        "visita",
+        "ninguno"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "yellow",
+        "gray"
+      ]
+    },
+    "empresa": {
+      "type": "string"
+    },
+    "supervisor": {
+      "type": "string"
+    },
+    "involucrados": {
+      "type": "string"
+    },
+    "atencion_medica": {
+      "type": "string",
+      "enum": [
+        "no",
+        "primeros_auxilios",
+        "traslado"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ]
+    },
+    "acciones_inmediatas": {
+      "type": "string"
+    },
+    "evidencias": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "uri": {
+            "type": "string"
+          },
+          "is_img": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "reportante": {
+      "type": "string"
+    },
+    "reportante_email": {
+      "type": "string"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "recibido",
+        "en_revision",
+        "en_seguimiento",
+        "cerrado"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "purple",
+        "green"
+      ],
+      "default": "recibido"
+    },
+    "gestiones": {
+      "type": "array",
+      "description": "Gestiones del P-011 realizadas por Coordinaci\u00f3n",
+      "items": {
+        "type": "object",
+        "properties": {
+          "clave": {
+            "type": "string"
+          },
+          "fecha": {
+            "type": "string"
+          },
+          "hora": {
+            "type": "string"
+          },
+          "autor": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "seguimiento": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fecha": {
+            "type": "string"
+          },
+          "hora": {
+            "type": "string"
+          },
+          "texto": {
+            "type": "string"
+          },
+          "autor": {
+            "type": "string"
+          },
+          "estado": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cerrado_fecha": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "fecha",
+    "hora",
+    "lugar",
+    "descripcion",
+    "tipo"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "data.perfil": "asesor"
+          }
+        },
+        {
+          "user_condition": {
+            "data.coordinador": true
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "data.coordinador": true
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "data.coordinador": true
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

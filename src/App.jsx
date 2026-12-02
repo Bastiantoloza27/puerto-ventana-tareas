@@ -23,6 +23,8 @@ import Configuracion from '@/pages/Configuracion';
 import Inicio from '@/pages/Inicio';
 import Vigilantes from '@/pages/Vigilantes';
 import Coordinacion from '@/pages/Coordinacion';
+import Incidentes from '@/pages/Incidentes';
+import Mfa from '@/pages/Mfa';
 // Add page imports here
 
 const AuthenticatedApp = () => {
@@ -55,6 +57,7 @@ const AuthenticatedApp = () => {
       <Route path="/register" element={<Register />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
+      <Route path="/mfa" element={<Mfa />} />
       <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
         <Route element={<AppLayout />}>
           <Route path="/" element={<Inicio />} />
@@ -67,6 +70,7 @@ const AuthenticatedApp = () => {
           <Route path="/configuracion" element={<Configuracion />} />
           <Route path="/vigilantes" element={<Vigilantes />} />
           <Route path="/coordinacion" element={<Coordinacion />} />
+          <Route path="/incidentes" element={<Incidentes />} />
         </Route>
       </Route>
       <Route path="*" element={<PageNotFound />} />

@@ -36,6 +36,7 @@ export default function Sidebar({ turnoBadge, novBadge, progBadge }) {
       <Label>TURNO</Label>
       <Item to="/turno" label="Mi turno" badge={turnoBadge} />
       <Item to="/cierre" label="Novedades y cierre" badge={novBadge} />
+      <Item to="/incidentes" label="Reporte de incidente" />
       {perfil !== "asesor" && <>
         <Label>PLANIFICACIÓN</Label>
         <Item to="/programacion" label="Programación" badge={progBadge || null} amber />

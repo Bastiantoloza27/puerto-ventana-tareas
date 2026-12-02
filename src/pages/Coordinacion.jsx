@@ -9,8 +9,9 @@ import ActasPanel from "@/components/coord/ActasPanel";
 import DocumentosPanel from "@/components/coord/DocumentosPanel";
 import TurnosAsesores from "@/components/coord/TurnosAsesores";
 import AsignarTareas from "@/components/coord/AsignarTareas";
+import GestionIncidentes from "@/components/coord/GestionIncidentes";
 
-const COORD = [["dia", "Mi día"], ["cal", "Calendario"], ["tareas", "Tareas"], ["actas", "Reuniones y actas"], ["docs", "Documentos"], ["turnos", "Turnos asesores"]];
+const COORD = [["dia", "Mi día"], ["cal", "Calendario"], ["tareas", "Tareas"], ["incidentes", "Gestión de Incidentes"], ["actas", "Reuniones y actas"], ["docs", "Documentos"], ["turnos", "Turnos asesores"]];
 
 export default function Coordinacion() {
   const { user } = useAuth();
@@ -33,6 +34,7 @@ export default function Coordinacion() {
         {actual === "dia" && <MiDia user={user} day={day} go={setTab} />}
         {actual === "cal" && <Calendario user={user} />}
         {actual === "tareas" && <TareasCoord user={user} />}
+        {actual === "incidentes" && <GestionIncidentes />}
         {actual === "actas" && <ActasPanel user={user} />}
         {actual === "docs" && <DocumentosPanel user={user} />}
         {actual === "turnos" && <div className="max-w-xl"><TurnosAsesores day={day} /></div>}
