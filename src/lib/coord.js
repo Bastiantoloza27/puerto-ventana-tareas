@@ -18,6 +18,12 @@ export const EST_T = {
 export const PRIO = { alta: ["Prioridad alta", "text-[#9b2c1f]"], media: ["Prioridad media", "text-[#7a5d0e]"], baja: ["Prioridad baja", "text-[#4b5b70]"] };
 export const CATS_DOC = ["SGI", "Presupuesto", "Compras", "Facturas", "Capacitación", "Seguridad ISPS", "Otro"];
 
+// Bitácora: las notas de estos coordinadores solo las ven ellos y Jefatura.
+export const LECTORES_PRIVADOS = ["andres.burgos@pvsa.cl", "joel.arenas@pvsa.cl"];
+export const notaPrivada = (email) => LECTORES_PRIVADOS.includes(String(email || "").toLowerCase());
+// Equipo de coordinación: ve las notas del día que no son reservadas.
+export const COORDINADORES = [...LECTORES_PRIVADOS, "cesar.velasquez@pvsa.cl", "ariel.burgos@pvsa.cl"];
+
 export const inp = "w-full rounded-md border border-[#cdd4d4] px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-[#2a64b8] transition-colors";
 export const btnP = "px-4 py-2.5 rounded-md bg-[#2a64b8] hover:bg-[#16386a] text-white text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50";
 export const btnS = "px-3 py-2 rounded-md text-sm border border-[#cdd4d4] hover:border-[#2a64b8] bg-white text-[#1c2526] inline-flex items-center gap-1.5 transition-colors";

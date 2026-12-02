@@ -11,6 +11,25 @@
     },
     "texto": {
       "type": "string"
+    },
+    "autor": {
+      "type": "string",
+      "description": "Nombre de quien escribi\u00f3 la nota"
+    },
+    "autor_email": {
+      "type": "string",
+      "description": "Correo de quien escribi\u00f3 la nota"
+    },
+    "privada": {
+      "type": "boolean",
+      "description": "Nota reservada: solo la ve su autor, Jefatura y los correos listados en lectores"
+    },
+    "lectores": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Correos autorizados a leer una nota reservada, adem\u00e1s de su autor y Jefatura"
     }
   },
   "required": [
@@ -41,6 +60,23 @@
           "user_condition": {
             "role": "admin"
           }
+        },
+        {
+          "data.lectores": "{{user.email}}"
+        },
+        {
+          "$and": [
+            {
+              "data.privada": {
+                "$ne": true
+              }
+            },
+            {
+              "user_condition": {
+                "data.coordinador": true
+              }
+            }
+          ]
         }
       ]
     },

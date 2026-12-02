@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { Pencil } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import useLista from "@/hooks/useLista";
 import { card, today } from "@/lib/apr";
@@ -8,9 +10,11 @@ import BitacoraDia from "@/components/coord/BitacoraDia";
 import TurnosAsesores from "@/components/coord/TurnosAsesores";
 import MiDiaHero from "@/components/coord/MiDiaHero";
 import MiniCalendario from "@/components/coord/MiniCalendario";
+import EventoDialog from "@/components/coord/EventoDialog";
 
 export default function MiDia({ user, day, go }) {
   const hoy = today();
+  const [dlg, setDlg] = useState(null);
   const evs = useLista("EventoCoordinador", { created_by_id: user.id, fecha: hoy }, { sort: "hora_inicio", limit: 50 });
   const tareas = useLista("TareaCoordinador", { asignado_email: user.email.toLowerCase(), estado: { $ne: "completada" } }, { sort: "fecha_limite", limit: 100 });
   const venc = tareas.items.filter((t) => t.fecha_limite && t.fecha_limite < hoy).length;
@@ -25,12 +29,13 @@ export default function MiDia({ user, day, go }) {
             <div className="flex justify-between items-center"><span className="font-heading text-lg">Agenda de hoy</span><button onClick={() => go("cal")} className="text-sm text-[#2a64b8] hover:underline">Ver calendario</button></div>
             {!evs.items.length && <span className="text-sm text-[#6b7778]">No tienes actividades agendadas hoy.</span>}
             {evs.items.map((e) => (
-              <label key={e.id} className="flex items-center gap-3 rounded-md px-2 py-2 hover:bg-[#f5f8fc] cursor-pointer">
-                <input type="checkbox" checked={e.estado === "completado"} onChange={() => toggle(e)} className="w-4 h-4 accent-[#2a64b8]" />
+              <div key={e.id} className="flex items-center gap-3 rounded-md px-2 py-2 hover:bg-[#f5f8fc]">
+                <input type="checkbox" checked={e.estado === "completado"} onChange={() => toggle(e)} aria-label={`Marcar ${e.titulo}`} className="w-4 h-4 accent-[#2a64b8]" />
                 <span className="font-mono text-xs text-[#5b6b80] w-[84px]">{rango(e)}</span>
-                <span className={"text-sm flex-1 " + (e.estado === "completado" ? "line-through text-[#6b7778]" : "")}>{e.titulo}{e.lugar ? <span className="text-xs text-[#5b6b80]"> · {e.lugar}</span> : null}</span>
-                <span className={"w-2.5 h-2.5 rounded-full " + tipoCls(e.tipo)} />
-              </label>
+                <span className={"text-sm flex-1 min-w-0 " + (e.estado === "completado" ? "line-through text-[#6b7778]" : "")}>{e.titulo}{e.lugar ? <span className="text-xs text-[#5b6b80]"> · {e.lugar}</span> : null}</span>
+                <span className={"w-2.5 h-2.5 rounded-full flex-none " + tipoCls(e.tipo)} />
+                <button onClick={() => setDlg(e)} aria-label={`Editar ${e.titulo}`} className="opacity-60 hover:opacity-100"><Pencil className="w-3.5 h-3.5 text-[#16386a]" /></button>
+              </div>
             ))}
           </div>
           <div className={card + " p-4 flex flex-col gap-2.5"}>
@@ -52,6 +57,7 @@ export default function MiDia({ user, day, go }) {
           <TurnosAsesores day={day} />
         </div>
       </div>
+      {dlg && <EventoDialog fecha={dlg.fecha} ev={dlg} eventos={evs.items.filter((x) => x.fecha === dlg.fecha)} onClose={() => setDlg(null)} onSaved={evs.refresh} />}
     </div>
   );
 }
