@@ -26,6 +26,7 @@ import Incidentes from '@/pages/Incidentes';
 import Mfa from '@/pages/Mfa';
 import Investigacion from '@/pages/Investigacion';
 import Fiscalizacion from '@/pages/Fiscalizacion';
+import ChequeoEquipos from '@/pages/ChequeoEquipos';
 // Add page imports here
 
 const AuthenticatedApp = () => {
@@ -73,6 +74,7 @@ const AuthenticatedApp = () => {
           <Route path="/incidentes" element={<Incidentes />} />
           <Route path="/investigacion" element={<Investigacion />} />
           <Route path="/fiscalizacion" element={<Fiscalizacion />} />
+          <Route path="/chequeo-equipos" element={<ChequeoEquipos />} />
         </Route>
       </Route>
       <Route path="*" element={<PageNotFound />} />

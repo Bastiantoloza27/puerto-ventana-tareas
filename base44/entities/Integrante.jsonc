@@ -16,12 +16,14 @@
       "enum": [
         "jefatura",
         "asesor",
-        "vigilante"
+        "vigilante",
+        "inspector"
       ],
       "enumColors": [
         "purple",
         "blue",
-        "green"
+        "green",
+        "yellow"
       ]
     }
   },

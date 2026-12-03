@@ -1,0 +1,64 @@
+{
+  "name": "UnidadEmergencia",
+  "type": "object",
+  "properties": {
+    "nombre": {
+      "type": "string",
+      "description": "Nombre de la unidad de emergencia, por ejemplo Dodge RAM"
+    },
+    "tipo": {
+      "type": "string",
+      "description": "Tipo de unidad (carro, camioneta, etc.)"
+    },
+    "orden": {
+      "type": "number"
+    },
+    "activa": {
+      "type": "boolean",
+      "default": true
+    },
+    "items": {
+      "type": "array",
+      "description": "Lista de chequeo de la unidad: ubicaci\u00f3n, material y cantidad requerida",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ubicacion": {
+            "type": "string"
+          },
+          "material": {
+            "type": "string"
+          },
+          "requerida": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "nombre"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

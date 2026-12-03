@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
+import { txt, json, norm, fechaOk, cargarRegistro, esPropio } from '../../shared/registros.ts';
 
 // Fiscalización de Contratistas (R2-D-004-PR): única puerta de entrada a los registros y sus fotos.
 // Asesores ven y editan solo lo suyo; Coordinación y Jefatura ven todo y hacen seguimiento.
@@ -9,11 +10,6 @@ const OPC_COND = ['adecuado', 'deficiente'];
 const TEXTOS = ['trabajo', 'empresa', 'lugar', 'permiso_trabajo', 'ito', 'supervisor', 'apr'];
 const OBLIG = [['fecha', 'Fecha'], ['hora', 'Hora'], ['trabajo', 'Trabajo'], ['empresa', 'Empresa Contratista'], ['lugar', 'Lugar / Faena'], ['permiso_trabajo', 'N° Permiso Trabajo'], ['ito', 'Nombre ITO PVSA'], ['supervisor', 'Nombre Supervisor'], ['apr', 'Nombre APR'], ['resultado', 'Resultado'], ['equipo', 'Equipo Fiscalizador']];
 
-const txt = (v, n) => String(v ?? '').trim().slice(0, n);
-const json = (d, status = 200) => Response.json(d, { status });
-const no404 = (e) => (e.status === 404 ? null : Promise.reject(e));
-const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-const fechaOk = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : '');
 
 function tabla(lista, items, opciones) {
   const entrada = Array.isArray(lista) ? lista : [];
@@ -67,11 +63,8 @@ export default async function (req) {
     const F = base44.asServiceRole.entities.Fiscalizacion;
     const mail = String(user.email || '').toLowerCase();
     const panel = admin || !!user.coordinador;
-    const propio = (f) => String(f.fiscalizador_email || '').toLowerCase() === mail;
-    const cargar = async () => {
-      const id = txt(body.id, 60);
-      return id ? await F.get(id).catch(no404) : null;
-    };
+    const propio = (f) => esPropio(f, 'fiscalizador_email', mail);
+    const cargar = () => cargarRegistro(F, body.id);
 
     if (accion === 'listar') {
       const q = {};

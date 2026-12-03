@@ -1,0 +1,158 @@
+{
+  "name": "ChequeoEquipo",
+  "type": "object",
+  "properties": {
+    "folio": {
+      "type": "string"
+    },
+    "unidad_id": {
+      "type": "string"
+    },
+    "unidad": {
+      "type": "string",
+      "description": "Nombre de la unidad al momento del chequeo"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "borrador",
+        "finalizada"
+      ],
+      "enumColors": [
+        "yellow",
+        "green"
+      ],
+      "default": "borrador"
+    },
+    "fecha": {
+      "type": "string",
+      "format": "date"
+    },
+    "hora": {
+      "type": "string"
+    },
+    "turno": {
+      "type": "string",
+      "enum": [
+        "T1",
+        "T2",
+        "T3"
+      ]
+    },
+    "responsable": {
+      "type": "string"
+    },
+    "kilometraje": {
+      "type": "number"
+    },
+    "items": {
+      "type": "array",
+      "description": "Materiales chequeados: ok | faltante | danado | revisar (vac\u00edo = sin chequear)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ubicacion": {
+            "type": "string"
+          },
+          "material": {
+            "type": "string"
+          },
+          "requerida": {
+            "type": "number"
+          },
+          "presente": {
+            "type": "number"
+          },
+          "estado": {
+            "type": "string"
+          },
+          "obs": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "resumen": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Totales calculados: total, ok, faltante, danado, revisar, sin_chequear, incompletos"
+    },
+    "observaciones": {
+      "type": "string"
+    },
+    "firma_responsable": {
+      "type": "string"
+    },
+    "visto_bueno": {
+      "type": "string"
+    },
+    "evidencias": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "uri": {
+            "type": "string"
+          },
+          "is_img": {
+            "type": "boolean"
+          },
+          "nota": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "inspector": {
+      "type": "string"
+    },
+    "inspector_email": {
+      "type": "string"
+    },
+    "finalizada_en": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "unidad_id",
+    "fecha",
+    "inspector_email"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.inspector_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "data.coordinador": true
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

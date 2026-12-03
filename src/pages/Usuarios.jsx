@@ -6,7 +6,7 @@ import { useAuth } from "@/lib/AuthContext";
 import EquipoRegistrado from "@/components/apr/EquipoRegistrado";
 import { attempt } from "@/lib/safe";
 
-const PERFILES = [["jefatura", "Jefatura"], ["asesor", "Asesor"], ["vigilante", "Vigilante"]];
+const PERFILES = [["jefatura", "Jefatura"], ["asesor", "Asesor"], ["vigilante", "Vigilante"], ["inspector", "Inspector de Equipos de Emergencia"]];
 
 export default function Usuarios() {
   const { isAdmin } = usePerfil();

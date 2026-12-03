@@ -29,11 +29,12 @@ export default function Sidebar({ turnoBadge, novBadge, progBadge }) {
         <img src={LOGO} alt="PVSA Puerto Ventanas S.A." className="h-[42px] w-auto self-start" />
         <div className="text-[13px] leading-tight"><div className="font-semibold text-white">Programa APR</div><div className="text-[#8fa3c0] text-xs">Actividades prevencionistas por turno</div></div>
       </div>
-      {perfil === "vigilante" ? <><Label>VIGILANCIA</Label><Item to="/vigilantes" label="Mis tareas" /></> : <>
+      {perfil === "inspector" ? <><Label>EMERGENCIAS</Label><Item to="/chequeo-equipos" label="Chequeo de equipos" /></> : perfil === "vigilante" ? <><Label>VIGILANCIA</Label><Item to="/vigilantes" label="Mis tareas" /></> : <>
       <Label>GENERAL</Label>
       <Item to="/" label="Inicio" />
       {(user?.coordinador || perfil === "jefatura") && <Item to="/coordinacion" label="Coordinación" />}
       <Item to="/fiscalizacion" label="Fiscalización de Contratistas" lock />
+      {(user?.coordinador || perfil === "jefatura") && <Item to="/chequeo-equipos" label="Chequeo de equipos" />}
       <Label>TURNO</Label>
       <Item to="/turno" label="Mi turno" badge={turnoBadge} />
       <Item to="/cierre" label="Novedades y cierre" badge={novBadge} />
@@ -57,7 +58,7 @@ export default function Sidebar({ turnoBadge, novBadge, progBadge }) {
       <div className="mt-auto px-2.5 pb-3"><SecurityBadges compact /></div>
       <div className="pt-3.5 px-2.5 border-t border-[#1e3557] text-xs text-[#8fa3c0] leading-snug flex gap-2.5 items-center">
         <span className="w-8 h-8 rounded-full bg-[#1c3d68] text-[#9cc0f0] grid place-items-center font-mono text-xs font-medium flex-none">{ini}</span>
-        <span><span className="text-[#e6efee] block">{user?.full_name || "Jefatura de Prevención"}</span>{perfil === "jefatura" ? "Jefatura" : perfil === "vigilante" ? "Vigilante" : user?.coordinador ? "Coordinador" : "Asesor"}</span>
+        <span><span className="text-[#e6efee] block">{user?.full_name || "Jefatura de Prevención"}</span>{perfil === "jefatura" ? "Jefatura" : perfil === "vigilante" ? "Vigilante" : perfil === "inspector" ? "Inspector de equipos" : user?.coordinador ? "Coordinador" : "Asesor"}</span>
       </div>
     </aside>
   );
