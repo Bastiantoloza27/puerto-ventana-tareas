@@ -6,6 +6,11 @@ import { base44 } from "@/api/base44Client";
 // Descarga la foto y la achica para que el PDF no quede pesado.
 async function toDataUrl(uri) {
   const { signed_url } = await base44.integrations.Core.CreateFileSignedUrl({ file_uri: uri });
+  return urlToDataUrl(signed_url);
+}
+
+// Igual que la anterior, a partir de un enlace ya firmado por el servidor.
+export async function urlToDataUrl(signed_url) {
   const blob = await (await fetch(signed_url)).blob();
   const bmp = await createImageBitmap(blob);
   const k = Math.min(1, 900 / Math.max(bmp.width, bmp.height));

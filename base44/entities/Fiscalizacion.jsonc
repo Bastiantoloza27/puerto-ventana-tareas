@@ -1,0 +1,209 @@
+{
+  "name": "Fiscalizacion",
+  "type": "object",
+  "properties": {
+    "folio": {
+      "type": "string"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "borrador",
+        "finalizada"
+      ],
+      "enumColors": [
+        "yellow",
+        "green"
+      ],
+      "default": "borrador"
+    },
+    "fecha": {
+      "type": "string",
+      "format": "date"
+    },
+    "hora": {
+      "type": "string"
+    },
+    "trabajo": {
+      "type": "string"
+    },
+    "empresa": {
+      "type": "string",
+      "description": "Empresa contratista fiscalizada"
+    },
+    "lugar": {
+      "type": "string",
+      "description": "Lugar / Faena"
+    },
+    "permiso_trabajo": {
+      "type": "string",
+      "description": "N\u00b0 Permiso Trabajo"
+    },
+    "ito": {
+      "type": "string",
+      "description": "Nombre ITO PVSA"
+    },
+    "supervisor": {
+      "type": "string"
+    },
+    "apr": {
+      "type": "string",
+      "description": "Nombre APR"
+    },
+    "trabajadores": {
+      "type": "number",
+      "description": "N\u00b0 de trabajadores en terreno"
+    },
+    "documental": {
+      "type": "array",
+      "description": "4. Revisi\u00f3n documental: cumple | no_cumple | na",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "resultado": {
+            "type": "string"
+          },
+          "obs": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "condiciones": {
+      "type": "array",
+      "description": "5. Condiciones de seguridad: adecuado | deficiente",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "resultado": {
+            "type": "string"
+          },
+          "obs": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "otros_hallazgos": {
+      "type": "string"
+    },
+    "acciones": {
+      "type": "array",
+      "description": "7. Acciones correctivas y plazos, con su seguimiento",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "accion": {
+            "type": "string"
+          },
+          "responsable": {
+            "type": "string"
+          },
+          "plazo": {
+            "type": "string"
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "pendiente",
+              "cumplida"
+            ]
+          },
+          "cerrada_fecha": {
+            "type": "string"
+          },
+          "cerrada_por": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "acciones_pendientes": {
+      "type": "number"
+    },
+    "resultado": {
+      "type": "string",
+      "description": "8. Cierre de fiscalizaci\u00f3n"
+    },
+    "equipo": {
+      "type": "string",
+      "description": "9. Equipo fiscalizador"
+    },
+    "evidencias": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "uri": {
+            "type": "string"
+          },
+          "is_img": {
+            "type": "boolean"
+          },
+          "nota": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "fiscalizador": {
+      "type": "string"
+    },
+    "fiscalizador_email": {
+      "type": "string"
+    },
+    "finalizada_en": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "fecha",
+    "fiscalizador_email"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.fiscalizador_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "data.coordinador": true
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

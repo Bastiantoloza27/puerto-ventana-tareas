@@ -1,7 +1,7 @@
 import { NavLink } from "react-router-dom";
 import usePerfil from "@/hooks/usePerfil";
 import { useAuth } from "@/lib/AuthContext";
-import { Home, ClipboardCheck, AlertTriangle, CalendarDays, ListChecks, BarChart3, Shield, Briefcase, ShieldAlert } from "lucide-react";
+import { Home, ClipboardCheck, AlertTriangle, CalendarDays, ListChecks, BarChart3, Shield, Briefcase, ShieldAlert, HardHat } from "lucide-react";
 
 const ITEMS = [
   { to: "/", label: "Inicio", Icon: Home },
@@ -9,12 +9,13 @@ const ITEMS = [
   { to: "/turno", label: "Mi turno", Icon: ClipboardCheck, badge: "turno" },
   { to: "/cierre", label: "Cierre", Icon: AlertTriangle, badge: "nov" },
   { to: "/incidentes", label: "Incidente", Icon: ShieldAlert },
+  { to: "/fiscalizacion", label: "Fiscalizar", Icon: HardHat },
   { to: "/programacion", label: "Programar", Icon: CalendarDays, badge: "prog" },
   { to: "/catalogo", label: "Catálogo", Icon: ListChecks },
   { to: "/vigilantes", label: "Vigilantes", Icon: Shield },
   { to: "/reportes", label: "Reportes", Icon: BarChart3 },
 ];
-const COLS = { 4: "grid-cols-4", 5: "grid-cols-5", 6: "grid-cols-6", 7: "grid-cols-7", 8: "grid-cols-8", 9: "grid-cols-9" };
+const COLS = { 4: "grid-cols-4", 5: "grid-cols-5", 6: "grid-cols-6", 7: "grid-cols-7", 8: "grid-cols-8", 9: "grid-cols-9", 10: "grid-cols-10" };
 
 export default function MobileNav({ turnoBadge, novBadge, progBadge }) {
   const badges = { turno: turnoBadge, nov: novBadge, prog: progBadge };
