@@ -25,7 +25,6 @@ export default function MobileNav({ turnoBadge, novBadge, progBadge }) {
   if (perfil === "vigilante" || perfil === "inspector") return null;
   const items = ITEMS.filter((i) => {
     if (i.to === "/coordinacion") return user?.coordinador || perfil === "jefatura";
-    if (i.to === "/chequeo-equipos") return user?.coordinador || perfil === "jefatura";
     return perfil !== "asesor" || !["/programacion", "/catalogo", "/vigilantes"].includes(i.to);
   });
   return (
