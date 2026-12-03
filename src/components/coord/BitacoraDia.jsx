@@ -4,10 +4,10 @@ import { base44 } from "@/api/base44Client";
 import useLista from "@/hooks/useLista";
 import { card, now, today } from "@/lib/apr";
 import { attempt } from "@/lib/safe";
-import { inp, btnP, btnS, notaPrivada, LECTORES_PRIVADOS, COORDINADORES } from "@/lib/coord";
+import { inp, btnP, btnS, notaPrivada, LECTORES_RESERVADAS, LECTORES_BITACORA } from "@/lib/coord";
 
-// Bitácora del día compartida: cada coordinador ve las notas del equipo.
-// Las notas de Andrés y Joel quedan reservadas para ellos y Jefatura.
+// Bitácora del día: cada coordinador ve solo sus propias notas.
+// Las notas compartidas quedan visibles únicamente para Andrés y Marco.
 export default function BitacoraDia({ user }) {
   const [fecha, setFecha] = useState(today());
   const [txt, setTxt] = useState("");
@@ -23,7 +23,7 @@ export default function BitacoraDia({ user }) {
     const privada = notaPrivada(user.email);
     const ok = await attempt(() => base44.entities.NotaBitacora.create({
       fecha, hora: now(), texto: txt.trim(), autor: user.full_name || user.email, autor_email: user.email,
-      privada, lectores: privada ? LECTORES_PRIVADOS : COORDINADORES,
+      privada, lectores: privada ? LECTORES_RESERVADAS : LECTORES_BITACORA,
     }), null, "No se pudo guardar la nota");
     if (ok) { setTxt(""); notas.refresh(); }
     setBusy(false);
@@ -42,7 +42,7 @@ export default function BitacoraDia({ user }) {
       <div className="flex justify-between items-start gap-2">
         <div className="min-w-0">
           <span className="font-heading text-lg">Bitácora del día</span>
-          <p className="text-xs text-[#6b7778]">Notas del equipo de coordinación.</p>
+          <p className="text-xs text-[#6b7778]">Ves tus notas y las que estén compartidas contigo.</p>
         </div>
         <input type="date" value={fecha} onChange={(e) => e.target.value && setFecha(e.target.value)} className="text-xs border border-[#cdd4d4] rounded px-2 py-1 bg-white" />
       </div>

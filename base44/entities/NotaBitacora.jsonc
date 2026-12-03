@@ -22,14 +22,14 @@
     },
     "privada": {
       "type": "boolean",
-      "description": "Nota reservada: solo la ve su autor, Jefatura y los correos listados en lectores"
+      "description": "Nota reservada: solo la ve su autor y los correos listados en lectores"
     },
     "lectores": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "description": "Correos autorizados a leer una nota reservada, adem\u00e1s de su autor y Jefatura"
+      "description": "Correos autorizados a leer la nota, adem\u00e1s de su autor"
     }
   },
   "required": [
@@ -57,26 +57,7 @@
           "created_by_id": "{{user.id}}"
         },
         {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        {
           "data.lectores": "{{user.email}}"
-        },
-        {
-          "$and": [
-            {
-              "data.privada": {
-                "$ne": true
-              }
-            },
-            {
-              "user_condition": {
-                "data.coordinador": true
-              }
-            }
-          ]
         }
       ]
     },

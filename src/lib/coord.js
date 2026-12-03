@@ -21,8 +21,11 @@ export const CATS_DOC = ["SGI", "Presupuesto", "Compras", "Facturas", "Capacitac
 // Bitácora: las notas de estos coordinadores solo las ven ellos y Jefatura.
 export const LECTORES_PRIVADOS = ["andres.burgos@pvsa.cl", "joel.arenas@pvsa.cl"];
 export const notaPrivada = (email) => LECTORES_PRIVADOS.includes(String(email || "").toLowerCase());
-// Equipo de coordinación: ve las notas del día que no son reservadas.
-export const COORDINADORES = [...LECTORES_PRIVADOS, "cesar.velasquez@pvsa.cl", "ariel.burgos@pvsa.cl"];
+// Notas reservadas: las leen sus autores y Marco (jefatura).
+export const LECTORES_RESERVADAS = [...LECTORES_PRIVADOS, "marco.andrades@pvsa.cl"];
+// Bitácora compartida: solo estas jefaturas ven las notas de los demás coordinadores.
+// Cada coordinador ve únicamente sus propias notas.
+export const LECTORES_BITACORA = ["andres.burgos@pvsa.cl", "marco.andrades@pvsa.cl"];
 
 export const inp = "w-full rounded-md border border-[#cdd4d4] px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-[#2a64b8] transition-colors";
 export const btnP = "px-4 py-2.5 rounded-md bg-[#2a64b8] hover:bg-[#16386a] text-white text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50";
