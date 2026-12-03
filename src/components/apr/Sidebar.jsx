@@ -3,15 +3,15 @@ import { useAuth } from "@/lib/AuthContext";
 import { LOGO } from "@/lib/apr";
 import SecurityBadges from "@/components/apr/SecurityBadges";
 import usePerfil from "@/hooks/usePerfil";
-import { Eye } from "lucide-react";
+import { Eye, Lock } from "lucide-react";
 import { setViewAs } from "@/components/apr/ViewAsSwitch";
 
 const Label = ({ children }) => <div className="font-mono text-[10px] font-medium tracking-[.14em] text-[#7088aa] px-2.5 pt-3.5 pb-1">{children}</div>;
 
-function Item({ to, label, badge, amber }) {
+function Item({ to, label, badge, amber, lock }) {
   return (
     <NavLink to={to} end className={({ isActive }) => "flex justify-between items-center px-2.5 py-[9px] rounded-md text-sm font-medium transition-colors " + (isActive ? "bg-[#1c3d68] text-white" : "text-[#a9b9d0] hover:text-white")}>
-      <span>{label}</span>
+      <span className="inline-flex items-center gap-1.5">{label}{lock && <Lock className="w-3.5 h-3.5 text-[#8fa3c0] flex-none" aria-label="En implementación" />}</span>
       {badge != null && badge !== "" && (amber
         ? <span className="font-mono text-[11px] px-[7px] py-px rounded-[9px] bg-[#e3c77a] text-[#0f2340]">{badge}</span>
         : <span className="font-mono text-[11px] text-[#9cc0f0]">{badge}</span>)}
@@ -33,7 +33,7 @@ export default function Sidebar({ turnoBadge, novBadge, progBadge }) {
       <Label>GENERAL</Label>
       <Item to="/" label="Inicio" />
       {(user?.coordinador || perfil === "jefatura") && <Item to="/coordinacion" label="Coordinación" />}
-      <Item to="/fiscalizacion" label="Fiscalización de Contratistas" />
+      <Item to="/fiscalizacion" label="Fiscalización de Contratistas" lock />
       <Label>TURNO</Label>
       <Item to="/turno" label="Mi turno" badge={turnoBadge} />
       <Item to="/cierre" label="Novedades y cierre" badge={novBadge} />
