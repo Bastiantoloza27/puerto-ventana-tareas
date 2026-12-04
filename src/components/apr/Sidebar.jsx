@@ -3,6 +3,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { LOGO } from "@/lib/apr";
 import SecurityBadges from "@/components/apr/SecurityBadges";
 import usePerfil from "@/hooks/usePerfil";
+import useSoporteNoLeidos from "@/hooks/useSoporteNoLeidos";
 import { Eye, Lock } from "lucide-react";
 import { setViewAs } from "@/components/apr/ViewAsSwitch";
 
@@ -22,6 +23,7 @@ function Item({ to, label, badge, amber, lock }) {
 export default function Sidebar({ turnoBadge, novBadge, progBadge }) {
   const { user } = useAuth();
   const { isAdmin, perfil, realAdmin } = usePerfil();
+  const soporteNoLeido = useSoporteNoLeidos();
   const ini = (user?.full_name || "Jefatura Prevención").split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase();
   return (
     <aside className="hidden md:flex md:w-[232px] md:flex-none bg-[#0f2340] text-[#e6efee] px-4 py-6 flex-col gap-1 md:sticky md:top-0 md:h-screen overflow-auto">
@@ -32,6 +34,7 @@ export default function Sidebar({ turnoBadge, novBadge, progBadge }) {
       {perfil === "inspector" ? <><Label>EMERGENCIAS</Label><Item to="/chequeo-equipos" label="Chequeo de equipos" /></> : perfil === "vigilante" ? <><Label>VIGILANCIA</Label><Item to="/vigilantes" label="Mis tareas" /></> : <>
       <Label>GENERAL</Label>
       <Item to="/" label="Inicio" />
+      <Item to="/soporte" label={perfil === "jefatura" ? "Soporte a asesores" : "Soporte"} badge={soporteNoLeido || ""} />
       {(user?.coordinador || perfil === "jefatura") && <Item to="/coordinacion" label="Coordinación" />}
       <Item to="/fiscalizacion" label="Fiscalización de Contratistas" lock={user?.role !== "admin"} />
       <Item to="/chequeo-equipos" label="Chequeo de equipos" lock={!(user?.coordinador || perfil === "jefatura")} />

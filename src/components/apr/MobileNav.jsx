@@ -20,8 +20,8 @@ function Tab({ active, Icon, label, badge }) {
 }
 
 // Barra inferior móvil: pocos accesos según el perfil y el resto en "Más".
-export default function MobileNav({ turnoBadge, novBadge, progBadge }) {
-  const badges = { turno: turnoBadge, nov: novBadge, prog: progBadge };
+export default function MobileNav({ turnoBadge, novBadge, progBadge, soporteBadge }) {
+  const badges = { turno: turnoBadge, nov: novBadge, prog: progBadge, soporte: soporteBadge };
   const { perfil } = usePerfil();
   const { user } = useAuth();
   const { pathname } = useLocation();

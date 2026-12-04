@@ -1,4 +1,4 @@
-import { Home, ClipboardCheck, AlertTriangle, CalendarDays, ListChecks, BarChart3, Shield, Briefcase, ShieldAlert, HardHat, LifeBuoy, Users, FileSearch } from "lucide-react";
+import { Home, ClipboardCheck, AlertTriangle, CalendarDays, ListChecks, BarChart3, Shield, Briefcase, ShieldAlert, HardHat, LifeBuoy, Users, FileSearch, MessageCircle } from "lucide-react";
 
 // Navegación móvil por perfil: hasta 4 accesos principales en la barra y el resto agrupado en "Más".
 const I = {
@@ -16,6 +16,7 @@ const I = {
   vigMis: { to: "/vigilantes", label: "Mis tareas", Icon: Shield },
   rep: { to: "/reportes", label: "Reportes", Icon: BarChart3 },
   users: { to: "/usuarios", label: "Usuarios", full: "Usuarios y perfiles", Icon: Users },
+  soporte: { to: "/soporte", label: "Soporte", full: "Soporte a asesores", Icon: MessageCircle, badge: "soporte" },
 };
 
 export function navMovil(perfil, user) {
@@ -31,16 +32,17 @@ export function navMovil(perfil, user) {
       ["Turno", [I.cierre, I.inc, I.invest]],
       ["Módulos", [fisc, cheq]],
       ["Planificación", [I.cat, I.vig]],
+      ["Soporte", [I.soporte]],
       ["Trazabilidad", [I.rep]],
       ...(admin ? [["Administración", [I.users]]] : []),
     ],
   };
   if (coord) return {
     main: [I.inicio, I.coord, I.turno, I.cierre],
-    more: [["Turno", [I.inc, I.invest]], ["Módulos", [fisc, cheq]], ["Trazabilidad", [I.rep]]],
+    more: [["Turno", [I.inc, I.invest]], ["Módulos", [fisc, cheq]], ["Soporte", [I.soporte]], ["Trazabilidad", [I.rep]]],
   };
   return {
     main: [I.inicio, I.turno, I.cierre, I.inc],
-    more: [["Turno", [I.invest]], ["Módulos", [fisc, cheq]], ["Trazabilidad", [I.rep]]],
+    more: [["Turno", [I.invest]], ["Módulos", [fisc, cheq]], ["Soporte", [I.soporte]], ["Trazabilidad", [I.rep]]],
   };
 }

@@ -1,0 +1,94 @@
+{
+  "name": "SoporteMensaje",
+  "type": "object",
+  "properties": {
+    "asesor_email": {
+      "type": "string",
+      "description": "Correo del asesor: identifica el hilo individual de soporte"
+    },
+    "asesor_nombre": {
+      "type": "string"
+    },
+    "autor": {
+      "type": "string",
+      "description": "Nombre de quien escribi\u00f3 el mensaje"
+    },
+    "autor_email": {
+      "type": "string"
+    },
+    "autor_perfil": {
+      "type": "string",
+      "enum": [
+        "jefatura",
+        "asesor"
+      ],
+      "enumColors": [
+        "purple",
+        "blue"
+      ]
+    },
+    "texto": {
+      "type": "string"
+    },
+    "fecha": {
+      "type": "string",
+      "description": "Momento del mensaje (ISO)"
+    },
+    "leido_admin": {
+      "type": "boolean",
+      "default": false
+    },
+    "leido_asesor": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "asesor_email",
+    "texto",
+    "fecha"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.asesor_email": "{{user.email}}"
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.asesor_email": "{{user.email}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.asesor_email": "{{user.email}}"
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
