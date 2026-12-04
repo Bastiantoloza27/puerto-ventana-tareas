@@ -7,6 +7,7 @@ import { toast } from "@/components/ui/use-toast";
 import { fis, vacia, faltantes, fechaCorta } from "@/lib/fiscalizacion";
 import FiscForm from "@/components/fisc/FiscForm";
 import FiscBarra from "@/components/fisc/FiscBarra";
+import HistorialFisc from "@/components/fisc/HistorialFisc";
 
 // Crear, retomar o consultar una fiscalización.
 export default function FiscEditor({ id, onClose }) {
@@ -36,7 +37,7 @@ export default function FiscEditor({ id, onClose }) {
     listo(await attempt(() => fis("guardar", { id: recId, datos: f, finalizar }), finalizar ? "Fiscalización finalizada" : "Borrador guardado"));
     setBusy("");
   };
-  const seguir = async (a) => listo(await attempt(() => fis("seguimiento", { id: recId, accion_id: a.id, estado: a.estado === "cumplida" ? "pendiente" : "cumplida" }), "Seguimiento registrado"));
+
   const eliminar = async () => {
     if (!confirm("¿Eliminar este borrador?")) return;
     if (await attempt(() => fis("eliminar", { id: recId }), "Borrador eliminado")) { qc.invalidateQueries({ queryKey: ["fisc"] }); onClose(); }
@@ -53,7 +54,8 @@ export default function FiscEditor({ id, onClose }) {
         </div>
       </div>
       {f.fiscalizador && <p className="text-xs text-[#6b7778] -mt-2">Registrada por {f.fiscalizador} · {fechaCorta(f.fecha)}</p>}
-      <FiscForm f={f} set={set} editable={editable} recId={recId} onSeguir={f.estado === "finalizada" ? seguir : null} />
+      <FiscForm f={f} set={set} editable={editable} recId={recId} onSeguir={f.estado === "finalizada" ? listo : null} />
+      <HistorialFisc historial={f.historial} />
       <FiscBarra f={f} recId={recId} editable={editable} dirty={dirty} busy={busy} onGuardar={guardar} onEliminar={eliminar} />
     </div>
   );

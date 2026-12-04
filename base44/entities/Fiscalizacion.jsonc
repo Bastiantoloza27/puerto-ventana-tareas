@@ -54,6 +54,24 @@
       "type": "number",
       "description": "N\u00b0 de trabajadores en terreno"
     },
+    "personal": {
+      "type": "array",
+      "description": "3. Trabajadores identificados en terreno",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string"
+          },
+          "rut": {
+            "type": "string"
+          },
+          "cargo": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "documental": {
       "type": "array",
       "description": "4. Revisi\u00f3n documental: cumple | no_cumple | na",
@@ -62,6 +80,10 @@
         "properties": {
           "item": {
             "type": "string"
+          },
+          "detalle": {
+            "type": "string",
+            "description": "Nombre del documento cuando el \u00edtem es Otro"
           },
           "resultado": {
             "type": "string"
@@ -123,6 +145,27 @@
           },
           "cerrada_por": {
             "type": "string"
+          },
+          "cierre_obs": {
+            "type": "string",
+            "description": "C\u00f3mo se dio cumplimiento a la acci\u00f3n"
+          },
+          "cierre_evidencias": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string"
+                },
+                "is_img": {
+                  "type": "boolean"
+                }
+              }
+            }
           }
         }
       }
@@ -166,6 +209,34 @@
     },
     "finalizada_en": {
       "type": "string"
+    },
+    "historial": {
+      "type": "array",
+      "description": "Trazabilidad: cada creaci\u00f3n, edici\u00f3n, finalizaci\u00f3n, seguimiento y eliminaci\u00f3n",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fecha": {
+            "type": "string"
+          },
+          "usuario": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "accion": {
+            "type": "string"
+          },
+          "detalle": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "eliminada": {
+      "type": "boolean",
+      "description": "Borrador eliminado: se conserva para trazabilidad"
     }
   },
   "required": [

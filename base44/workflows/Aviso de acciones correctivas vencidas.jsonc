@@ -1,0 +1,45 @@
+{
+  "name": "Aviso de acciones correctivas vencidas",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "aviso_acciones_vencidas",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "avisar": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "avisarAccionesVencidas",
+            "args": {}
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Enviar aviso de vencidas",
+            "description": "Fiscalizaci\u00f3n de contratistas"
+          }
+        }
+      }
+    ]
+  },
+  "description": "Cada ma\u00f1ana avisa por correo a los fiscalizadores, Coordinaci\u00f3n y Jefatura las acciones correctivas de fiscalizaci\u00f3n fuera de plazo",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "0 8 * * *",
+      "one_time_date": null,
+      "timezone": "America/Santiago",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  }
+}

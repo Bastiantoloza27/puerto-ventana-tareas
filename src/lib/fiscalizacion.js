@@ -36,6 +36,7 @@ export const SECCIONES = [
 
 export const etiqueta = (opciones, v) => (opciones.find((o) => o[0] === v) || [, "—"])[1];
 export const nuevaAccion = () => ({ id: crypto.randomUUID(), accion: "", responsable: "", plazo: "", estado: "pendiente" });
+export const nuevoTrabajador = () => ({ nombre: "", rut: "", cargo: "" });
 
 export function vacia(user) {
   const d = new Date();
@@ -43,8 +44,8 @@ export function vacia(user) {
     estado: "borrador",
     fecha: d.toLocaleDateString("en-CA", { timeZone: "America/Santiago" }),
     hora: d.toLocaleTimeString("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", hour12: false }),
-    trabajo: "", empresa: "", lugar: "", permiso_trabajo: "", ito: "", supervisor: "", apr: user?.full_name || "", trabajadores: "",
-    documental: DOCUMENTOS.map((item) => ({ item, resultado: "", obs: "" })),
+    trabajo: "", empresa: "", lugar: "", permiso_trabajo: "", ito: "", supervisor: "", apr: user?.full_name || "", trabajadores: "", personal: [],
+    documental: DOCUMENTOS.map((item) => ({ item, resultado: "", obs: "", ...(item === "Otro" ? { detalle: "" } : {}) })),
     condiciones: CONDICIONES.map((item) => ({ item, resultado: "", obs: "" })),
     otros_hallazgos: "", acciones: [nuevaAccion()], resultado: "", equipo: user?.full_name || "", evidencias: [],
   };
@@ -57,6 +58,8 @@ export function faltantes(f) {
   if (f.trabajadores === "" || f.trabajadores == null) out.push("N° de Trabajadores");
   const sinDoc = (f.documental || []).filter((d) => !d.resultado).length;
   if (sinDoc) out.push(`${sinDoc} documento(s) sin marcar`);
+  const otro = (f.documental || []).find((d) => d.item === "Otro");
+  if (otro && ["cumple", "no_cumple"].includes(otro.resultado) && !String(otro.detalle || "").trim()) out.push('Indica cuál es el documento "Otro"');
   const sinCond = (f.condiciones || []).filter((d) => !d.resultado).length;
   if (sinCond) out.push(`${sinCond} condición(es) sin marcar`);
   const usadas = (f.acciones || []).filter((a) => a.accion || a.responsable || a.plazo);

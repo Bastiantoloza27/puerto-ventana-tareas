@@ -1,10 +1,12 @@
-import { Plus, Trash2, CheckCircle2, RotateCcw } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import { inp, btnS } from "@/lib/coord";
 import { nuevaAccion, fechaCorta } from "@/lib/fiscalizacion";
 import AccionEstado from "@/components/fisc/AccionEstado";
+import CerrarAccion from "@/components/fisc/CerrarAccion";
+import CierreDetalle from "@/components/fisc/CierreDetalle";
 
 // Sección 7: varias acciones correctivas con responsable y plazo; seguimiento una vez finalizada.
-export default function AccionesFisc({ acciones, onChange, editable, onSeguir }) {
+export default function AccionesFisc({ acciones, onChange, editable, onSeguir, fid }) {
   const upd = (i, patch) => onChange(acciones.map((a, j) => (j === i ? { ...a, ...patch } : a)));
   if (!editable && !acciones.length) return <p className="text-sm text-[#6b7778]">Sin acciones correctivas registradas.</p>;
   return (
@@ -19,16 +21,15 @@ export default function AccionesFisc({ acciones, onChange, editable, onSeguir })
           </button>
         </div>
       ) : (
-        <div key={a.id} className="rounded-lg border border-[#e3e9f1] p-3 flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
-          <div className="flex-1 text-sm">{a.accion}</div>
-          <div className="text-xs text-[#4b5b70] md:w-[180px]">{a.responsable}</div>
-          <div className="text-xs font-mono text-[#4b5b70] md:w-[90px]">{fechaCorta(a.plazo)}</div>
-          <AccionEstado a={a} />
-          {onSeguir && (
-            <button type="button" onClick={() => onSeguir(a)} className={btnS + " min-h-[40px] justify-center"}>
-              {a.estado === "cumplida" ? <><RotateCcw className="w-4 h-4" /> Reabrir</> : <><CheckCircle2 className="w-4 h-4" /> Marcar cumplida</>}
-            </button>
-          )}
+        <div key={a.id} className="rounded-lg border border-[#e3e9f1] p-3 flex flex-col gap-2">
+          <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
+            <div className="flex-1 text-sm">{a.accion}</div>
+            <div className="text-xs text-[#4b5b70] md:w-[180px]">{a.responsable}</div>
+            <div className="text-xs font-mono text-[#4b5b70] md:w-[90px]">{fechaCorta(a.plazo)}</div>
+            <AccionEstado a={a} />
+            {onSeguir && <CerrarAccion fid={fid} a={a} onDone={onSeguir} />}
+          </div>
+          <CierreDetalle fid={fid} a={a} />
         </div>
       ))}
       {editable && (

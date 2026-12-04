@@ -1,9 +1,8 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Loader2, CheckCircle2, ListChecks } from "lucide-react";
+import { Loader2, ListChecks } from "lucide-react";
 import { fis, fechaCorta } from "@/lib/fiscalizacion";
-import { attempt } from "@/lib/safe";
-import { btnS } from "@/lib/coord";
 import AccionEstado from "@/components/fisc/AccionEstado";
+import CerrarAccion from "@/components/fisc/CerrarAccion";
 
 // Seguimiento centralizado de acciones correctivas pendientes, ordenadas por plazo.
 export default function AccionesPendientes({ onOpen }) {
@@ -12,9 +11,7 @@ export default function AccionesPendientes({ onOpen }) {
   const filas = (q.data?.items || [])
     .flatMap((f) => (f.acciones || []).filter((a) => a.estado !== "cumplida").map((a) => ({ f, a })))
     .sort((x, y) => (x.a.plazo || "9999").localeCompare(y.a.plazo || "9999"));
-  const cumplir = async (f, a) => {
-    if (await attempt(() => fis("seguimiento", { id: f.id, accion_id: a.id, estado: "cumplida" }), "Acción marcada como cumplida")) qc.invalidateQueries({ queryKey: ["fisc"] });
-  };
+  const listo = () => qc.invalidateQueries({ queryKey: ["fisc"] });
   if (q.isLoading) return <div className="py-16 grid place-items-center"><Loader2 className="w-6 h-6 animate-spin text-[#2a64b8]" /></div>;
   if (!filas.length) return (
     <div className="rounded-xl border border-dashed border-[#cdd4d4] bg-white/60 py-14 text-center">
@@ -32,7 +29,7 @@ export default function AccionesPendientes({ onOpen }) {
           <div className="text-xs text-[#4b5b70] md:w-[170px]">Responsable: {a.responsable || "—"}</div>
           <div className="text-xs font-mono text-[#4b5b70] md:w-[100px]">Plazo {fechaCorta(a.plazo)}</div>
           <AccionEstado a={a} />
-          <button onClick={() => cumplir(f, a)} className={btnS + " min-h-[42px] justify-center"}><CheckCircle2 className="w-4 h-4" /> Marcar cumplida</button>
+          <CerrarAccion fid={f.id} a={a} onDone={listo} />
         </div>
       ))}
     </div>

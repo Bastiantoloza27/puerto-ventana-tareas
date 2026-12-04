@@ -1,0 +1,46 @@
+<mjml>
+  <mj-head>
+    <mj-title>Acciones correctivas vencidas: {{total}} pendiente(s)</mj-title>
+    <mj-preview>Fiscalizaciones de contratistas con acciones fuera de plazo</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="'IBM Plex Sans', Arial, sans-serif" />
+      <mj-section background-color="#ffffff" padding="0 36px" />
+      <mj-text color="#0a0a0a" font-size="15px" line-height="1.6" padding="0" />
+      <mj-button background-color="#2a64b8" color="#ffffff" border-radius="6px" font-weight="600" inner-padding="14px 28px" align="left" />
+      <mj-class name="h" font-family="'Newsreader', Georgia, serif" font-weight="500" color="#16386a" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#ffffff">
+    <mj-section background-color="#2a64b8" padding="18px 36px">
+      <mj-group>
+        <mj-column width="30%" vertical-align="middle">
+          <mj-image src="https://media.base44.com/images/public/6acfba2bbe6123d4e500ba2b/1501f8158_logo.png" alt="PVSA" width="96px" align="left" padding="0" />
+        </mj-column>
+        <mj-column width="70%" vertical-align="middle">
+          <mj-text color="#ffffff" font-size="14px" font-weight="600" align="right">Puerto Ventana Tareas</mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section padding="36px 36px 8px">
+      <mj-column>
+        <mj-text mj-class="h" font-size="28px" line-height="1.2">Hola {{nombre}}, hay acciones correctivas vencidas</mj-text>
+        <mj-text color="#5b6b80" padding="10px 0 0">Estas acciones de Fiscalización de Contratistas (R2-D-004-PR) superaron su plazo y siguen pendientes.</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="20px 36px">
+      <mj-column background-color="#f5f8fc" border="1px solid #e5e7eb" border-radius="6px" padding="18px 20px">
+        <mj-text font-size="14px"><div style="white-space:pre-line">{{listado}}</div></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="8px 36px 36px">
+      <mj-column>
+        <mj-button href="https://pvsatareas.cl/fiscalizacion">Revisar acciones pendientes</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#f5f8fc" padding="18px 36px">
+      <mj-column>
+        <mj-text color="#5b6b80" font-size="12px">Aviso automático diario de Prevención de Riesgos PVSA. Se envía mientras existan acciones fuera de plazo.</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

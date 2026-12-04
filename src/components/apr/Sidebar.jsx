@@ -33,7 +33,7 @@ export default function Sidebar({ turnoBadge, novBadge, progBadge }) {
       <Label>GENERAL</Label>
       <Item to="/" label="Inicio" />
       {(user?.coordinador || perfil === "jefatura") && <Item to="/coordinacion" label="Coordinación" />}
-      <Item to="/fiscalizacion" label="Fiscalización de Contratistas" lock />
+      <Item to="/fiscalizacion" label="Fiscalización de Contratistas" lock={user?.role !== "admin"} />
       <Item to="/chequeo-equipos" label="Chequeo de equipos" lock={!(user?.coordinador || perfil === "jefatura")} />
       <Label>TURNO</Label>
       <Item to="/turno" label="Mi turno" badge={turnoBadge} />

@@ -9,7 +9,7 @@ const marca = (r, v) => (r === v ? "<b class='x'>X</b>" : "");
 
 function evaluacion(lista, opciones, cab) {
   const head = `<tr class="h"><th>${cab}</th>${opciones.map(([, l]) => `<th class="c">${l}</th>`).join("")}<th>Observaciones</th></tr>`;
-  return `<table class="t">${head}${lista.map((r) => `<tr><td>${esc(r.item)}</td>${opciones.map(([v]) => `<td class="c">${marca(r.resultado, v)}</td>`).join("")}<td>${esc(r.obs)}</td></tr>`).join("")}</table>`;
+  return `<table class="t">${head}${lista.map((r) => `<tr><td>${esc(r.item)}${r.detalle ? ": " + esc(r.detalle) : ""}</td>${opciones.map(([v]) => `<td class="c">${marca(r.resultado, v)}</td>`).join("")}<td>${esc(r.obs)}</td></tr>`).join("")}</table>`;
 }
 
 const CSS = `.pdf{font-family:'IBM Plex Sans',Arial,sans-serif;color:#1c2526;font-size:11.5px;padding:8px 34px 24px}
@@ -38,14 +38,17 @@ async function fotos(f) {
 
 // Informe con el formato institucional R2-D-004-PR.
 export async function descargarPdf(f) {
-  const acciones = (f.acciones || []).map((a) => `<tr><td>${esc(a.accion)}</td><td>${esc(a.responsable)}</td><td>${fechaCorta(a.plazo)}</td><td>${a.estado === "cumplida" ? "Cumplida" : "Pendiente"}</td></tr>`).join("") || `<tr><td colspan="4">Sin acciones correctivas</td></tr>`;
+  const acciones = (f.acciones || []).map((a) => `<tr><td>${esc(a.accion)}</td><td>${esc(a.responsable)}</td><td>${fechaCorta(a.plazo)}</td><td>${a.estado === "cumplida" ? `Cumplida ${fechaCorta(a.cerrada_fecha)} · ${esc(a.cerrada_por)}${a.cierre_obs ? "<br>" + esc(a.cierre_obs) : ""}` : "Pendiente"}</td></tr>`).join("") || `<tr><td colspan="4">Sin acciones correctivas</td></tr>`;
+  const personal = (f.personal || []).length
+    ? `<table class="t" style="margin-top:6px"><tr class="h"><th>Nombre</th><th>RUT</th><th>Cargo</th></tr>${f.personal.map((p) => `<tr><td>${esc(p.nombre)}</td><td>${esc(p.rut)}</td><td>${esc(p.cargo)}</td></tr>`).join("")}</table>` : "";
+  const historial = (f.historial || []).map((h) => `<tr><td>${new Date(h.fecha).toLocaleString("es-CL", { timeZone: "America/Santiago" })}</td><td>${esc(h.usuario)}</td><td>${esc(h.accion)}</td><td>${esc(h.detalle)}</td></tr>`).join("");
   const html = `<table class="hd"><tr><td rowspan="2" class="lg"><img src="${LOGO}" crossorigin="anonymous"></td><td class="s">SISTEMA INTEGRADO DE GESTIÓN DE PVSA</td><td rowspan="2" class="fo">FOLIO<b>${esc(f.folio)}</b>${f.estado === "finalizada" ? "Finalizada" : "Borrador"}</td></tr>
 <tr><td class="tt">FISCALIZACIÓN DE EMPRESAS CONTRATISTAS EN TERRENO</td></tr>
 <tr class="m"><td>CÓDIGO: ${FORMATO.codigo}</td><td>VERSIÓN: ${FORMATO.version}</td><td>VIGENCIA DESDE: ${FORMATO.vigencia}<br>ÚLTIMA REVISIÓN: ${FORMATO.revision}</td></tr></table>
 <h1>Fiscalización en terreno – Empresas contratistas</h1><p class="o">Objetivo: ${OBJETIVO}</p>
 <h2>${T.datos}</h2><table class="k">${filas(DATOS, f)}</table>
 <h2>${T.repr}</h2><table class="k">${filas(REPRESENTANTES, f)}</table>
-<h2>${T.personal}</h2><table class="k">${filas([["trabajadores", "N° de Trabajadores"]], f)}</table>
+<h2>${T.personal}</h2><table class="k">${filas([["trabajadores", "N° de Trabajadores"]], f)}</table>${personal}
 <h2>${T.doc} (Cumple / No Cumple / N/A)</h2>${evaluacion(f.documental || [], OPC_DOC, "Documento")}
 <h2>${T.cond}</h2>${evaluacion(f.condiciones || [], OPC_COND, "Aspecto Evaluado")}
 <h2>${T.hallazgos}</h2><div class="bx">${esc(f.otros_hallazgos) || "—"}</div>
@@ -53,6 +56,7 @@ export async function descargarPdf(f) {
 <h2>${T.cierre}</h2><table class="k"><tr><th>Resultado</th><td>${esc(f.resultado) || "—"}</td></tr></table>
 <h2>${T.equipo}</h2><div class="bx">${esc(f.equipo) || "—"}</div>
 ${await fotos(f)}
+${historial ? `<h2>Historial de cambios</h2><table class="t"><tr class="h"><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Detalle</th></tr>${historial}</table>` : ""}
 <div class="sig">Registrada por ${esc(f.fiscalizador)}${f.finalizada_en ? " · finalizada el " + new Date(f.finalizada_en).toLocaleString("es-CL", { timeZone: "America/Santiago" }) : ""}</div>`;
   await htmlToPdf(html, CSS, `Fiscalizacion ${f.empresa || "contratista"} ${fechaCorta(f.fecha)}.pdf`, `${FORMATO.codigo} · ${f.folio}`);
 }

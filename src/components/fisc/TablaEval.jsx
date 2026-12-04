@@ -13,7 +13,12 @@ export default function TablaEval({ filas, opciones, onChange, editable }) {
     <div className="flex flex-col divide-y divide-[#e3e9f1] border border-[#e3e9f1] rounded-lg">
       {filas.map((r, i) => (
         <div key={r.item} className="p-3 md:p-3.5 flex flex-col md:flex-row md:items-start gap-2.5 md:gap-4">
-          <div className="md:w-[260px] md:flex-none text-sm font-medium text-[#1c2526] md:pt-2.5">{r.item}</div>
+          <div className="md:w-[260px] md:flex-none text-sm font-medium text-[#1c2526] md:pt-2.5 flex flex-col gap-1.5">
+            {r.item}
+            {r.item === "Otro" && (editable
+              ? <input value={r.detalle || ""} onChange={(e) => upd(i, { detalle: e.target.value })} placeholder="¿Cuál documento?" className={inp + " min-h-[44px] text-base md:text-sm font-normal"} />
+              : r.detalle && <span className="text-xs font-normal text-[#4b5b70]">{r.detalle}</span>)}
+          </div>
           <div className={"grid gap-1.5 md:w-[300px] md:flex-none " + (opciones.length === 3 ? "grid-cols-3" : "grid-cols-2")}>
             {opciones.map(([v, l]) => (
               <button
