@@ -84,7 +84,7 @@ export default async function (req) {
 
     if (accion === 'obtener') {
       const [incidente, decl, hist] = await Promise.all([
-        svc.ReporteIncidente.get(exp.incidente_id),
+        svc.ReporteIncidente.get(exp.incidente_id).catch(no404),
         Decl.filter({ expediente_id: id }, { sort: 'created_date', limit: 200 }),
         svc.AuditoriaInvestigacion.filter({ expediente_id: id }, { sort: '-created_date', limit: 200 }),
       ]);

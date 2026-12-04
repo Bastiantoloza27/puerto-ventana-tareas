@@ -31,5 +31,6 @@ export const limpiarArchivos = (lista) => (Array.isArray(lista) ? lista : []).sl
 // P-011 punto 4.2: se investigan los CTP, STP y los incidentes de alto potencial.
 export function requiereInvestigacion(r) {
   const lesion = ['stp', 'ctp', 'grave', 'fatal'];
-  return lesion.includes(r.tipo) || lesion.includes(r.tipo_confirmado) || !!r.alto_potencial || (r.criterios_grave || []).length > 0;
+  // La clasificación confirmada por Coordinación prevalece sobre la preliminar.
+  return lesion.includes(r.tipo_confirmado || r.tipo) || !!r.alto_potencial || (r.criterios_grave || []).length > 0;
 }

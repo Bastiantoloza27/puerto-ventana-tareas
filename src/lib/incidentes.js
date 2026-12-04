@@ -35,9 +35,11 @@ export const ESTADOS_INC = {
 };
 
 const LESION = ["stp", "ctp", "grave", "fatal"];
-export const esGrave = (r) => ["grave", "fatal"].includes(r.tipo) || (r.criterios_grave || []).length > 0;
-// Punto 4.2: se analizan e investigan los CTP, STP y los de alto potencial.
-export const requiereInvestigacion = (r) => ["stp", "ctp", "grave", "fatal"].includes(r.tipo) || !!r.alto_potencial || esGrave(r);
+// La clasificación confirmada por Coordinación prevalece sobre la preliminar de quien reporta.
+export const tipoEfectivo = (r) => r.tipo_confirmado || r.tipo;
+export const esGrave = (r) => ["grave", "fatal"].includes(tipoEfectivo(r)) || (r.criterios_grave || []).length > 0;
+// Punto 4.2: se analizan e investigan los CTP, STP y los de alto potencial (misma regla que valida el servidor).
+export const requiereInvestigacion = (r) => LESION.includes(tipoEfectivo(r)) || !!r.alto_potencial || esGrave(r);
 
 export const ahora = () => ({ fecha: format(new Date(), "yyyy-MM-dd"), hora: format(new Date(), "HH:mm") });
 
@@ -63,9 +65,10 @@ export function gestionesDe(r) {
     push("suspension", "Suspensión inmediata de la faena afectada", "Inmediato", null);
     push("inspeccion_seremi", "Notificación a Inspección del Trabajo y SEREMI de Salud", "Inmediato", null);
   }
-  if (LESION.includes(r.tipo) || r.tipo === "trayecto") push("diat", "Declaración Individual de Accidente (DIAT)", "Según organismo administrador", null);
+  const tipo = tipoEfectivo(r);
+  if (LESION.includes(tipo) || tipo === "trayecto") push("diat", "Declaración Individual de Accidente (DIAT)", "Según organismo administrador", null);
   push("alerta", "Alerta de seguridad R3-P-011-SGI", "Opcional", null);
-  if (r.jurisdiccion_maritima && LESION.includes(r.tipo)) push("informe_final", "Informe final del accidente a Capitanía", "30 días corridos", ev && addDays(ev, 30));
+  if (r.jurisdiccion_maritima && LESION.includes(tipo)) push("informe_final", "Informe final del accidente a Capitanía", "30 días corridos", ev && addDays(ev, 30));
   return out;
 }
 

@@ -6,12 +6,18 @@ import { AVANCE } from "@/lib/investigacion";
 
 // Cabecera del expediente: incidente de origen, responsable, versiones y avance.
 export default function InvCabecera({ d }) {
-  const { expediente: e, incidente: r } = d;
+  const e = d.expediente;
+  const r = d.incidente || { folio: e.incidente_folio };
   const hechas = AVANCE.filter((s) => (e.secciones_listas || []).includes(s)).length;
   const pct = Math.round((hechas / AVANCE.length) * 100);
   return (
     <div className={card + " p-5 flex flex-col gap-4"}>
       <Link to="/coordinacion" className="self-start inline-flex items-center gap-1 text-xs text-[#2a64b8] font-medium"><ArrowLeft className="w-3.5 h-3.5" /> Coordinación</Link>
+      {(!d.incidente || r.anulado) && (
+        <div className="rounded-md bg-[#f6e4e0] border border-[#e8c3bb] text-[#9b3b2e] text-sm px-3.5 py-2.5">
+          {d.incidente ? `El reporte de origen fue anulado${r.anulacion?.motivo ? `: ${r.anulacion.motivo}` : ""}. El expediente se conserva para trazabilidad.` : "No se encontró el reporte de origen. El expediente se conserva para trazabilidad."}
+        </div>
+      )}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="font-mono text-xs text-[#2a64b8]">{e.folio} · INCIDENTE {r.folio}</div>
