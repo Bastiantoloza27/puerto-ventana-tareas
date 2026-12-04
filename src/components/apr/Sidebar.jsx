@@ -34,7 +34,6 @@ export default function Sidebar({ turnoBadge, novBadge, progBadge }) {
       {perfil === "inspector" ? <><Label>EMERGENCIAS</Label><Item to="/chequeo-equipos" label="Chequeo de equipos" /></> : perfil === "vigilante" ? <><Label>VIGILANCIA</Label><Item to="/vigilantes" label="Mis tareas" /></> : <>
       <Label>GENERAL</Label>
       <Item to="/" label="Inicio" />
-      <Item to="/soporte" label={perfil === "jefatura" ? "Soporte a asesores" : "Soporte"} badge={soporteNoLeido || ""} />
       {(user?.coordinador || perfil === "jefatura") && <Item to="/coordinacion" label="Coordinación" />}
       <Item to="/fiscalizacion" label="Fiscalización de Contratistas" lock={user?.role !== "admin"} />
       <Item to="/chequeo-equipos" label="Chequeo de equipos" lock={!(user?.coordinador || perfil === "jefatura")} />
@@ -53,6 +52,7 @@ export default function Sidebar({ turnoBadge, novBadge, progBadge }) {
       <Label>TRAZABILIDAD</Label>
       <Item to="/reportes" label="Reportes" />
       {isAdmin && <><Label>ADMINISTRACIÓN</Label><Item to="/usuarios" label="Usuarios y perfiles" /></>}
+      <Item to="/soporte" label="Soporte" badge={soporteNoLeido || ""} />
       </>}
       {realAdmin && perfil === "jefatura" && (
         <button onClick={() => setViewAs("asesor")} className="mt-3 mx-2.5 inline-flex items-center gap-1.5 text-xs text-[#9cc0f0] hover:text-white">

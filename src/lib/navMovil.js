@@ -16,7 +16,7 @@ const I = {
   vigMis: { to: "/vigilantes", label: "Mis tareas", Icon: Shield },
   rep: { to: "/reportes", label: "Reportes", Icon: BarChart3 },
   users: { to: "/usuarios", label: "Usuarios", full: "Usuarios y perfiles", Icon: Users },
-  soporte: { to: "/soporte", label: "Soporte", full: "Soporte a asesores", Icon: MessageCircle, badge: "soporte" },
+  soporte: { to: "/soporte", label: "Soporte", full: "Soporte", Icon: MessageCircle, badge: "soporte" },
 };
 
 export function navMovil(perfil, user) {

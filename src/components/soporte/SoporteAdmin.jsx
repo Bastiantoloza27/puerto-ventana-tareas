@@ -68,7 +68,7 @@ export default function SoporteAdmin({ user }) {
     <div className="flex flex-col gap-4">
       <CabeceraModulo
         eyebrow="SOPORTE INDIVIDUAL"
-        titulo="Soporte a asesores"
+        titulo="Soporte"
         texto="Conversaciones privadas con cada asesor de prevención: dudas, bloqueos o acompañamiento en terreno."
       />
       <div className="grid md:grid-cols-[300px_1fr] gap-4 items-start">
