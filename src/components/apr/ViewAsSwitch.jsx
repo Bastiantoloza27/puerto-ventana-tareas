@@ -7,13 +7,8 @@ export const setViewAs = (v) => { localStorage.setItem(VIEW_KEY, v); window.loca
 export default function ViewAsSwitch() {
   const { realAdmin, perfil } = usePerfil();
   if (!realAdmin) return null;
-  if (perfil === "jefatura") {
-    return (
-      <button onClick={() => setViewAs("asesor")} className="md:hidden self-start inline-flex items-center gap-1.5 text-xs text-[#2a64b8] font-medium">
-        <Eye className="w-3.5 h-3.5" /> Vista de asesor
-      </button>
-    );
-  }
+  // En móvil la vista de asesor se abre desde el menú "Más".
+  if (perfil === "jefatura") return null;
   return (
     <div className="flex items-center justify-between gap-3 flex-wrap rounded-md bg-[#fbf3dc] border border-[#e3c77a] text-[#5c4710] text-sm px-3.5 py-2.5">
       <span className="inline-flex items-center gap-2"><Eye className="w-4 h-4" /> Estás viendo como asesor</span>

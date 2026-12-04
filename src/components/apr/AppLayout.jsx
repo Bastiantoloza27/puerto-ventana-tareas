@@ -43,7 +43,7 @@ function AppShell() {
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-[#eef2f6] text-[#1c2526] font-body">
       <Sidebar turnoBadge={turnoBadge} novBadge={novCount || ""} progBadge={unpub} />
-      <main className="flex-1 min-w-0 px-4 md:px-8 pt-5 md:pt-7 pb-24 md:pb-10 flex flex-col gap-4 md:gap-5 bg-[linear-gradient(180deg,#dde6f1_0,#eef2f6_260px)]">
+      <main className="flex-1 min-w-0 px-4 md:px-8 pt-[calc(env(safe-area-inset-top)+1.25rem)] md:pt-7 pb-[calc(env(safe-area-inset-bottom)+6rem)] md:pb-10 flex flex-col gap-4 md:gap-5 bg-[linear-gradient(180deg,#dde6f1_0,#eef2f6_260px)]">
         <div className="flex flex-col md:flex-row md:flex-wrap justify-between md:items-end gap-3 md:gap-3.5">
           <div>
             <div className="font-mono text-[11px] md:text-xs font-medium text-[#2a64b8] tracking-[.08em]">{eyebrow}</div>

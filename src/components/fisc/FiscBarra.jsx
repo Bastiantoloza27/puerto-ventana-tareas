@@ -9,7 +9,7 @@ export default function FiscBarra({ f, recId, editable, dirty, busy, onGuardar, 
   const [pdf, setPdf] = useState(false);
   const bajar = async () => { setPdf(true); await attempt(() => descargarPdf(f), null, "No se pudo generar el PDF"); setPdf(false); };
   return (
-    <div className="sticky bottom-[66px] md:bottom-4 z-20 rounded-xl bg-white/95 backdrop-blur border border-[#dde5e4] shadow-[0_8px_24px_-12px_rgba(15,35,64,.35)] p-2.5 md:p-3 flex flex-wrap items-center gap-2">
+    <div className="sticky bottom-[calc(env(safe-area-inset-bottom)+68px)] md:bottom-4 z-20 rounded-xl bg-white/95 backdrop-blur border border-[#dde5e4] shadow-[0_8px_24px_-12px_rgba(15,35,64,.35)] p-2.5 md:p-3 flex flex-wrap items-center gap-2">
       {editable && (
         <>
           <button disabled={!!busy} onClick={() => onGuardar(false)} className={btnS + " min-h-[46px] flex-1 md:flex-none justify-center"}>
