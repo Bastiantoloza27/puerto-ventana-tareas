@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 import { txt, fechaLocal, moduloHabilitado, limpiarDatos, limpiarArchivos, requiereInvestigacion } from './helpers.ts';
+import { flujo, estadoDe, esCphs, jefaturaRequerida } from './flujo.ts';
 
 // Investigación de Incidentes: única puerta de entrada a los expedientes.
 // Cada llamada revisa primero la habilitación comercial y después el permiso de la persona.
@@ -58,7 +59,7 @@ export default async function (req) {
         incidente_id,
         incidente_folio: inc.folio || '',
         folio: inc.folio ? inc.folio.replace(/^INC/, 'INV') : 'INV-' + crypto.randomUUID().slice(0, 8).toUpperCase(),
-        estado: 'en_curso',
+        estado: 'en_investigacion',
         versiones: VERSIONES,
         responsable: autor,
         responsable_email: mail,
@@ -76,11 +77,40 @@ export default async function (req) {
       return json({ ok: true, id: nuevo.id });
     }
 
+    if (accion === 'config_jefatura') {
+      if (!admin) return json({ error: 'Solo Jefatura cambia esta configuración' }, 403);
+      const H = svc.HabilitacionModulo;
+      const rec = (await H.filter({ clave: 'investigacion_aprobacion_jefatura' }, { limit: 1 })).items[0];
+      const datos = { modo: body.requerida ? 'activado' : 'desactivado', nota: `Cambiado por ${autor} el ${fechaLocal(new Date())}` };
+      if (rec) await H.update(rec.id, datos); else await H.create({ clave: 'investigacion_aprobacion_jefatura', ...datos });
+      return json({ ok: true });
+    }
+
+    if (accion === 'lista') {
+      const resumen = (e) => ({ id: e.id, folio: e.folio, incidente_folio: e.incidente_folio, estado: estadoDe(e), responsable: e.responsable, created_date: e.created_date });
+      const [propios, asignados] = await Promise.all([
+        Exp.filter(admin ? {} : { equipo_emails: mail }, { sort: '-created_date', limit: 100 }),
+        Exp.filter({ 'acciones.responsable_email': mail }, { sort: '-created_date', limit: 100 }),
+      ]);
+      const mias = asignados.items.flatMap((e) => (e.acciones || []).filter((a) => a.responsable_email === mail)
+        .map((a) => ({ ...a, expediente_id: e.id, folio: e.folio, estado_expediente: estadoDe(e) })));
+      return json({ expedientes: propios.items.map(resumen), acciones: mias });
+    }
+
     const id = txt(body.id, 60);
     if (!id) return json({ error: 'Falta el expediente' }, 400);
     const exp = await Exp.get(id).catch(no404);
     if (!exp) return json({ error: 'Expediente no encontrado' }, 404);
-    if (!acceso(exp)) return json({ error: 'No integras el equipo investigador de este expediente' }, 403);
+    const responsableDe = accion === 'accion_avance' && (exp.acciones || []).some((a) => a.id === body.accion_id && a.responsable_email === mail);
+    if (!acceso(exp) && !responsableDe) return json({ error: 'No integras el equipo investigador de este expediente' }, 403);
+
+    const res = await flujo({ svc, Exp, exp, id, mail, autor, admin, audit, json }, accion, body);
+    if (res) return res;
+
+    // Las secciones de investigación quedan en solo lectura una vez enviado el informe.
+    if (['guardar', 'completar', 'evidencias', 'declaracion', 'anular_declaracion'].includes(accion) && estadoDe(exp) !== 'en_investigacion') {
+      return json({ error: 'El informe ya fue enviado a validación: las secciones de investigación quedan en solo lectura' }, 409);
+    }
 
     if (accion === 'obtener') {
       const [incidente, decl, hist] = await Promise.all([
@@ -88,7 +118,12 @@ export default async function (req) {
         Decl.filter({ expediente_id: id }, { sort: 'created_date', limit: 200 }),
         svc.AuditoriaInvestigacion.filter({ expediente_id: id }, { sort: '-created_date', limit: 200 }),
       ]);
-      return json({ expediente: exp, incidente, declaraciones: decl.items, historial: hist.items, gestiona_equipo: admin || exp.responsable_email === mail });
+      return json({
+        expediente: { ...exp, estado: estadoDe(exp) }, incidente, declaraciones: decl.items, historial: hist.items,
+        gestiona_equipo: admin || exp.responsable_email === mail,
+        es_equipo: acceso(exp), es_cphs: esCphs(exp, mail), es_admin: admin, mail,
+        jefatura_requerida: await jefaturaRequerida(svc),
+      });
     }
 
     if (accion === 'guardar') {

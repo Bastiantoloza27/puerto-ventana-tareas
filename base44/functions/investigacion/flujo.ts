@@ -1,0 +1,194 @@
+import { txt, limpiarArchivos } from './helpers.ts';
+
+// Etapas finales del P-011: relato, árbol de causas, plan de acciones, seguimiento,
+// validación del Comité Paritario y cierre. Cada paso exige el estado que corresponde.
+export const CPHS = 'Comité Paritario (CPHS)';
+export const estadoDe = (e) => (!e.estado || e.estado === 'en_curso' ? 'en_investigacion' : e.estado);
+export const esCphs = (e, mail) => (e.equipo || []).some((p) => p.rol === CPHS && String(p.email || '').toLowerCase() === mail);
+export async function jefaturaRequerida(svc) {
+  const r = (await svc.HabilitacionModulo.filter({ clave: 'investigacion_aprobacion_jefatura' }, { limit: 1 })).items[0];
+  return r?.modo === 'activado';
+}
+const fecha = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? v : '');
+const lista = (v) => (Array.isArray(v) ? v : []);
+const ahora = () => new Date().toISOString();
+
+function hayCiclo(hechos) {
+  const mapa = Object.fromEntries(hechos.map((h) => [h.id, h.antecedentes.map((a) => a.id)]));
+  const marca = {};
+  const visitar = (id) => {
+    if (marca[id] === 1) return true;
+    if (marca[id] === 2) return false;
+    marca[id] = 1;
+    for (const a of mapa[id] || []) if (visitar(a)) return true;
+    marca[id] = 2;
+    return false;
+  };
+  return hechos.some((h) => visitar(h.id));
+}
+
+export async function flujo(c, accion, body) {
+  const { svc, Exp, exp, id, mail, autor, admin, audit, json } = c;
+  const est = estadoDe(exp);
+  const equipo = admin || (exp.equipo_emails || []).includes(mail);
+  const soloEquipo = () => (equipo ? null : json({ error: 'Solo el equipo investigador realiza esta acción' }, 403));
+  const exigir = (...e) => (e.includes(est) ? null : json({ error: 'La acción no corresponde al estado actual del expediente' }, 409));
+  const acciones = exp.acciones || [];
+
+  if (accion === 'relato') {
+    const err = soloEquipo() || exigir('en_investigacion'); if (err) return err;
+    const previos = Object.fromEntries((exp.analisis?.hechos || []).map((h) => [h.id, h]));
+    const hechos = lista(body.hechos).slice(0, 100)
+      .map((h) => ({ id: txt(h?.id, 60) || crypto.randomUUID(), texto: txt(h?.texto, 1000).trim(), tipo: h?.tipo === 'permanente' ? 'permanente' : 'variacion' }))
+      .filter((h) => h.texto);
+    const ids = new Set(hechos.map((h) => h.id));
+    hechos.forEach((h) => { h.antecedentes = (previos[h.id]?.antecedentes || []).filter((a) => ids.has(a.id)); });
+    const final_id = ids.has(exp.analisis?.final_id) ? exp.analisis.final_id : '';
+    await Exp.update(id, { analisis: { relato: txt(body.relato, 20000), hechos, final_id } });
+    await audit(id, 'Relato y listado de hechos guardados', `${hechos.length} hecho(s)`);
+    return json({ ok: true });
+  }
+
+  if (accion === 'arbol') {
+    const err = soloEquipo() || exigir('en_investigacion'); if (err) return err;
+    const hechos = exp.analisis?.hechos || [];
+    const ids = new Set(hechos.map((h) => h.id));
+    const enl = body.enlaces && typeof body.enlaces === 'object' ? body.enlaces : {};
+    const nuevos = hechos.map((h) => ({
+      ...h,
+      antecedentes: lista(enl[h.id]).slice(0, 20).map((a) => ({ id: txt(a?.id, 60), aparente: !!a?.aparente })).filter((a) => ids.has(a.id) && a.id !== h.id),
+    }));
+    if (hayCiclo(nuevos)) return json({ error: 'El árbol tiene un ciclo: un hecho no puede terminar siendo antecedente de sí mismo' }, 400);
+    const final_id = ids.has(body.final_id) ? body.final_id : '';
+    await Exp.update(id, { analisis: { ...(exp.analisis || {}), hechos: nuevos, final_id } });
+    await audit(id, 'Árbol de causas guardado', `${nuevos.reduce((n, h) => n + h.antecedentes.length, 0)} vínculo(s)`);
+    return json({ ok: true });
+  }
+
+  if (accion === 'causas') {
+    const err = soloEquipo() || exigir('en_investigacion'); if (err) return err;
+    const hechoIds = new Set((exp.analisis?.hechos || []).map((h) => h.id));
+    const causas = lista(body.causas).slice(0, 100)
+      .map((x) => ({ id: txt(x?.id, 60) || crypto.randomUUID(), hecho_id: txt(x?.hecho_id, 60), codigo: txt(x?.codigo, 8), glosa: txt(x?.glosa, 500), detalle: txt(x?.detalle, 500) }))
+      .filter((x) => x.codigo && hechoIds.has(x.hecho_id));
+    const causaIds = new Set(causas.map((x) => x.id));
+    const previas = Object.fromEntries(acciones.map((a) => [a.id, a]));
+    const plan = lista(body.acciones).slice(0, 100)
+      .map((a) => ({
+        ...(previas[a?.id] || {}),
+        id: txt(a?.id, 60) || crypto.randomUUID(),
+        causa_id: causaIds.has(a?.causa_id) ? a.causa_id : '',
+        medida: txt(a?.medida, 2000).trim(),
+        tipo: a?.tipo === 'preventiva' ? 'preventiva' : 'correctiva',
+        relacionada: txt(a?.relacionada, 300),
+        responsable: txt(a?.responsable, 200).trim(),
+        responsable_email: txt(a?.responsable_email, 200).trim().toLowerCase(),
+        plazo: fecha(a?.plazo),
+        estado: previas[a?.id]?.estado || 'pendiente',
+      }))
+      .filter((a) => a.medida)
+      .map((a, i) => ({ ...a, numero: i + 1 }));
+    await Exp.update(id, { causas, acciones: plan });
+    await audit(id, 'Causas y medidas de control guardadas', `${causas.length} causa(s), ${plan.length} medida(s)`);
+    return json({ ok: true });
+  }
+
+  if (accion === 'enviar_validacion') {
+    const err = soloEquipo() || exigir('en_investigacion'); if (err) return err;
+    const a = exp.analisis || {};
+    const faltan = [];
+    if (!String(a.relato || '').trim()) faltan.push('relato final');
+    if (!(a.hechos || []).length) faltan.push('listado de hechos');
+    if (!a.final_id) faltan.push('último hecho del árbol de causas');
+    if (!(exp.causas || []).length) faltan.push('causas codificadas');
+    if (!acciones.length) faltan.push('medidas de control');
+    if (acciones.some((x) => !x.responsable || !x.plazo || !x.causa_id)) faltan.push('causa, responsable y plazo en cada medida');
+    if (faltan.length) return json({ error: 'Falta completar: ' + faltan.join(', ') }, 400);
+    const ronda = (exp.ronda_informe || 0) + 1;
+    await Exp.update(id, { estado: 'pendiente_validacion', ronda_informe: ronda });
+    await audit(id, 'Informe enviado a validación del Comité Paritario', `Ronda ${ronda}`);
+    return json({ ok: true });
+  }
+
+  if (accion === 'validar_informe' || accion === 'verificar_cierre') {
+    const etapa = accion === 'validar_informe' ? 'informe' : 'cierre';
+    const err = exigir(etapa === 'informe' ? 'pendiente_validacion' : 'pendiente_verificacion'); if (err) return err;
+    const rol = body.rol === 'jefatura' ? 'jefatura' : 'cphs';
+    const jefReq = await jefaturaRequerida(svc);
+    if (rol === 'cphs' && !esCphs(exp, mail)) return json({ error: 'Solo un integrante del Comité Paritario registrado en el equipo investigador puede validar' }, 403);
+    if (rol === 'jefatura' && (!admin || !jefReq)) return json({ error: 'La aprobación de Jefatura no está habilitada para tu cuenta' }, 403);
+    const resultado = body.resultado === 'observado' ? 'observado' : 'aprobado';
+    const obs = txt(body.observaciones, 2000).trim();
+    if (resultado === 'observado' && !obs) return json({ error: 'Indica las observaciones para devolver' }, 400);
+    if (etapa === 'cierre' && resultado === 'aprobado' && acciones.some((x) => x.estado !== 'verificada')) {
+      return json({ error: 'Hay medidas correctivas pendientes o sin verificar' }, 409);
+    }
+    const ronda = etapa === 'informe' ? exp.ronda_informe || 1 : exp.ronda_cierre || 1;
+    const previas = (exp.validaciones || []).filter((x) => x.etapa === etapa && x.ronda === ronda && x.resultado === 'aprobado');
+    if (resultado === 'aprobado' && previas.some((x) => x.rol === rol)) return json({ error: 'Esta aprobación ya quedó registrada' }, 409);
+    const v = { etapa, ronda, rol, resultado, usuario: autor, email: mail, fecha: ahora(), observaciones: obs };
+    const aprob = resultado === 'aprobado' ? [...previas, v] : [];
+    let estado = est;
+    if (resultado === 'observado') estado = etapa === 'informe' ? 'en_investigacion' : 'en_seguimiento';
+    else if (aprob.some((x) => x.rol === 'cphs') && (!jefReq || aprob.some((x) => x.rol === 'jefatura'))) estado = etapa === 'informe' ? 'informe_validado' : 'cerrado';
+    await Exp.update(id, { validaciones: [...(exp.validaciones || []), v], estado, ...(estado === 'cerrado' ? { cerrado_en: v.fecha } : {}) });
+    const quien = rol === 'cphs' ? 'Comité Paritario' : 'Jefatura';
+    const que = etapa === 'informe' ? 'informe de investigación' : 'cierre definitivo';
+    await audit(id, `${resultado === 'aprobado' ? 'Aprobado' : 'Observado'} por ${quien}: ${que}`, obs);
+    return json({ ok: true, estado });
+  }
+
+  if (accion === 'iniciar_seguimiento') {
+    const err = soloEquipo() || exigir('informe_validado'); if (err) return err;
+    await Exp.update(id, { estado: 'en_seguimiento' });
+    await audit(id, 'Seguimiento de acciones correctivas iniciado', `${acciones.length} medida(s)`);
+    return json({ ok: true });
+  }
+
+  if (accion === 'accion_avance' || accion === 'verificar_accion') {
+    const err = exigir('en_seguimiento'); if (err) return err;
+    const a = acciones.find((x) => x.id === body.accion_id);
+    if (!a) return json({ error: 'Medida no encontrada' }, 404);
+    let cambios;
+    if (accion === 'accion_avance') {
+      if (!equipo && a.responsable_email !== mail) return json({ error: 'Solo el responsable de la medida o el equipo investigador registra avances' }, 403);
+      if (['cierre_solicitado', 'verificada'].includes(a.estado)) return json({ error: 'La medida ya tiene su cierre solicitado o verificado' }, 409);
+      cambios = {
+        ejecucion_fecha: fecha(body.ejecucion_fecha), aplicada: ['si', 'no'].includes(body.aplicada) ? body.aplicada : '',
+        razones: txt(body.razones, 2000), avance_obs: txt(body.avance_obs, 2000), evidencias: limpiarArchivos(body.evidencias), estado: 'en_ejecucion',
+      };
+      if (body.solicitar) {
+        if (!cambios.ejecucion_fecha) return json({ error: 'Indica la fecha real de implementación' }, 400);
+        if (cambios.aplicada !== 'si') return json({ error: 'Para solicitar el cierre la medida debe estar aplicada' }, 400);
+        if (!cambios.evidencias.length) return json({ error: 'Adjunta al menos una evidencia de ejecución' }, 400);
+        cambios.estado = 'cierre_solicitado';
+        cambios.solicitud = { usuario: autor, email: mail, fecha: ahora(), obs: cambios.avance_obs };
+      }
+    } else {
+      if (!esCphs(exp, mail)) return json({ error: 'Solo un integrante del Comité Paritario verifica las medidas' }, 403);
+      if (a.estado !== 'cierre_solicitado') return json({ error: 'La medida no tiene un cierre solicitado' }, 409);
+      const ok = body.resultado !== 'rechazada';
+      const obs = txt(body.observaciones, 2000).trim();
+      if (!ok && !obs) return json({ error: 'Indica por qué no se verifica la medida' }, 400);
+      cambios = { estado: ok ? 'verificada' : 'en_ejecucion', verificacion: { resultado: ok ? 'verificada' : 'rechazada', usuario: autor, email: mail, fecha: ahora(), obs } };
+    }
+    await Exp.update(id, { acciones: acciones.map((x) => (x.id === a.id ? { ...x, ...cambios } : x)) });
+    const etiqueta = accion === 'verificar_accion'
+      ? (cambios.estado === 'verificada' ? 'Medida verificada' : 'Medida no verificada')
+      : (cambios.estado === 'cierre_solicitado' ? 'Cierre de medida solicitado' : 'Avance de medida registrado');
+    await audit(id, `${etiqueta}: N° ${a.numero}`, cambios.verificacion?.obs || cambios.avance_obs || '');
+    return json({ ok: true });
+  }
+
+  if (accion === 'solicitar_cierre_final') {
+    const err = soloEquipo() || exigir('en_seguimiento'); if (err) return err;
+    const sin = acciones.filter((x) => x.estado !== 'verificada').length;
+    if (sin) return json({ error: `Hay ${sin} medida(s) pendientes o sin verificar` }, 409);
+    const ronda = (exp.ronda_cierre || 0) + 1;
+    await Exp.update(id, { estado: 'pendiente_verificacion', ronda_cierre: ronda });
+    await audit(id, 'Verificación final solicitada al Comité Paritario', `Ronda ${ronda}`);
+    return json({ ok: true });
+  }
+
+  return null;
+}

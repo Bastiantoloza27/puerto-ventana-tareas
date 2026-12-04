@@ -13,12 +13,43 @@ export const SECCIONES = [
   ["equipo", "Equipo investigador", "R2"],
   ["declaraciones", "Declaraciones", "R1"],
   ["recoleccion", "Recolección de información", "R3"],
+  ["relato", "Relato y listado de hechos", "R2"],
+  ["arbol", "Árbol de causas", "R2"],
+  ["causas", "Causas y medidas de control", "R2"],
+  ["seguimiento", "Seguimiento de medidas", "R2"],
+  ["cierre", "Validación y cierre", "P-011"],
   ["historial", "Historial de cambios", ""],
 ];
 export const AVANCE = SECCIONES.slice(0, 5).map((s) => s[0]);
-export const PROXIMAS = ["Relato y listado de hechos", "Árbol de causas", "Causas y medidas de control", "Seguimiento de medidas", "Informe final y cierre"];
 
-export const ROLES_EQUIPO = ["Comité Paritario (CPHS)", "Prevención de Riesgos", "Jefatura de área", "Otro participante"];
+export const CPHS = "Comité Paritario (CPHS)";
+export const ROLES_EQUIPO = [CPHS, "Prevención de Riesgos", "Jefatura de área", "Otro participante"];
+
+// Flujo formal del expediente: el informe y el cierre definitivo se validan por separado.
+export const ESTADOS_EXP = [
+  ["en_investigacion", "En investigación"],
+  ["pendiente_validacion", "Pendiente de validación"],
+  ["informe_validado", "Informe de investigación validado"],
+  ["en_seguimiento", "En seguimiento de acciones correctivas"],
+  ["pendiente_verificacion", "Pendiente de verificación final"],
+  ["cerrado", "Cerrado"],
+];
+export const estadoExp = (e) => (!e || e === "en_curso" ? "en_investigacion" : e);
+export const nombreEstado = (e) => (ESTADOS_EXP.find((x) => x[0] === estadoExp(e)) || ESTADOS_EXP[0])[1];
+
+export const ESTADOS_ACC = {
+  pendiente: ["Pendiente", "bg-[#fbf3dc] text-[#7a5d0e]"],
+  en_ejecucion: ["En ejecución", "bg-[#dbe7f7] text-[#16386a]"],
+  cierre_solicitado: ["Cierre solicitado", "bg-[#e7e2f3] text-[#46386e]"],
+  verificada: ["Verificada", "bg-[#e3f4ea] text-[#1f6b40]"],
+};
+const hoy = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Santiago" });
+export const vencida = (a) => ["pendiente", "en_ejecucion"].includes(a.estado || "pendiente") && !!a.plazo && a.plazo < hoy();
+
+// Matriz de factores de causas (Anexo 3 del P-011-SGI v12), cargada tal cual desde el procedimiento.
+export const MATRIZ_URL = "https://base44.app/api/apps/6acfba2bbe6123d4e500ba2b/files/mp/public/6acfba2bbe6123d4e500ba2b/e3f6895e902e1e8ced1db06a3b38a5c3_matriz-causas-p011.json";
+export const fechaCl = (iso) => (iso ? new Date(iso).toLocaleString("es-CL", { timeZone: "America/Santiago", dateStyle: "short", timeStyle: "short" }) : "");
+export const fechaCorta = (d) => (d ? d.split("-").reverse().join("-") : "—");
 
 // Campos: [clave, etiqueta, tipo, ayuda]
 export const TRABAJADOR = [

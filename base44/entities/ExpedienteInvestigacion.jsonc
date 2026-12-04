@@ -16,16 +16,22 @@
     "estado": {
       "type": "string",
       "enum": [
-        "en_curso",
-        "en_revision",
+        "en_investigacion",
+        "pendiente_validacion",
+        "informe_validado",
+        "en_seguimiento",
+        "pendiente_verificacion",
         "cerrado"
       ],
       "enumColors": [
         "blue",
+        "yellow",
         "purple",
+        "blue",
+        "yellow",
         "green"
       ],
-      "default": "en_curso"
+      "default": "en_investigacion"
     },
     "versiones": {
       "type": "object",
@@ -106,6 +112,204 @@
         "type": "string"
       },
       "description": "Secciones que el equipo marc\u00f3 como completas"
+    },
+    "analisis": {
+      "type": "object",
+      "description": "R2: relato final, listado de hechos y \u00e1rbol de causas",
+      "properties": {
+        "relato": {
+          "type": "string"
+        },
+        "final_id": {
+          "type": "string",
+          "description": "\u00daltimo hecho del \u00e1rbol: la lesi\u00f3n o da\u00f1o"
+        },
+        "hechos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "texto": {
+                "type": "string"
+              },
+              "tipo": {
+                "type": "string",
+                "description": "variacion | permanente"
+              },
+              "antecedentes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "aparente": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "causas": {
+      "type": "array",
+      "description": "Causas asociadas a los hechos, codificadas con el Anexo 3 del P-011",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "hecho_id": {
+            "type": "string"
+          },
+          "codigo": {
+            "type": "string"
+          },
+          "glosa": {
+            "type": "string"
+          },
+          "detalle": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "acciones": {
+      "type": "array",
+      "description": "Plan de acciones correctivas y preventivas con su seguimiento",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "numero": {
+            "type": "number"
+          },
+          "causa_id": {
+            "type": "string"
+          },
+          "medida": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string",
+            "description": "correctiva | preventiva"
+          },
+          "relacionada": {
+            "type": "string",
+            "description": "Puesto, equipo o taller"
+          },
+          "responsable": {
+            "type": "string"
+          },
+          "responsable_email": {
+            "type": "string"
+          },
+          "plazo": {
+            "type": "string"
+          },
+          "estado": {
+            "type": "string",
+            "description": "pendiente | en_ejecucion | cierre_solicitado | verificada"
+          },
+          "ejecucion_fecha": {
+            "type": "string",
+            "description": "Fecha real de implementaci\u00f3n"
+          },
+          "aplicada": {
+            "type": "string",
+            "description": "si | no"
+          },
+          "razones": {
+            "type": "string",
+            "description": "Razones de la no implementaci\u00f3n o demora"
+          },
+          "avance_obs": {
+            "type": "string"
+          },
+          "evidencias": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string"
+                },
+                "is_img": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "solicitud": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Solicitud de cierre del responsable: usuario, email, fecha, obs"
+          },
+          "verificacion": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Verificaci\u00f3n del Comit\u00e9 Paritario: resultado, usuario, email, fecha, obs"
+          }
+        }
+      }
+    },
+    "validaciones": {
+      "type": "array",
+      "description": "Validaciones del informe y verificaciones del cierre, con qui\u00e9n, cu\u00e1ndo y observaciones",
+      "items": {
+        "type": "object",
+        "properties": {
+          "etapa": {
+            "type": "string",
+            "description": "informe | cierre"
+          },
+          "ronda": {
+            "type": "number"
+          },
+          "rol": {
+            "type": "string",
+            "description": "cphs | jefatura"
+          },
+          "resultado": {
+            "type": "string",
+            "description": "aprobado | observado"
+          },
+          "usuario": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "fecha": {
+            "type": "string"
+          },
+          "observaciones": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ronda_informe": {
+      "type": "number"
+    },
+    "ronda_cierre": {
+      "type": "number"
+    },
+    "cerrado_en": {
+      "type": "string"
     }
   },
   "required": [

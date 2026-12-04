@@ -14,7 +14,7 @@ import PerfilGate from "@/components/apr/PerfilGate";
 import TurnosReabiertos from "@/components/apr/TurnosReabiertos";
 import FechaTurnoPicker from "@/components/apr/FechaTurnoPicker";
 
-const TITLES = { "/": "Inicio", "/turno": "Mi turno", "/cierre": "Novedades y cierre", "/programacion": "Programación del turno", "/reportes": "Reportes", "/catalogo": "Catálogo de actividades", "/usuarios": "Usuarios y perfiles", "/configuracion": "Configuración inicial", "/vigilantes": "Vigilantes", "/coordinacion": "Coordinación", "/incidentes": "Reporte de incidente", "/investigacion": "Investigación de incidente", "/fiscalizacion": "Fiscalización de Contratistas", "/chequeo-equipos": "Chequeo de Equipos de Emergencia" };
+const TITLES = { "/": "Inicio", "/turno": "Mi turno", "/cierre": "Novedades y cierre", "/programacion": "Programación del turno", "/reportes": "Reportes", "/catalogo": "Catálogo de actividades", "/usuarios": "Usuarios y perfiles", "/configuracion": "Configuración inicial", "/vigilantes": "Vigilantes", "/coordinacion": "Coordinación", "/incidentes": "Reporte de incidente", "/investigacion": "Investigaciones de incidentes", "/fiscalizacion": "Fiscalización de Contratistas", "/chequeo-equipos": "Chequeo de Equipos de Emergencia" };
 
 export default function AppLayout() {
   return <PerfilGate><AppShell /></PerfilGate>;
