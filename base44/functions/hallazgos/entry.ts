@@ -4,8 +4,8 @@ import { txt, json, no404, fechaOk } from '../../shared/registros.ts';
 
 // Reporte de Condiciones: registro de hallazgos en terreno con fotografías, ficha por correo y seguimiento hasta el cierre.
 // Lo usa todo el Equipo de Prevención (Jefatura, coordinadores y asesores); vigilantes e inspectores no tienen acceso.
-const PARA = ['luis.fuentes@pvsa.cl', 'hector.campos@pvsa.cl', 'sebastian.garrido@pvsa.cl'];
-const CC = ['isabel.vicente@pvsa.cl', 'marco.andrades@pvsa.cl', 'jorge.concha@pvsa.cl', 'prevencion.riesgos@pvsa.cl'];
+// Todos reciben la ficha como destinatarios directos, al mismo tiempo (sin copia).
+const DESTINOS = ['luis.fuentes@pvsa.cl', 'hector.campos@pvsa.cl', 'sebastian.garrido@pvsa.cl', 'isabel.vicente@pvsa.cl', 'marco.andrades@pvsa.cl', 'jorge.concha@pvsa.cl', 'prevencion.riesgos@pvsa.cl'];
 const TZ = 'America/Santiago';
 const ETIQ = { abierto: 'Abierto', en_proceso: 'En proceso', cerrado: 'Cerrado' };
 const fotosDe = (v) => (Array.isArray(v) ? v : []).slice(0, 3)
@@ -16,7 +16,7 @@ async function enviarFicha(sr, H, r) {
     id: r.id, folio: r.folio, fecha: r.fecha.split('-').reverse().join('-'), hora: r.hora, reportante: r.reportante,
     sector: r.sector, lugar: r.lugar, descripcion: r.descripcion, responsable: r.responsable || 'Por definir',
     plazo: r.plazo ? r.plazo.split('-').reverse().join('-') : 'Por definir', fotos: String(r.fotos.length),
-    para: PARA.join('; '), cc: CC.join('; '),
+    destinatarios: DESTINOS.join('; '),
   };
   const attachments = r.fotos.map((f, i) => ({ filename: `${r.folio}-foto-${i + 1}.${(f.name.split('.').pop() || 'jpg').toLowerCase()}`, file_url: f.uri }));
   const enviar = async (to) => {
@@ -27,7 +27,7 @@ async function enviarFicha(sr, H, r) {
     if (res?.success === false) console.error(`Ficha no enviada a ${to}:`, res.reason || res.message);
     return res?.success !== false;
   };
-  const resultados = await Promise.allSettled([...PARA, ...CC].map(enviar));
+  const resultados = await Promise.allSettled(DESTINOS.map(enviar));
   await H.update(r.id, { correo_enviados: resultados.filter((x) => x.status === 'fulfilled' && x.value).length });
 }
 
@@ -89,10 +89,14 @@ export default async function (req) {
     }
 
     if (body.accion === 'cerrar') {
+      // Cierre administrativo: quien cierra verificó el terreno y adjunta la evidencia del levantamiento.
       const obs = txt(body.obs, 2000);
+      const cierre_evidencias = fotosDe(body.evidencias);
+      if (!body.verificado) return json({ error: 'Confirma que verificaste en terreno que la condición fue levantada' }, 400);
+      if (!cierre_evidencias.length) return json({ error: 'Adjunta al menos una fotografía del levantamiento' }, 400);
       await H.update(r.id, {
-        estado: 'cerrado', cerrado_en: new Date().toISOString(), cerrado_por: autor, cierre_obs: obs,
-        historial: [...(r.historial || []), paso('Hallazgo cerrado', obs || 'Condición solucionada')],
+        estado: 'cerrado', cerrado_en: new Date().toISOString(), cerrado_por: autor, cierre_obs: obs, cierre_evidencias,
+        historial: [...(r.historial || []), paso('Hallazgo cerrado tras verificación en terreno', `${obs || 'Condición levantada'} · ${cierre_evidencias.length} foto(s) de evidencia`)],
       });
       return json({ ok: true });
     }

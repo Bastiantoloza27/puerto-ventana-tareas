@@ -50,6 +50,7 @@ export default function HalDetalle({ id, onClose }) {
               <div className="font-semibold">Cerrado por {h.cerrado_por}</div>
               <div>{new Date(h.cerrado_en).toLocaleString("es-CL", { timeZone: "America/Santiago" })}</div>
               {h.cierre_obs && <div className="mt-1.5 text-[#2b4a37]">{h.cierre_obs}</div>}
+              {!!h.cierre_evidencias?.length && <div className="grid grid-cols-3 gap-2 mt-3">{h.cierre_evidencias.map((f) => <FotoThumb key={f.uri} foto={f} />)}</div>}
             </div>
           ) : (
             <>

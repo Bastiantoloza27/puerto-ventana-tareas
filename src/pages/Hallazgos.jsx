@@ -7,7 +7,7 @@ import HalLista from "@/components/hal/HalLista";
 import HalForm from "@/components/hal/HalForm";
 import HalDetalle from "@/components/hal/HalDetalle";
 
-const TABS = [["abiertos", "Abiertos"], ["mios", "Mis reportes"], ["cerrados", "Cerrados"]];
+const TABS = [["abiertos", "Abiertos del equipo"], ["mios", "Mis reportes"], ["cerrados", "Cerrados"]];
 
 // Reporte de Condiciones: registro de hallazgos en terreno y su seguimiento hasta el cierre.
 export default function Hallazgos() {

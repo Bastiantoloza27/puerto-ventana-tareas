@@ -81,6 +81,24 @@
     "cierre_obs": {
       "type": "string"
     },
+    "cierre_evidencias": {
+      "type": "array",
+      "description": "Fotograf\u00edas del levantamiento verificado en terreno al cerrar (archivos privados)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "uri": {
+            "type": "string"
+          },
+          "is_img": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
     "correo_enviados": {
       "type": "number",
       "description": "Destinatarios a los que lleg\u00f3 la ficha"

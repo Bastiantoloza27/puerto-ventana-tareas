@@ -2,11 +2,12 @@ import { useState } from "react";
 import { Camera, ImagePlus, Loader2 } from "lucide-react";
 import { uploadFiles } from "@/lib/aprActions";
 import { attempt } from "@/lib/safe";
-import { MAX_FOTOS, MIN_FOTOS } from "@/lib/hallazgos";
+import { MAX_FOTOS as MAX_DEF, MIN_FOTOS as MIN_DEF } from "@/lib/hallazgos";
 import FotoThumb from "@/components/hal/FotoThumb";
 
 // Carga de 2 a 3 fotografías del hallazgo, desde la cámara o la galería.
-export default function HalFotos({ fotos, setFotos }) {
+export default function HalFotos({ fotos, setFotos, min = MIN_DEF, max = MAX_DEF }) {
+  const MIN_FOTOS = min, MAX_FOTOS = max;
   const [busy, setBusy] = useState(false);
   const lleno = fotos.length >= MAX_FOTOS;
   const pick = async (e) => {

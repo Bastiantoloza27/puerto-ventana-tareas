@@ -5,6 +5,7 @@ import { card } from "@/lib/apr";
 import { attempt } from "@/lib/safe";
 import { hal, SECTORES, inp, lbl, MIN_FOTOS } from "@/lib/hallazgos";
 import HalFotos from "@/components/hal/HalFotos";
+import HalDuplicados from "@/components/hal/HalDuplicados";
 
 const Campo = ({ t, children }) => <label className="flex flex-col gap-1.5"><span className={lbl}>{t}</span>{children}</label>;
 
@@ -33,6 +34,7 @@ export default function HalForm({ onClose, onCreado }) {
       </div>
       <div className={card + " p-4 md:p-5 flex flex-col gap-4"}>
         <Campo t="Sector / área"><select value={d.sector} onChange={set("sector")} className={inp}><option value="">Selecciona…</option>{SECTORES.map((s) => <option key={s}>{s}</option>)}</select></Campo>
+        <HalDuplicados sector={d.sector} onOpen={onCreado} />
         <Campo t="Lugar específico"><input value={d.lugar} onChange={set("lugar")} placeholder="Ej. Correa 4, acceso norte" className={inp} /></Campo>
         <Campo t="Descripción del hallazgo"><textarea value={d.descripcion} onChange={set("descripcion")} rows={4} placeholder="Qué se observó y por qué es un riesgo" className={inp + " py-2.5 min-h-[110px]"} /></Campo>
       </div>
