@@ -1,0 +1,140 @@
+{
+  "name": "ChecklistCamion",
+  "type": "object",
+  "properties": {
+    "folio": {
+      "type": "string"
+    },
+    "fecha": {
+      "type": "string",
+      "format": "date",
+      "description": "Fecha de inspecci\u00f3n, la fija el sistema al registrar"
+    },
+    "hora": {
+      "type": "string",
+      "description": "Hora de inspecci\u00f3n, la fija el sistema al registrar"
+    },
+    "buque": {
+      "type": "string",
+      "description": "Buque / faena de porteo"
+    },
+    "patente_camion": {
+      "type": "string"
+    },
+    "patente_rampla": {
+      "type": "string"
+    },
+    "empresa": {
+      "type": "string",
+      "description": "Empresa de transporte"
+    },
+    "origen": {
+      "type": "string"
+    },
+    "destino": {
+      "type": "string"
+    },
+    "conductor": {
+      "type": "string"
+    },
+    "documentos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "estado": {
+            "type": "string",
+            "description": "vigente | vencido | na"
+          },
+          "vencimiento": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "respuestas": {
+      "type": "array",
+      "description": "\u00cdtems SI/NO del R-001-PEM",
+      "items": {
+        "type": "object",
+        "properties": {
+          "seccion": {
+            "type": "string"
+          },
+          "item": {
+            "type": "string"
+          },
+          "valor": {
+            "type": "string",
+            "description": "si | no"
+          }
+        }
+      }
+    },
+    "hallazgos": {
+      "type": "number"
+    },
+    "observaciones": {
+      "type": "string"
+    },
+    "resultado": {
+      "type": "string",
+      "enum": [
+        "aprobado",
+        "rechazado"
+      ],
+      "enumColors": [
+        "green",
+        "red"
+      ]
+    },
+    "inspector": {
+      "type": "string"
+    },
+    "inspector_email": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "fecha",
+    "patente_camion",
+    "inspector_email"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.inspector_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "data.coordinador": true
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
