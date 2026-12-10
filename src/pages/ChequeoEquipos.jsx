@@ -2,8 +2,6 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Plus, Loader2 } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
-import { Lock } from "lucide-react";
-import usePerfil from "@/hooks/usePerfil";
 import { cheq } from "@/lib/chequeo";
 import CabeceraModulo from "@/components/apr/CabeceraModulo";
 import VistaPrevia from "@/components/apr/VistaPrevia";
@@ -17,12 +15,10 @@ import DerrPanel from "@/components/derr/DerrPanel";
 
 export default function ChequeoEquipos() {
   const { user } = useAuth();
-  const { perfil } = usePerfil();
   const panel = user?.role === "admin" || !!user?.coordinador;
-  const equipos = panel || perfil === "inspector";
-  // Control de derrames: registran Jefatura, coordinadores y asesores.
-  const derrames = panel || perfil === "asesor";
-  const acceso = equipos || derrames;
+  // Las tres funcionalidades (unidades, checklist de camiones y control de derrames) están abiertas para todo el personal.
+  const equipos = true;
+  const derrames = true;
   const [abierto, setAbierto] = useState(null);
   const [vista, setVista] = useState(equipos ? "unidades" : "derrames");
   const [camionNuevo, setCamionNuevo] = useState(false);

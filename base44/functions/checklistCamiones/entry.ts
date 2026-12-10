@@ -11,8 +11,8 @@ export default async function (req) {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me().catch((e) => (e.status === 401 ? null : Promise.reject(e)));
     if (!user) return json({ error: 'Debes iniciar sesión' }, 401);
+    // Abierto a todo el personal; Jefatura y coordinadores supervisan todos los registros.
     const panel = user.role === 'admin' || !!user.coordinador;
-    if (!panel && user.perfil !== 'inspector') return json({ error: 'Sin acceso a este módulo' }, 403);
 
     const body = await req.json().catch(() => ({}));
     const sr = base44.asServiceRole;
