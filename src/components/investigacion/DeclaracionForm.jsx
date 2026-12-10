@@ -31,11 +31,12 @@ export default function DeclaracionForm({ id, inc, inicial, onClose, onSaved }) 
       <Bloque titulo="3 · Declaración">
         <textarea rows={10} value={v.declaracion || ""} onChange={(e) => set("declaracion", e.target.value)} className={inp} />
       </Bloque>
-      <Bloque titulo="4 · Autentificación" nota="El R1 lleva nombre, firma y huella dactilar del declarante. Adjunta aquí el original firmado (se guarda de forma privada).">
+      <Bloque titulo="4 · Autentificación (obligatorio)" nota="El R1 lleva nombre, firma y huella dactilar del declarante. Adjunta el archivo o una fotografía de la declaración original escrita a mano y firmada (se guarda de forma privada). Sin este archivo la declaración no se puede guardar.">
+        {!adj.length && <div className="mb-2 text-xs rounded-md bg-[#fbf3dc] text-[#5c4710] px-3 py-2">Falta adjuntar la declaración original firmada.</div>}
         <EvidenceList items={adj} editable onAdd={(n) => setAdj((a) => [...a, ...n])} onRemove={(i) => setAdj((a) => a.filter((_, j) => j !== i))} />
       </Bloque>
       <div className="flex gap-2 pt-4 border-t border-[#e3e9f1]">
-        <button disabled={busy} onClick={guardar} className={btnP}>{busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Guardar declaración</button>
+        <button disabled={busy || !adj.length} title={adj.length ? "" : "Adjunta la declaración original firmada"} onClick={guardar} className={btnP}>{busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Guardar declaración</button>
         <button onClick={onClose} className={btnS}>Volver sin guardar</button>
       </div>
     </div>

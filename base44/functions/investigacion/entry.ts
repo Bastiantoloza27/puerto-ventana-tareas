@@ -175,6 +175,7 @@ export default async function (req) {
       const nombre = txt([datos.nombres, datos.apellido_paterno, datos.apellido_materno].filter(Boolean).join(' ').trim(), 300);
       if (!nombre) return json({ error: 'Falta el nombre del declarante' }, 400);
       const reg = { tipo: d.tipo === 'afectado' ? 'afectado' : 'testigo', nombre, datos, adjuntos: limpiarArchivos(d.adjuntos) };
+      if (!reg.adjuntos.length) return json({ error: 'Adjunta el archivo o la fotografía de la declaración original firmada' }, 400);
       if (d.id) {
         const prev = await Decl.get(txt(d.id, 60)).catch(no404);
         if (!prev || prev.expediente_id !== id) return json({ error: 'Declaración no encontrada' }, 404);
