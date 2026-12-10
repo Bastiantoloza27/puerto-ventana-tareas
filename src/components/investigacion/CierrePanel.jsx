@@ -28,7 +28,7 @@ export default function CierrePanel({ d, refresh }) {
     return q;
   };
   if (e.estado === "en_investigacion") return d.es_equipo
-    ? <div className="flex flex-col gap-2"><Nota>Al enviar, las secciones de investigación quedan en solo lectura hasta que el Comité Paritario valide o devuelva el informe.</Nota>{boton("enviar_validacion", "Enviar informe a validación", Send, "Informe enviado a validación")}</div>
+    ? <div className="flex flex-col gap-2"><Nota>Al enviar, el relato, el árbol y las causas quedan en solo lectura para el equipo hasta que el Comité Paritario valide o devuelva el informe. Antecedentes, evidencias y declaraciones siguen abiertos hasta el cierre.</Nota>{boton("enviar_validacion", "Enviar informe a validación", Send, "Informe enviado a validación")}</div>
     : <Nota>El equipo investigador está completando el informe.</Nota>;
   if (e.estado === "pendiente_validacion" || e.estado === "pendiente_verificacion") return <div className="flex flex-col gap-2">{pendientes()}</div>;
   if (e.estado === "informe_validado") return d.es_equipo ? boton("iniciar_seguimiento", "Iniciar seguimiento de acciones correctivas", PlayCircle, "Seguimiento iniciado") : <Nota>Informe validado. El equipo iniciará el seguimiento de las acciones.</Nota>;

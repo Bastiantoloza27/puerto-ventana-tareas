@@ -1,5 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
-import { txt, fechaLocal, moduloHabilitado, limpiarDatos, limpiarArchivos, requiereInvestigacion } from './helpers.ts';
+import { EDITORES, txt, fechaLocal, moduloHabilitado, limpiarDatos, limpiarArchivos, requiereInvestigacion } from './helpers.ts';
 import { flujo, estadoDe, esCphs, jefaturaRequerida } from './flujo.ts';
 
 // Investigación de Incidentes: única puerta de entrada a los expedientes.
@@ -34,7 +34,8 @@ export default async function (req) {
     const autor = txt(user.full_name || user.email, 200);
     const Exp = svc.ExpedienteInvestigacion;
     const Decl = svc.DeclaracionInvestigacion;
-    const acceso = (e) => admin || (e.equipo_emails || []).includes(mail);
+    const editorTotal = EDITORES.includes(mail);
+    const acceso = (e) => admin || editorTotal || (e.equipo_emails || []).includes(mail);
     const audit = (expediente_id, que, detalle) => svc.AuditoriaInvestigacion.create({
       expediente_id, accion: que, detalle: txt(detalle, 500), usuario: autor, email: mail, fecha: new Date().toISOString(),
     });
@@ -104,12 +105,14 @@ export default async function (req) {
     const responsableDe = accion === 'accion_avance' && (exp.acciones || []).some((a) => a.id === body.accion_id && a.responsable_email === mail);
     if (!acceso(exp) && !responsableDe) return json({ error: 'No integras el equipo investigador de este expediente' }, 403);
 
-    const res = await flujo({ svc, Exp, exp, id, mail, autor, admin, audit, json }, accion, body);
+    const originador = exp.responsable_email === mail;
+    const res = await flujo({ svc, Exp, exp, id, mail, autor, admin, audit, json, corrige: originador || editorTotal }, accion, body);
     if (res) return res;
 
-    // Las secciones de investigación quedan en solo lectura una vez enviado el informe.
-    if (['guardar', 'completar', 'evidencias', 'declaracion', 'anular_declaracion'].includes(accion) && estadoDe(exp) !== 'en_investigacion') {
-      return json({ error: 'El informe ya fue enviado a validación: las secciones de investigación quedan en solo lectura' }, 409);
+    // Antecedentes, observación, recolección, evidencias y declaraciones siguen abiertos hasta el cierre definitivo,
+    // para sumar lo que se recopile dentro del plazo de 72 horas hábiles sin crear un expediente nuevo.
+    if (['guardar', 'completar', 'evidencias', 'declaracion', 'anular_declaracion'].includes(accion) && estadoDe(exp) === 'cerrado') {
+      return json({ error: 'El expediente está cerrado: sus secciones quedan en solo lectura' }, 409);
     }
 
     if (accion === 'obtener') {
@@ -121,6 +124,7 @@ export default async function (req) {
       return json({
         expediente: { ...exp, estado: estadoDe(exp) }, incidente, declaraciones: decl.items, historial: hist.items,
         gestiona_equipo: admin || exp.responsable_email === mail,
+        corrige: (originador || editorTotal) && estadoDe(exp) !== 'cerrado',
         es_equipo: acceso(exp), es_cphs: esCphs(exp, mail), es_admin: admin, mail,
         jefatura_requerida: await jefaturaRequerida(svc),
       });

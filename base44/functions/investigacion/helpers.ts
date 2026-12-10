@@ -1,5 +1,7 @@
 // Utilidades del módulo de Investigación de Incidentes.
 export const txt = (v, n) => String(v ?? '').slice(0, n);
+// Jefatura con edición transversal: corrigen cualquier expediente hasta su cierre.
+export const EDITORES = ['marco.andrades@pvsa.cl', 'andres.burgos@pvsa.cl'];
 export const fechaLocal = (d) => d.toLocaleDateString('en-CA', { timeZone: 'America/Santiago' });
 
 // Habilitación comercial: sin registro o en "desactivado" el módulo queda bloqueado para todos.

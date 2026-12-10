@@ -18,8 +18,10 @@ import SecSeguimiento from "@/components/investigacion/SecSeguimiento";
 import SecCierre from "@/components/investigacion/SecCierre";
 import SecHistorial from "@/components/investigacion/SecHistorial";
 import MisInvestigaciones from "@/components/investigacion/MisInvestigaciones";
+import AvisoSeccion, { seccionEditable } from "@/components/investigacion/AvisoSeccion";
 
-// Secciones del informe: se editan solo mientras el expediente está en investigación.
+// Secciones del informe: antecedentes y evidencias abiertos hasta el cierre; relato, árbol y causas
+// en investigación, o hasta el cierre para quien originó el expediente y la Jefatura con edición transversal.
 const INFORME = { antecedentes: SecAntecedentes, observacion: SecObservacion, declaraciones: SecDeclaraciones, recoleccion: SecRecoleccion, relato: SecRelato, arbol: SecArbol, causas: SecCausas };
 
 // Expediente de investigación de un incidente. El servidor decide si se puede abrir.
@@ -41,17 +43,17 @@ export default function Investigacion() {
   }
   const d = q.data;
   const refresh = () => q.refetch();
-  const abierto = d.expediente.estado === "en_investigacion";
+
   return (
     <div className="flex flex-col gap-4">
       <InvCabecera d={d} />
       <div className="grid lg:grid-cols-[260px_1fr] gap-4 items-start">
         <InvNav e={d.expediente} sec={sec} setSec={setSec} />
         <div className={card + " p-5 md:p-6 min-w-0"}>
-          {!abierto && INFORME[sec] && <div className="mb-4 text-xs rounded-md bg-[#eef1f1] text-[#3c4849] px-3 py-2 inline-flex items-center gap-1.5"><Lock className="w-3.5 h-3.5" /> El informe fue enviado a validación: esta sección queda en solo lectura.</div>}
+          {INFORME[sec] && <AvisoSeccion d={d} sec={sec} />}
           {/* Las secciones quedan montadas para no perder lo escrito al cambiar de sección. */}
           {Object.entries(INFORME).map(([k, Seccion]) => (
-            <div key={k} className={sec === k ? "" : "hidden"}><fieldset disabled={!abierto} className="min-w-0"><Seccion d={d} refresh={refresh} /></fieldset></div>
+            <div key={k} className={sec === k ? "" : "hidden"}><fieldset disabled={!seccionEditable(d, k)} className="min-w-0"><Seccion d={d} refresh={refresh} /></fieldset></div>
           ))}
           <div className={sec === "equipo" ? "" : "hidden"}><SecEquipo d={d} refresh={refresh} /></div>
           {sec === "seguimiento" && <SecSeguimiento d={d} refresh={refresh} />}

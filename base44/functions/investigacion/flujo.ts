@@ -28,15 +28,18 @@ function hayCiclo(hechos) {
 }
 
 export async function flujo(c, accion, body) {
-  const { svc, Exp, exp, id, mail, autor, admin, audit, json } = c;
+  const { svc, Exp, exp, id, mail, autor, admin, audit, json, corrige } = c;
   const est = estadoDe(exp);
+  // Relato, árbol y causas: el equipo los edita en investigación; quien originó el expediente
+  // y la Jefatura con edición transversal pueden corregirlos en cualquier etapa hasta el cierre.
+  const editaInforme = () => ((corrige && est !== 'cerrado') ? null : (soloEquipo() || exigir('en_investigacion')));
   const equipo = admin || (exp.equipo_emails || []).includes(mail);
   const soloEquipo = () => (equipo ? null : json({ error: 'Solo el equipo investigador realiza esta acción' }, 403));
   const exigir = (...e) => (e.includes(est) ? null : json({ error: 'La acción no corresponde al estado actual del expediente' }, 409));
   const acciones = exp.acciones || [];
 
   if (accion === 'relato') {
-    const err = soloEquipo() || exigir('en_investigacion'); if (err) return err;
+    const err = editaInforme(); if (err) return err;
     const previos = Object.fromEntries((exp.analisis?.hechos || []).map((h) => [h.id, h]));
     const hechos = lista(body.hechos).slice(0, 100)
       .map((h) => ({ id: txt(h?.id, 60) || crypto.randomUUID(), texto: txt(h?.texto, 1000).trim(), tipo: h?.tipo === 'permanente' ? 'permanente' : 'variacion' }))
@@ -50,7 +53,7 @@ export async function flujo(c, accion, body) {
   }
 
   if (accion === 'arbol') {
-    const err = soloEquipo() || exigir('en_investigacion'); if (err) return err;
+    const err = editaInforme(); if (err) return err;
     const hechos = exp.analisis?.hechos || [];
     const ids = new Set(hechos.map((h) => h.id));
     const enl = body.enlaces && typeof body.enlaces === 'object' ? body.enlaces : {};
@@ -66,7 +69,7 @@ export async function flujo(c, accion, body) {
   }
 
   if (accion === 'causas') {
-    const err = soloEquipo() || exigir('en_investigacion'); if (err) return err;
+    const err = editaInforme(); if (err) return err;
     const hechoIds = new Set((exp.analisis?.hechos || []).map((h) => h.id));
     const causas = lista(body.causas).slice(0, 100)
       .map((x) => ({ id: txt(x?.id, 60) || crypto.randomUUID(), hecho_id: txt(x?.hecho_id, 60), codigo: txt(x?.codigo, 8), glosa: txt(x?.glosa, 500), detalle: txt(x?.detalle, 500) }))
