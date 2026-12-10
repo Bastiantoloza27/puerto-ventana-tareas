@@ -1,6 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 import { EDITORES, txt, fechaLocal, moduloHabilitado, limpiarDatos, limpiarArchivos, requiereInvestigacion } from './helpers.ts';
-import { flujo, estadoDe, esCphs, jefaturaRequerida } from './flujo.ts';
+import { flujo, estadoDe } from './flujo.ts';
 
 // Investigación de Incidentes: única puerta de entrada a los expedientes.
 // Cada llamada revisa primero la habilitación comercial y después el permiso de la persona.
@@ -78,15 +78,6 @@ export default async function (req) {
       return json({ ok: true, id: nuevo.id });
     }
 
-    if (accion === 'config_jefatura') {
-      if (!admin) return json({ error: 'Solo Jefatura cambia esta configuración' }, 403);
-      const H = svc.HabilitacionModulo;
-      const rec = (await H.filter({ clave: 'investigacion_aprobacion_jefatura' }, { limit: 1 })).items[0];
-      const datos = { modo: body.requerida ? 'activado' : 'desactivado', nota: `Cambiado por ${autor} el ${fechaLocal(new Date())}` };
-      if (rec) await H.update(rec.id, datos); else await H.create({ clave: 'investigacion_aprobacion_jefatura', ...datos });
-      return json({ ok: true });
-    }
-
     if (accion === 'lista') {
       const resumen = (e) => ({ id: e.id, folio: e.folio, incidente_folio: e.incidente_folio, estado: estadoDe(e), responsable: e.responsable, created_date: e.created_date });
       const [propios, asignados] = await Promise.all([
@@ -106,7 +97,7 @@ export default async function (req) {
     if (!acceso(exp) && !responsableDe) return json({ error: 'No integras el equipo investigador de este expediente' }, 403);
 
     const originador = exp.responsable_email === mail;
-    const res = await flujo({ svc, Exp, exp, id, mail, autor, admin, audit, json, corrige: originador || editorTotal }, accion, body);
+    const res = await flujo({ sr: base44.asServiceRole, Exp, exp, id, mail, autor, admin, audit, json, corrige: originador || editorTotal, validador: editorTotal }, accion, body);
     if (res) return res;
 
     // Antecedentes, observación, recolección, evidencias y declaraciones siguen abiertos hasta el cierre definitivo,
@@ -125,8 +116,7 @@ export default async function (req) {
         expediente: { ...exp, estado: estadoDe(exp) }, incidente, declaraciones: decl.items, historial: hist.items,
         gestiona_equipo: admin || exp.responsable_email === mail,
         corrige: (originador || editorTotal) && estadoDe(exp) !== 'cerrado',
-        es_equipo: acceso(exp), es_cphs: esCphs(exp, mail), es_admin: admin, mail,
-        jefatura_requerida: await jefaturaRequerida(svc),
+        es_equipo: acceso(exp), es_validador: editorTotal, es_admin: admin, mail,
       });
     }
 

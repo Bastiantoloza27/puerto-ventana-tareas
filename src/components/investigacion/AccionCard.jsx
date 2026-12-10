@@ -5,7 +5,7 @@ import EvidenceList from "@/components/apr/EvidenceList";
 import AccionAvanceForm from "@/components/investigacion/AccionAvanceForm";
 import DecisionForm from "@/components/investigacion/DecisionForm";
 
-// Medida del plan con su seguimiento: avance del responsable y verificación del Comité Paritario.
+// Medida del plan con su seguimiento: avance del responsable y verificación de Jefatura.
 export default function AccionCard({ expId, a, causa, puedeAvanzar, puedeVerificar, refresh }) {
   const [abierto, setAbierto] = useState(false);
   const { busy, run } = useAccionInv(refresh);
@@ -33,7 +33,7 @@ export default function AccionCard({ expId, a, causa, puedeAvanzar, puedeVerific
         ? <AccionAvanceForm expId={expId} a={a} onSaved={() => { setAbierto(false); refresh(); }} />
         : <button onClick={() => setAbierto(true)} className="self-start text-sm text-[#2a64b8] font-medium">Registrar avance o solicitar cierre</button>)}
       {puedeVerificar && a.estado === "cierre_solicitado" && (
-        <DecisionForm titulo="Verificación del Comité Paritario" aprobar="Verificar cumplimiento" devolver="No verificar y devolver" busy={busy}
+        <DecisionForm titulo="Verificación de Jefatura" aprobar="Verificar cumplimiento" devolver="No verificar y devolver" busy={busy}
           onDecide={(r, obs) => run("verificar_accion", { id: expId, accion_id: a.id, resultado: r === "aprobado" ? "verificada" : "rechazada", observaciones: obs }, r === "aprobado" ? "Medida verificada" : "Medida devuelta al responsable")} />
       )}
     </div>

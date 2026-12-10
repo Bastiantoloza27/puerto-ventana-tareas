@@ -25,7 +25,7 @@ export default function SecCausas({ d, refresh }) {
       <Bloque titulo="Causas asociadas" nota="Conviene actuar sobre los hechos más cercanos a los extremos de cada rama del árbol: así se previene toda la rama. Código y glosa según el Anexo 3 (pág. 20) del P-011-SGI.">
         <CausasEditor causas={causas} hechos={hechos} onChange={setC} />
       </Bloque>
-      <Bloque titulo="Plan de acciones correctivas y preventivas" nota="Cada medida queda con su responsable y plazo. El seguimiento se habilita cuando el Comité Paritario valida el informe.">
+      <Bloque titulo="Plan de acciones correctivas y preventivas" nota="Cada medida queda con su responsable y plazo. El seguimiento se habilita cuando Jefatura valida el informe.">
         {acciones.map((a, i) => (
           <AccionFila key={a.id} a={a} n={i + 1} opcionesCausa={opciones} onChange={(x) => setA(acciones.map((y, j) => (j === i ? x : y)))} onRemove={() => setA(acciones.filter((_, j) => j !== i))} />
         ))}

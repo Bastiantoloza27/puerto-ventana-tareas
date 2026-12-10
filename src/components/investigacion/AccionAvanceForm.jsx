@@ -9,7 +9,7 @@ export default function AccionAvanceForm({ expId, a, onSaved }) {
   const [v, setV] = useState({ ejecucion_fecha: a.ejecucion_fecha || "", aplicada: a.aplicada || "", razones: a.razones || "", avance_obs: a.avance_obs || "", evidencias: a.evidencias || [] });
   const { busy, run } = useAccionInv(onSaved);
   const set = (k) => (e) => setV((p) => ({ ...p, [k]: e.target.value }));
-  const enviar = (solicitar) => run("accion_avance", { id: expId, accion_id: a.id, ...v, solicitar }, solicitar ? "Cierre solicitado al Comité Paritario" : "Avance guardado");
+  const enviar = (solicitar) => run("accion_avance", { id: expId, accion_id: a.id, ...v, solicitar }, solicitar ? "Cierre solicitado a Jefatura" : "Avance guardado");
   return (
     <div className="rounded-lg bg-[#f5f8fc] border border-[#dde5e4] p-3 flex flex-col gap-3">
       <div className="grid sm:grid-cols-2 gap-3">

@@ -1,14 +1,10 @@
 import { txt, limpiarArchivos } from './helpers.ts';
+import { avisarArea } from '../../shared/registros.ts';
 
 // Etapas finales del P-011: relato, árbol de causas, plan de acciones, seguimiento,
-// validación del Comité Paritario y cierre. Cada paso exige el estado que corresponde.
-export const CPHS = 'Comité Paritario (CPHS)';
+// validación de Jefatura y cierre. El Comité Paritario conduce su investigación legal por separado,
+// por eso la validación y el cierre dentro de la plataforma quedan solo a cargo de Jefatura.
 export const estadoDe = (e) => (!e.estado || e.estado === 'en_curso' ? 'en_investigacion' : e.estado);
-export const esCphs = (e, mail) => (e.equipo || []).some((p) => p.rol === CPHS && String(p.email || '').toLowerCase() === mail);
-export async function jefaturaRequerida(svc) {
-  const r = (await svc.HabilitacionModulo.filter({ clave: 'investigacion_aprobacion_jefatura' }, { limit: 1 })).items[0];
-  return r?.modo === 'activado';
-}
 const fecha = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? v : '');
 const lista = (v) => (Array.isArray(v) ? v : []);
 const ahora = () => new Date().toISOString();
@@ -28,7 +24,8 @@ function hayCiclo(hechos) {
 }
 
 export async function flujo(c, accion, body) {
-  const { svc, Exp, exp, id, mail, autor, admin, audit, json, corrige } = c;
+  const { sr, Exp, exp, id, mail, autor, admin, audit, json, corrige, validador } = c;
+  const soloJefatura = () => (validador ? null : json({ error: 'La validación y el cierre los realiza solo Jefatura' }, 403));
   const est = estadoDe(exp);
   // Relato, árbol y causas: el equipo los edita en investigación; quien originó el expediente
   // y la Jefatura con edición transversal pueden corregirlos en cualquier etapa hasta el cierre.
@@ -106,20 +103,23 @@ export async function flujo(c, accion, body) {
     if (!(exp.causas || []).length) faltan.push('causas codificadas');
     if (!acciones.length) faltan.push('medidas de control');
     if (acciones.some((x) => !x.responsable || !x.plazo || !x.causa_id)) faltan.push('causa, responsable y plazo en cada medida');
+    // Con trabajador lesionado el formato corporativo exige identificarlo; sin daños a personas no se exige.
+    const inc = await sr.entities.ReporteIncidente.get(exp.incidente_id).catch(() => null);
+    if (['stp', 'ctp', 'grave', 'fatal', 'trayecto'].includes(inc?.tipo_confirmado || inc?.tipo)) {
+      const at = exp.antecedentes || {};
+      if (!String(at.nombre || '').trim() || !String(at.run || '').trim()) faltan.push('nombre y R.U.N. del trabajador lesionado');
+    }
     if (faltan.length) return json({ error: 'Falta completar: ' + faltan.join(', ') }, 400);
     const ronda = (exp.ronda_informe || 0) + 1;
     await Exp.update(id, { estado: 'pendiente_validacion', ronda_informe: ronda });
-    await audit(id, 'Informe enviado a validación del Comité Paritario', `Ronda ${ronda}`);
+    await audit(id, 'Informe enviado a validación de Jefatura', `Ronda ${ronda}`);
     return json({ ok: true });
   }
 
   if (accion === 'validar_informe' || accion === 'verificar_cierre') {
     const etapa = accion === 'validar_informe' ? 'informe' : 'cierre';
-    const err = exigir(etapa === 'informe' ? 'pendiente_validacion' : 'pendiente_verificacion'); if (err) return err;
-    const rol = body.rol === 'jefatura' ? 'jefatura' : 'cphs';
-    const jefReq = await jefaturaRequerida(svc);
-    if (rol === 'cphs' && !esCphs(exp, mail)) return json({ error: 'Solo un integrante del Comité Paritario registrado en el equipo investigador puede validar' }, 403);
-    if (rol === 'jefatura' && (!admin || !jefReq)) return json({ error: 'La aprobación de Jefatura no está habilitada para tu cuenta' }, 403);
+    const err = soloJefatura() || exigir(etapa === 'informe' ? 'pendiente_validacion' : 'pendiente_verificacion'); if (err) return err;
+    const rol = 'jefatura';
     const resultado = body.resultado === 'observado' ? 'observado' : 'aprobado';
     const obs = txt(body.observaciones, 2000).trim();
     if (resultado === 'observado' && !obs) return json({ error: 'Indica las observaciones para devolver' }, 400);
@@ -127,17 +127,24 @@ export async function flujo(c, accion, body) {
       return json({ error: 'Hay medidas correctivas pendientes o sin verificar' }, 409);
     }
     const ronda = etapa === 'informe' ? exp.ronda_informe || 1 : exp.ronda_cierre || 1;
-    const previas = (exp.validaciones || []).filter((x) => x.etapa === etapa && x.ronda === ronda && x.resultado === 'aprobado');
-    if (resultado === 'aprobado' && previas.some((x) => x.rol === rol)) return json({ error: 'Esta aprobación ya quedó registrada' }, 409);
     const v = { etapa, ronda, rol, resultado, usuario: autor, email: mail, fecha: ahora(), observaciones: obs };
-    const aprob = resultado === 'aprobado' ? [...previas, v] : [];
-    let estado = est;
-    if (resultado === 'observado') estado = etapa === 'informe' ? 'en_investigacion' : 'en_seguimiento';
-    else if (aprob.some((x) => x.rol === 'cphs') && (!jefReq || aprob.some((x) => x.rol === 'jefatura'))) estado = etapa === 'informe' ? 'informe_validado' : 'cerrado';
+    const estado = resultado === 'observado'
+      ? (etapa === 'informe' ? 'en_investigacion' : 'en_seguimiento')
+      : (etapa === 'informe' ? 'informe_validado' : 'cerrado');
     await Exp.update(id, { validaciones: [...(exp.validaciones || []), v], estado, ...(estado === 'cerrado' ? { cerrado_en: v.fecha } : {}) });
-    const quien = rol === 'cphs' ? 'Comité Paritario' : 'Jefatura';
     const que = etapa === 'informe' ? 'informe de investigación' : 'cierre definitivo';
-    await audit(id, `${resultado === 'aprobado' ? 'Aprobado' : 'Observado'} por ${quien}: ${que}`, obs);
+    await audit(id, `${resultado === 'aprobado' ? 'Aprobado' : 'Observado'} por Jefatura: ${que}`, obs);
+    // El informe final se remite solo al equipo de Prevención de Riesgos, para control interno.
+    if (resultado === 'aprobado') {
+      const enviado = await avisarArea(sr, 'InformeInvestigacion', {
+        folio: exp.folio || '', incidente: exp.incidente_folio || '',
+        etapa: etapa === 'informe' ? 'Informe de investigación validado' : 'Expediente cerrado',
+        detalle: etapa === 'informe' ? 'Jefatura validó el informe final de investigación. Comienza el seguimiento de las medidas de control.' : 'Jefatura verificó todas las medidas de control y cerró el expediente.',
+        relato: String(exp.analisis?.relato || '').slice(0, 3000),
+        medidas: String((exp.acciones || []).length), validado_por: autor, obs: obs || 'Sin observaciones',
+      });
+      await audit(id, enviado ? 'Informe remitido a Prevención de Riesgos' : 'No se pudo remitir el informe a Prevención de Riesgos', '');
+    }
     return json({ ok: true, estado });
   }
 
@@ -168,7 +175,7 @@ export async function flujo(c, accion, body) {
         cambios.solicitud = { usuario: autor, email: mail, fecha: ahora(), obs: cambios.avance_obs };
       }
     } else {
-      if (!esCphs(exp, mail)) return json({ error: 'Solo un integrante del Comité Paritario verifica las medidas' }, 403);
+      if (!validador) return json({ error: 'Solo Jefatura verifica las medidas' }, 403);
       if (a.estado !== 'cierre_solicitado') return json({ error: 'La medida no tiene un cierre solicitado' }, 409);
       const ok = body.resultado !== 'rechazada';
       const obs = txt(body.observaciones, 2000).trim();
@@ -189,7 +196,7 @@ export async function flujo(c, accion, body) {
     if (sin) return json({ error: `Hay ${sin} medida(s) pendientes o sin verificar` }, 409);
     const ronda = (exp.ronda_cierre || 0) + 1;
     await Exp.update(id, { estado: 'pendiente_verificacion', ronda_cierre: ronda });
-    await audit(id, 'Verificación final solicitada al Comité Paritario', `Ronda ${ronda}`);
+    await audit(id, 'Verificación final solicitada a Jefatura', `Ronda ${ronda}`);
     return json({ ok: true });
   }
 

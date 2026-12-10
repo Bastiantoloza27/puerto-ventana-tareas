@@ -1,7 +1,9 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 
 // Aviso interno al recibir un reporte. Lo llama la automatización "Aviso de nuevo incidente".
-// Destinatarios: coordinadores y Jefatura. No notifica a ninguna autoridad externa.
+// Destinatarios: casilla de incidentes, área de Prevención de Riesgos, coordinadores y Jefatura.
+// No notifica a ninguna autoridad externa.
+const FIJOS = ['incidentes@pvsa.cl', 'prevencion.riesgos@pvsa.cl'];
 const TIPOS = {
   cuasi: 'Cuasi accidente', stp: 'Accidente sin tiempo perdido', ctp: 'Accidente con tiempo perdido',
   grave: 'Accidente grave', fatal: 'Accidente fatal', trayecto: 'Accidente de trayecto',
@@ -23,9 +25,10 @@ export default async function (req) {
     if (!r || r.anulado) return Response.json({ ok: true, enviados: [] });
 
     const usuarios = await svc.User.list();
-    const destinos = [...new Set(
-      usuarios.filter((u) => u.coordinador || u.role === 'admin').map((u) => (u.email || '').toLowerCase()).filter(Boolean)
-    )].slice(0, 10);
+    const destinos = [...new Set([
+      ...FIJOS,
+      ...usuarios.filter((u) => u.coordinador || u.role === 'admin').map((u) => (u.email || '').toLowerCase()).filter(Boolean),
+    ])].slice(0, 12);
 
     const variables = {
       folio: r.folio || '',
