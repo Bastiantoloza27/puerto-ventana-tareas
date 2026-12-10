@@ -24,7 +24,7 @@ export function navMovil(perfil, user) {
   const admin = user?.role === "admin";
   const coord = !!user?.coordinador || perfil === "jefatura";
   const fisc = { ...I.fisc, lock: !admin };
-  const cheq = { ...I.cheq, lock: !coord };
+  const cheq = I.cheq;
   if (perfil === "inspector") return { main: [I.cheq], more: [] };
   if (perfil === "vigilante") return { main: [I.vigMis], more: [] };
   if (perfil === "jefatura") return {

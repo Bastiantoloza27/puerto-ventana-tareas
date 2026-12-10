@@ -13,17 +13,22 @@ import CheqPanel from "@/components/cheq/CheqPanel";
 import CheqEditor from "@/components/cheq/CheqEditor";
 import CamionForm from "@/components/camion/CamionForm";
 import CamionLista from "@/components/camion/CamionLista";
+import DerrPanel from "@/components/derr/DerrPanel";
 
 export default function ChequeoEquipos() {
   const { user } = useAuth();
   const { perfil } = usePerfil();
   const panel = user?.role === "admin" || !!user?.coordinador;
-  const acceso = panel || perfil === "inspector";
+  const equipos = panel || perfil === "inspector";
+  // Control de derrames: registran Jefatura, coordinadores y asesores.
+  const derrames = panel || perfil === "asesor";
+  const acceso = equipos || derrames;
   const [abierto, setAbierto] = useState(null);
-  const [vista, setVista] = useState("unidades");
+  const [vista, setVista] = useState(equipos ? "unidades" : "derrames");
   const [camionNuevo, setCamionNuevo] = useState(false);
   const [unidadId, setUnidadId] = useState("");
-  const q = useQuery({ queryKey: ["cheq", "unidades"], queryFn: () => cheq("unidades"), enabled: acceso });
+  const q = useQuery({ queryKey: ["cheq", "unidades"], queryFn: () => cheq("unidades"), enabled: equipos });
+  const vistas = [...(equipos ? [["unidades", "Unidades de emergencia"], ["camiones", "Checklist camiones (porteo)"]] : []), ...(derrames ? [["derrames", "Control de derrames y emergencia"]] : [])];
   const unidades = q.data?.items || [];
   const unidad = unidades.find((u) => u.id === (unidadId || unidades[0]?.id));
 
@@ -46,7 +51,7 @@ export default function ChequeoEquipos() {
   return (
     <div className="flex flex-col gap-4">
       <CabeceraModulo {...cabecera}>
-        {vista === "camiones" ? (
+        {vista === "derrames" ? null : vista === "camiones" ? (
           <button onClick={() => setCamionNuevo(true)} className="min-h-[48px] px-5 rounded-md bg-white text-[#0f2340] hover:bg-[#e3e9f1] text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors">
             <Plus className="w-4 h-4" /> Nuevo checklist de camión
           </button>
@@ -64,11 +69,11 @@ export default function ChequeoEquipos() {
         </div>}
       </CabeceraModulo>
       <div className="flex gap-1 p-1 rounded-lg bg-white border border-[#dde5e4] self-start">
-        {[["unidades", "Unidades de emergencia"], ["camiones", "Checklist camiones (porteo)"]].map(([v, l]) => (
+        {vistas.map(([v, l]) => (
           <button key={v} onClick={() => setVista(v)} className={"min-h-[40px] px-4 rounded-md text-sm font-medium " + (vista === v ? "bg-[#16386a] text-white" : "text-[#4b5b70] hover:text-[#16386a]")}>{l}</button>
         ))}
       </div>
-      {vista === "camiones" ? <CamionLista /> : <>
+      {vista === "derrames" ? <DerrPanel supervisor={panel} /> : vista === "camiones" ? <CamionLista /> : <>
       {unidad && <p className="text-xs text-[#6b7778] px-1">Unidad activa: <span className="font-medium text-[#16386a]">{unidad.nombre}</span> · {unidad.items.length} materiales en {(unidad.items.reduce((s, i) => s.concat(i.ubicacion), []).filter((v, i, a) => a.indexOf(v) === i)).length} ubicaciones</p>}
       {panel ? <CheqPanel onOpen={setAbierto} /> : <CheqLista onOpen={setAbierto} />}
       </>}

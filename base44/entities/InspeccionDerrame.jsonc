@@ -1,0 +1,133 @@
+{
+  "name": "InspeccionDerrame",
+  "type": "object",
+  "properties": {
+    "folio": {
+      "type": "string"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "bomba_vacio",
+        "bomba_hidraulica",
+        "estanque_vacio",
+        "barrera",
+        "inventario"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "yellow",
+        "green",
+        "gray"
+      ],
+      "description": "Subcategor\u00eda: ficha de inspecci\u00f3n o inventario de control de derrames"
+    },
+    "equipo": {
+      "type": "string",
+      "description": "Nombre del equipo seg\u00fan la subcategor\u00eda"
+    },
+    "fecha": {
+      "type": "string",
+      "format": "date",
+      "description": "La fija el servidor"
+    },
+    "hora": {
+      "type": "string",
+      "description": "La fija el servidor"
+    },
+    "items": {
+      "type": "array",
+      "description": "Fichas: bueno | regular | malo. Inventario: presente | faltante | danado con cantidad esperada y encontrada",
+      "items": {
+        "type": "object",
+        "properties": {
+          "bloque": {
+            "type": "string"
+          },
+          "item": {
+            "type": "string"
+          },
+          "estado": {
+            "type": "string"
+          },
+          "esperada": {
+            "type": "number"
+          },
+          "unidad": {
+            "type": "string"
+          },
+          "encontrada": {
+            "type": "number"
+          },
+          "obs": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "resumen": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Conteo por estado"
+    },
+    "observaciones": {
+      "type": "string"
+    },
+    "firma_nombre": {
+      "type": "string",
+      "description": "Nombre del inspector que firma la ficha"
+    },
+    "firmado_en": {
+      "type": "string"
+    },
+    "inspector": {
+      "type": "string"
+    },
+    "inspector_email": {
+      "type": "string"
+    },
+    "correo_enviado": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "tipo",
+    "fecha",
+    "inspector_email"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.inspector_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "data.coordinador": true
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
