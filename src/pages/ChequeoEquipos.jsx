@@ -4,8 +4,6 @@ import { Plus, Loader2 } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { cheq } from "@/lib/chequeo";
 import CabeceraModulo from "@/components/apr/CabeceraModulo";
-import VistaPrevia from "@/components/apr/VistaPrevia";
-import CheqMuestra from "@/components/cheq/CheqMuestra";
 import CheqLista from "@/components/cheq/CheqLista";
 import CheqPanel from "@/components/cheq/CheqPanel";
 import CheqEditor from "@/components/cheq/CheqEditor";
@@ -33,17 +31,6 @@ export default function ChequeoEquipos() {
   if (abierto) return <CheqEditor key={abierto} id={abierto === "nuevo" ? null : abierto} unidad={unidad} onClose={() => setAbierto(null)} />;
 
   const cabecera = { eyebrow: "PREVENCIÓN DE RIESGOS, SEGURIDAD Y EMERGENCIAS", titulo: "Chequeo de Equipos de Emergencia", texto: vista === "derrames" ? "Fichas de inspección e inventario de los equipos de control de derrames, con copia automática a Prevención de Riesgos." : "Verifica el material de las unidades de emergencia: cantidad presente, estado y hallazgos, con evidencia fotográfica y resumen automático." };
-
-  if (!acceso) return (
-    <div className="flex flex-col gap-4">
-      <CabeceraModulo {...cabecera}>
-        <span className="min-h-[48px] px-5 rounded-md bg-white/10 border border-white/20 text-white/80 text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-not-allowed select-none"><Lock className="w-4 h-4" /> Acceso restringido</span>
-      </CabeceraModulo>
-      <VistaPrevia titulo="Acceso restringido" texto="Este módulo lo utilizan los Inspectores de Equipos de Emergencia y Coordinación para verificar el material de las unidades, registrar hallazgos y emitir el informe en PDF.">
-        <CheqMuestra />
-      </VistaPrevia>
-    </div>
-  );
 
   return (
     <div className="flex flex-col gap-4">
