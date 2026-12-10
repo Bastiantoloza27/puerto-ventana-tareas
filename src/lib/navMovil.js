@@ -1,4 +1,4 @@
-import { Home, ClipboardCheck, AlertTriangle, CalendarDays, ListChecks, BarChart3, Shield, Briefcase, ShieldAlert, HardHat, LifeBuoy, Users, FileSearch, MessageCircle } from "lucide-react";
+import { Home, ClipboardCheck, AlertTriangle, CalendarDays, ListChecks, BarChart3, Shield, Briefcase, ShieldAlert, HardHat, LifeBuoy, Users, FileSearch, MessageCircle, Eye } from "lucide-react";
 
 // Navegación móvil por perfil: hasta 4 accesos principales en la barra y el resto agrupado en "Más".
 const I = {
@@ -7,6 +7,7 @@ const I = {
   turno: { to: "/turno", label: "Mi turno", Icon: ClipboardCheck, badge: "turno" },
   cierre: { to: "/cierre", label: "Cierre", full: "Novedades y cierre", Icon: AlertTriangle, badge: "nov" },
   inc: { to: "/incidentes", label: "Incidente", full: "Reporte de incidente", Icon: ShieldAlert },
+  hal: { to: "/hallazgos", label: "Condición", full: "Reporte de condiciones", Icon: Eye },
   invest: { to: "/investigacion", label: "Investigar", full: "Investigaciones", Icon: FileSearch },
   fisc: { to: "/fiscalizacion", label: "Fiscalizar", full: "Fiscalización de Contratistas", Icon: HardHat },
   cheq: { to: "/chequeo-equipos", label: "Chequeo", full: "Chequeo de equipos", Icon: LifeBuoy },
@@ -29,7 +30,7 @@ export function navMovil(perfil, user) {
   if (perfil === "jefatura") return {
     main: [I.inicio, I.turno, I.prog, I.coord],
     more: [
-      ["Turno", [I.cierre, I.inc, I.invest]],
+      ["Turno", [I.cierre, I.inc, I.hal, I.invest]],
       ["Módulos", [fisc, cheq]],
       ["Planificación", [I.cat, I.vig]],
       ["Soporte", [I.soporte]],
@@ -39,10 +40,10 @@ export function navMovil(perfil, user) {
   };
   if (coord) return {
     main: [I.inicio, I.coord, I.turno, I.cierre],
-    more: [["Turno", [I.inc, I.invest]], ["Módulos", [fisc, cheq]], ["Soporte", [I.soporte]], ["Trazabilidad", [I.rep]]],
+    more: [["Turno", [I.inc, I.hal, I.invest]], ["Módulos", [fisc, cheq]], ["Soporte", [I.soporte]], ["Trazabilidad", [I.rep]]],
   };
   return {
     main: [I.inicio, I.turno, I.cierre, I.inc],
-    more: [["Turno", [I.invest]], ["Módulos", [fisc, cheq]], ["Soporte", [I.soporte]], ["Trazabilidad", [I.rep]]],
+    more: [["Turno", [I.hal, I.invest]], ["Módulos", [fisc, cheq]], ["Soporte", [I.soporte]], ["Trazabilidad", [I.rep]]],
   };
 }

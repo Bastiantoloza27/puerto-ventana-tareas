@@ -1,0 +1,64 @@
+<mjml>
+  <mj-head>
+    <mj-title>Ficha de hallazgo {{folio}} · {{sector}}</mj-title>
+    <mj-preview>{{lugar}}: condición reportada por {{reportante}}</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" />
+      <mj-text color="#0a0a0a" font-size="15px" line-height="1.6" padding="0" />
+      <mj-button background-color="#2a64b8" color="#ffffff" border-radius="6px" font-weight="600" inner-padding="13px 26px" align="left" />
+      <mj-class name="h" font-family="Newsreader, Georgia, serif" font-weight="500" />
+      <mj-class name="lb" color="#5b6b80" font-size="11px" letter-spacing="1px" padding="0 0 4px 0" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#ffffff" width="600px">
+    <mj-section background-color="#2a64b8" padding="20px 36px">
+      <mj-column>
+        <mj-image src="https://media.base44.com/images/public/6acfba2bbe6123d4e500ba2b/1501f8158_logo.png" alt="Puerto Ventana Tareas" width="42px" align="left" padding="0 0 8px 0" />
+        <mj-text color="#ffffff" font-size="13px" font-weight="600" letter-spacing="1px">PUERTO VENTANA TAREAS · REPORTE DE CONDICIONES</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="36px 36px 8px">
+      <mj-column>
+        <mj-text mj-class="h" font-size="30px" line-height="1.15" padding="0 0 6px 0">Nuevo hallazgo en {{sector}}</mj-text>
+        <mj-text color="#5b6b80">{{reportante}} registró una condición en terreno el {{fecha}} a las {{hora}}. Se adjuntan {{fotos}} fotografías.</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#f5f8fc" padding="24px 36px">
+      <mj-group>
+        <mj-column>
+          <mj-text mj-class="lb">FOLIO</mj-text>
+          <mj-text font-weight="600" padding="0 0 14px 0">{{folio}}</mj-text>
+        </mj-column>
+        <mj-column>
+          <mj-text mj-class="lb">FECHA Y HORA</mj-text>
+          <mj-text font-weight="600" padding="0 0 14px 0">{{fecha}} · {{hora}}</mj-text>
+        </mj-column>
+      </mj-group>
+      <mj-column width="100%">
+        <mj-text mj-class="lb">SECTOR / ÁREA</mj-text>
+        <mj-text padding="0 0 14px 0">{{sector}}</mj-text>
+        <mj-text mj-class="lb">LUGAR ESPECÍFICO</mj-text>
+        <mj-text padding="0 0 14px 0">{{lugar}}</mj-text>
+        <mj-text mj-class="lb">DESCRIPCIÓN DEL HALLAZGO</mj-text>
+        <mj-text padding="0 0 14px 0">{{descripcion}}</mj-text>
+        <mj-text mj-class="lb">RESPONSABLE Y PLAZO</mj-text>
+        <mj-text padding="0 0 14px 0">{{responsable}} · {{plazo}}</mj-text>
+        <mj-text mj-class="lb">REPORTADO POR</mj-text>
+        <mj-text>{{reportante}}</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="24px 36px 4px">
+      <mj-column>
+        <mj-button href="https://pvsatareas.cl/hallazgos?id={{id}}">Ver ficha y seguimiento</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="24px 36px 36px">
+      <mj-column>
+        <mj-divider border-color="#e5e5e5" padding="0 0 16px 0" />
+        <mj-text color="#5b6b80" font-size="12px" padding="0 0 4px 0">Para: {{para}}</mj-text>
+        <mj-text color="#5b6b80" font-size="12px" padding="0 0 10px 0">CC: {{cc}}</mj-text>
+        <mj-text color="#5b6b80" font-size="12px">Aviso automático del Reporte de Condiciones de Puerto Ventana Tareas.</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

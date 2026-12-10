@@ -1,0 +1,142 @@
+{
+  "name": "ReporteCondicion",
+  "type": "object",
+  "properties": {
+    "folio": {
+      "type": "string"
+    },
+    "fecha": {
+      "type": "string",
+      "format": "date",
+      "description": "Fecha de registro, la fija el servidor"
+    },
+    "hora": {
+      "type": "string",
+      "description": "Hora de registro, la fija el servidor"
+    },
+    "sector": {
+      "type": "string",
+      "description": "Sector o \u00e1rea"
+    },
+    "lugar": {
+      "type": "string",
+      "description": "Lugar espec\u00edfico"
+    },
+    "descripcion": {
+      "type": "string",
+      "description": "Descripci\u00f3n detallada del hallazgo"
+    },
+    "fotos": {
+      "type": "array",
+      "description": "Entre 2 y 3 fotograf\u00edas (archivos privados)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "uri": {
+            "type": "string"
+          },
+          "is_img": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "reportante": {
+      "type": "string"
+    },
+    "reportante_email": {
+      "type": "string"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "abierto",
+        "en_proceso",
+        "cerrado"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "green"
+      ],
+      "default": "abierto"
+    },
+    "responsable": {
+      "type": "string",
+      "description": "Responsable de la soluci\u00f3n, lo define quien registra"
+    },
+    "plazo": {
+      "type": "string",
+      "format": "date"
+    },
+    "cerrado_en": {
+      "type": "string"
+    },
+    "cerrado_por": {
+      "type": "string"
+    },
+    "cierre_obs": {
+      "type": "string"
+    },
+    "correo_enviados": {
+      "type": "number",
+      "description": "Destinatarios a los que lleg\u00f3 la ficha"
+    },
+    "historial": {
+      "type": "array",
+      "description": "Trazabilidad: creaci\u00f3n, cambios de estado, comentarios, responsable, plazo y cierre",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fecha": {
+            "type": "string"
+          },
+          "usuario": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "accion": {
+            "type": "string"
+          },
+          "detalle": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "fecha",
+    "sector",
+    "lugar",
+    "descripcion",
+    "reportante_email"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
