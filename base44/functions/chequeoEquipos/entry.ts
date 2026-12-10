@@ -1,5 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
-import { txt, json, no404, norm, fechaOk, num, cargarRegistro, esPropio } from '../../shared/registros.ts';
+import { txt, json, no404, norm, fechaOk, num, cargarRegistro, esPropio, avisarArea } from '../../shared/registros.ts';
 
 // Chequeo de Equipos de Emergencia: única puerta de entrada a las unidades y a sus chequeos.
 // Inspector de Equipos ve y registra solo lo suyo; Coordinación y Jefatura supervisan todo.
@@ -117,7 +117,17 @@ export default async function (req) {
           inspector: txt(user.full_name || user.email, 200),
           inspector_email: mail,
         });
-      return json({ item: { ...previo, ...item } });
+      const reg = { ...previo, ...item };
+      if (body.finalizar) {
+        const r = reg.resumen || {};
+        await avisarArea(sr, 'ChequeoRegistrado', {
+          folio: reg.folio || '', unidad: reg.unidad || '', fecha: reg.fecha || '', hora: reg.hora || '', turno: reg.turno || '',
+          responsable: reg.responsable || '', inspector: reg.inspector || '',
+          total: String(r.total || 0), ok: String(r.ok || 0), faltante: String(r.faltante || 0), danado: String(r.danado || 0), revisar: String(r.revisar || 0),
+          observaciones: reg.observaciones || 'Sin observaciones',
+        });
+      }
+      return json({ item: reg });
     }
 
     if (accion === 'eliminar') {

@@ -12,4 +12,12 @@ export const cargarRegistro = async (entidad: any, id: unknown) => {
   const key = txt(id, 60);
   return key ? await entidad.get(key).catch(no404) : null;
 };
+// Copia al correo genérico del área cada vez que se registra (finaliza) un registro. Un fallo no impide guardar.
+export const CORREO_AREA = 'prevencion.riesgos@pvsa.cl';
+export const avisarArea = async (sr: any, template_name: string, variables: Record<string, unknown>) => {
+  const res = await sr.integrations.Core.SendEmail({ to: CORREO_AREA, template_name, variables, category: 'transactional' })
+    .catch((e: any) => ({ success: false, message: e?.message }));
+  if (res?.success === false) console.error('Copia al área no enviada:', res.reason || res.message);
+  return res?.success !== false;
+};
 export const esPropio = (registro: any, campo: string, mail: string) => String(registro?.[campo] || '').toLowerCase() === mail;

@@ -1,5 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
-import { txt, json, norm, fechaOk, cargarRegistro, esPropio } from '../../shared/registros.ts';
+import { txt, json, norm, fechaOk, cargarRegistro, esPropio, avisarArea } from '../../shared/registros.ts';
 
 // Fiscalización de Contratistas (R2-D-004-PR): única puerta de entrada a los registros y sus fotos.
 // Asesores ven y editan solo lo suyo; Coordinación y Jefatura ven todo y hacen seguimiento.
@@ -136,7 +136,13 @@ export default async function (req) {
           fiscalizador: nombre,
           fiscalizador_email: mail,
         });
-      return json({ item: { ...previo, ...item } });
+      const reg = { ...previo, ...item };
+      if (body.finalizar) await avisarArea(base44.asServiceRole, 'FiscalizacionRegistrada', {
+        folio: reg.folio || '', fecha: reg.fecha || '', hora: reg.hora || '', empresa: reg.empresa || '', lugar: reg.lugar || '',
+        trabajo: reg.trabajo || '', fiscalizador: reg.fiscalizador || '', resultado: reg.resultado || '',
+        acciones: String((reg.acciones || []).length), pendientes: String(reg.acciones_pendientes || 0),
+      });
+      return json({ item: reg });
     }
 
     if (accion === 'eliminar') {
