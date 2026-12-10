@@ -27,6 +27,7 @@ export default function DerrHistorial({ tipo, supervisor, onOpen }) {
                 <div className="flex-1 min-w-0">
                   <div className="text-sm font-semibold text-[#16386a]">{r.equipo}</div>
                   <div className="text-xs text-[#6b7778] truncate">{r.folio} · {fDia(r.fecha)} {r.hora} · {r.inspector}</div>
+                  <div className="mt-2 sm:hidden"><DerrResumen r={r} /></div>
                 </div>
                 <div className="hidden sm:block"><DerrResumen r={r} /></div>
                 <ChevronRight className="w-4 h-4 text-[#6b7778]" />

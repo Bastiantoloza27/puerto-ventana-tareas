@@ -40,7 +40,8 @@ export default function DerrForm({ tipo, onClose }) {
       <button onClick={onClose} className="self-start inline-flex items-center gap-1.5 text-sm text-[#2a64b8] hover:underline"><ArrowLeft className="w-4 h-4" /> Volver</button>
       <div>
         <div className="font-mono text-[11px] tracking-[.1em] text-[#6b7778]">SISTEMA DE GESTIÓN PVSA · VERSIÓN 01</div>
-        <h2 className="font-heading text-2xl text-[#16386a]">{inv ? "Inventario control de derrames" : "Ficha de inspección"}</h2>
+        <h2 className="font-heading text-2xl text-[#16386a]">{inv ? "Inventario control de derrames" : `Ficha de inspección · ${tipoNombre(tipo)}`}</h2>
+        <p className="text-xs text-[#5b6b80] mt-0.5">{items.filter((x) => x.estado).length} de {items.length} ítems con estado</p>
       </div>
       <section className="rounded-xl bg-white border border-[#dde5e4] p-4 grid sm:grid-cols-3 gap-3 text-sm">
         <div><div className="text-[11px] text-[#5b6b80]">Equipo</div><div className="font-medium text-[#16386a]">{tipoNombre(tipo)}</div></div>
@@ -57,7 +58,7 @@ export default function DerrForm({ tipo, onClose }) {
       ))}
       <DerrFirma obs={obs} setObs={setObs} nombre={nombre} setNombre={setNombre} firmado={firmado} setFirmado={setFirmado} />
       {error && <p className="text-sm text-[#9b2c1f] bg-[#fbeceb] rounded-md px-3 py-2">{error}</p>}
-      <button onClick={enviar} disabled={enviando} className="min-h-[48px] rounded-md bg-[#16386a] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-60">
+      <button onClick={enviar} disabled={enviando} className="min-h-[52px] md:min-h-[48px] rounded-md bg-[#16386a] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-60">
         {enviando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />} Guardar y enviar copia
       </button>
     </div>

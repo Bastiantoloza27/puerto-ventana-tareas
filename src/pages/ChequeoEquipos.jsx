@@ -27,6 +27,7 @@ export default function ChequeoEquipos() {
   const [vista, setVista] = useState(equipos ? "unidades" : "derrames");
   const [camionNuevo, setCamionNuevo] = useState(false);
   const [unidadId, setUnidadId] = useState("");
+  const [foco, setFoco] = useState(false);
   const q = useQuery({ queryKey: ["cheq", "unidades"], queryFn: () => cheq("unidades"), enabled: equipos });
   const vistas = [...(equipos ? [["unidades", "Unidades de emergencia"], ["camiones", "Checklist camiones (porteo)"]] : []), ...(derrames ? [["derrames", "Control de derrames y emergencia"]] : [])];
   const unidades = q.data?.items || [];
@@ -35,7 +36,7 @@ export default function ChequeoEquipos() {
   if (camionNuevo) return <CamionForm onClose={() => setCamionNuevo(false)} />;
   if (abierto) return <CheqEditor key={abierto} id={abierto === "nuevo" ? null : abierto} unidad={unidad} onClose={() => setAbierto(null)} />;
 
-  const cabecera = { eyebrow: "PREVENCIÓN DE RIESGOS, SEGURIDAD Y EMERGENCIAS", titulo: "Chequeo de Equipos de Emergencia", texto: "Verifica el material de las unidades de emergencia: cantidad presente, estado y hallazgos, con evidencia fotográfica y resumen automático." };
+  const cabecera = { eyebrow: "PREVENCIÓN DE RIESGOS, SEGURIDAD Y EMERGENCIAS", titulo: "Chequeo de Equipos de Emergencia", texto: vista === "derrames" ? "Fichas de inspección e inventario de los equipos de control de derrames, con copia automática a Prevención de Riesgos." : "Verifica el material de las unidades de emergencia: cantidad presente, estado y hallazgos, con evidencia fotográfica y resumen automático." };
 
   if (!acceso) return (
     <div className="flex flex-col gap-4">
@@ -50,7 +51,7 @@ export default function ChequeoEquipos() {
 
   return (
     <div className="flex flex-col gap-4">
-      <CabeceraModulo {...cabecera}>
+      {!foco && <CabeceraModulo {...cabecera}>
         {vista === "derrames" ? null : vista === "camiones" ? (
           <button onClick={() => setCamionNuevo(true)} className="min-h-[48px] px-5 rounded-md bg-white text-[#0f2340] hover:bg-[#e3e9f1] text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors">
             <Plus className="w-4 h-4" /> Nuevo checklist de camión
@@ -67,13 +68,13 @@ export default function ChequeoEquipos() {
             {q.isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />} Nuevo chequeo
           </button>
         </div>}
-      </CabeceraModulo>
-      <div className="flex gap-1 p-1 rounded-lg bg-white border border-[#dde5e4] self-start">
+      </CabeceraModulo>}
+      {vistas.length > 1 && !foco && <div className="flex gap-1 p-1 rounded-lg bg-white border border-[#dde5e4] md:self-start overflow-x-auto [scrollbar-width:none]">
         {vistas.map(([v, l]) => (
-          <button key={v} onClick={() => setVista(v)} className={"min-h-[40px] px-4 rounded-md text-sm font-medium " + (vista === v ? "bg-[#16386a] text-white" : "text-[#4b5b70] hover:text-[#16386a]")}>{l}</button>
+          <button key={v} onClick={() => setVista(v)} className={"flex-none min-h-[44px] md:min-h-[40px] px-3 md:px-4 rounded-md text-[13px] md:text-sm font-medium whitespace-nowrap " + (vista === v ? "bg-[#16386a] text-white" : "text-[#4b5b70] hover:text-[#16386a]")}>{l}</button>
         ))}
-      </div>
-      {vista === "derrames" ? <DerrPanel supervisor={panel} /> : vista === "camiones" ? <CamionLista /> : <>
+      </div>}
+      {vista === "derrames" ? <DerrPanel supervisor={panel} onFoco={setFoco} /> : vista === "camiones" ? <CamionLista /> : <>
       {unidad && <p className="text-xs text-[#6b7778] px-1">Unidad activa: <span className="font-medium text-[#16386a]">{unidad.nombre}</span> · {unidad.items.length} materiales en {(unidad.items.reduce((s, i) => s.concat(i.ubicacion), []).filter((v, i, a) => a.indexOf(v) === i)).length} ubicaciones</p>}
       {panel ? <CheqPanel onOpen={setAbierto} /> : <CheqLista onOpen={setAbierto} />}
       </>}
