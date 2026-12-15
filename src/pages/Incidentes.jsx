@@ -9,12 +9,14 @@ import IncidenteForm from "@/components/inc/IncidenteForm";
 import IncidenteCard from "@/components/inc/IncidenteCard";
 import IncidenteDetalle from "@/components/inc/IncidenteDetalle";
 
-// Reporte de incidente: el asesor reporta y sigue el estado de sus reportes.
+// Reporte de incidente: todo el personal reporta, ve todos los reportes y sigue su estado.
 export default function Incidentes() {
   const { user } = useAuth();
   const [nuevo, setNuevo] = useState(false);
   const [sel, setSel] = useState(null);
-  const lista = useLista("ReporteIncidente", { created_by_id: user?.id }, { sort: "-created_date", limit: 100, enabled: !!user?.id });
+  const [vista, setVista] = useState("todos");
+  const query = vista === "mios" ? { created_by_id: user?.id } : { anulado: { $ne: true } };
+  const lista = useLista("ReporteIncidente", query, { sort: "-created_date", limit: 100, enabled: !!user?.id });
   // El estado que deja Coordinación aparece sin recargar la página.
   useEnVivo("ReporteIncidente", lista.refresh);
   const abierto = sel && lista.items.find((r) => r.id === sel);
@@ -30,9 +32,16 @@ export default function Incidentes() {
           <button onClick={() => setNuevo(true)} className={btnP}><Plus className="w-4 h-4" /> Reportar incidente</button>
         </div>
       )}
-      <h2 className="font-heading text-xl mt-2">Mis reportes</h2>
+      <div className="flex flex-wrap items-center gap-3 mt-2">
+        <h2 className="font-heading text-xl flex-1">{vista === "mios" ? "Mis reportes" : "Todos los reportes"}</h2>
+        <div className="inline-flex gap-1.5">
+          {[["todos", "Todos"], ["mios", "Mis reportes"]].map(([k, l]) => (
+            <button key={k} onClick={() => setVista(k)} className={"px-3 py-1.5 rounded-full text-sm border whitespace-nowrap transition-colors " + (vista === k ? "bg-[#16386a] border-[#16386a] text-white" : "bg-white border-[#dde5e4] text-[#16386a] hover:border-[#2a64b8]")}>{l}</button>
+          ))}
+        </div>
+      </div>
       {lista.loading && <div className="py-10 grid place-items-center"><div className="w-6 h-6 border-[3px] border-[#cdd4d4] border-t-[#2a64b8] rounded-full animate-spin" /></div>}
-      {!lista.loading && !lista.items.length && <div className={card + " p-6 text-sm text-[#6b7778] text-center"}>Aún no has enviado reportes.</div>}
+      {!lista.loading && !lista.items.length && <div className={card + " p-6 text-sm text-[#6b7778] text-center"}>{vista === "mios" ? "Aún no has enviado reportes." : "Aún no hay reportes."}</div>}
       {lista.items.map((r) => <IncidenteCard key={r.id} r={r} onOpen={(x) => setSel(x.id)} />)}
       {abierto && <IncidenteDetalle r={abierto} onClose={() => setSel(null)} onSaved={lista.refresh} />}
     </div>
