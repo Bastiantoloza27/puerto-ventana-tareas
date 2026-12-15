@@ -1,5 +1,5 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { ESTADOS_INC, requiereInvestigacion } from "@/lib/incidentes";
+import { ESTADOS_INC } from "@/lib/incidentes";
 import usePerfil from "@/hooks/usePerfil";
 import DetalleDatos from "@/components/inc/DetalleDatos";
 import Seguimiento from "@/components/inc/Seguimiento";
@@ -23,7 +23,7 @@ export default function IncidenteDetalle({ r, gestor, onClose, onSaved }) {
           </DialogTitle>
         </DialogHeader>
         <div className="text-xs text-[#6b7778] font-mono break-all">Expediente: {r.id}</div>
-        {gestor && requiereInvestigacion(r) && !r.anulado && <BotonInvestigacion r={r} />}
+        {!r.anulado && <BotonInvestigacion r={r} />}
         <div className="flex flex-col gap-5">
           <section className="flex flex-col gap-3"><Titulo>REPORTE</Titulo><DetalleDatos r={r} /></section>
           {gestor && (
