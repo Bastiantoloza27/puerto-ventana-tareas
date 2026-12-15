@@ -5,8 +5,9 @@ import { Lock, Search, FolderOpen, Loader2 } from "lucide-react";
 import { attempt } from "@/lib/safe";
 import { btnP } from "@/lib/coord";
 import { inv, BLOQUEO } from "@/lib/investigacion";
+import { requiereInvestigacion } from "@/lib/incidentes";
 
-// Acción «Comenzar investigación» en Gestión de Incidentes. Con el módulo sin habilitar se muestra con candado.
+// Acción «Comenzar investigación» en el detalle de cualquier reporte, para todo el personal. Con el módulo sin habilitar se muestra con candado.
 export default function BotonInvestigacion({ r }) {
   const nav = useNavigate();
   const [busy, setBusy] = useState(false);
@@ -22,7 +23,7 @@ export default function BotonInvestigacion({ r }) {
   return (
     <div className="rounded-lg bg-[#eef1f1] border border-[#d8dfdf] p-3 flex flex-wrap items-center gap-3">
       <div className="flex-1 min-w-[220px] text-sm text-[#3c4849]">
-        Según el P-011 este incidente debe analizarse e investigarse (CTP, STP o alto potencial).
+        {requiereInvestigacion(r) ? "Según el P-011 este incidente debe analizarse e investigarse (CTP, STP o alto potencial)." : "Puedes abrir una investigación de este incidente."}
         {e?.habilitado && exp && !exp.acceso && <span className="block text-xs mt-1">Investigación {exp.folio} en curso. No integras su equipo investigador.</span>}
         {!q.isLoading && !e?.habilitado && <span className="inline-flex items-center gap-1 mt-1 text-[11px] font-mono uppercase tracking-[.1em] text-[#5b6b80]"><Lock className="w-3 h-3" /> {BLOQUEO}</span>}
       </div>
