@@ -1,5 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
-import { EDITORES, txt, fechaLocal, moduloHabilitado, limpiarDatos, limpiarArchivos, requiereInvestigacion } from './helpers.ts';
+import { EDITORES, txt, fechaLocal, moduloHabilitado, limpiarDatos, limpiarArchivos } from './helpers.ts';
 import { flujo, estadoDe } from './flujo.ts';
 
 // Investigación de Incidentes: única puerta de entrada a los expedientes.
@@ -45,16 +45,15 @@ export default async function (req) {
       if (!incidente_id) return json({ error: 'Falta el incidente' }, 400);
       const primero = async () => (await Exp.filter({ incidente_id }, { sort: 'created_date', limit: 1 })).items[0];
       const previo = await primero();
-      const puede_iniciar = admin || !!user.coordinador;
+      // Todo el personal con sesión puede iniciar la investigación de cualquier incidente.
+      const puede_iniciar = true;
       if (accion === 'estado') {
         return json({ habilitado: true, puede_iniciar, expediente: previo ? { id: previo.id, folio: previo.folio, acceso: acceso(previo) } : null });
       }
       if (previo) return json({ ok: true, id: previo.id, existente: true });
-      if (!puede_iniciar) return json({ error: 'Solo Coordinación y Jefatura inician investigaciones' }, 403);
       const inc = await svc.ReporteIncidente.get(incidente_id).catch(no404);
       if (!inc) return json({ error: 'Incidente no encontrado' }, 404);
       if (inc.anulado) return json({ error: 'El reporte está anulado' }, 409);
-      if (!requiereInvestigacion(inc)) return json({ error: 'Este incidente no está marcado para investigación' }, 409);
 
       const nuevo = await Exp.create({
         incidente_id,
