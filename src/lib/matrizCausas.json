@@ -1,0 +1,1591 @@
+{
+"fuente": "Anexo I de la Guía de investigación de accidentes del trabajo a través del método del árbol de causas (matriz de factores de causas, también Anexo 3 del P-011-SGI v12)",
+"familias": [
+"1. Gestión preventiva de la empresa",
+"2. Factores de la organización del trabajo",
+"3. Factores individuales",
+"4. Factores asociados al medio",
+"5. Factores tecnológicos",
+"6. Factores externos",
+"7. Otros"
+],
+"grupos": [
+"11. Gestión de la prevención (que influyeron en el accidente)",
+"12. Actividades preventivas",
+"21. Jornadas de trabajo y descansos",
+"22. Carga mental y física en el trabajo",
+"23. Formación, capacitación e información",
+"24. Clima organizacional",
+"31. Condiciones de salud",
+"32. Factores del comportamiento",
+"41. Condiciones estructurales y deficiencias de lugares de trabajo",
+"42. Condiciones climáticas y geográficas adversas",
+"43. Señalización",
+"44. Condiciones del medio ambiente natural",
+"45. Condiciones de riesgo en el espacio de trabajo",
+"46. Factores de riesgos químicos y biológicos",
+"51. Características de los vehículos",
+"52. Sistemas de protección activa de vehículos",
+"53. Sistema de protección pasiva de vehículos",
+"54. Fallas en vehículos",
+"55. Máquinas y herramientas",
+"61. Fuerza mayor",
+"7. Otros factores"
+],
+"causas": [
+{
+"c": "1101",
+"g": "Inexistencia de un programa de prevención de riesgos laborales en la empresa o incongruencia de este con los riesgos presentes.",
+"e": "La empresa no evidencia un programa de prevención de riesgos laborales. O bien el programa no considera los riesgos presentes en la empresa.",
+"grupo": "11. Gestión de la prevención (que influyeron en el accidente)",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1102",
+"g": "No se han identificado los peligros y los riesgos no están evaluados.",
+"e": "La empresa no ha identificado los peligros y evaluado los riesgos porque no dispone de procedimientos formalizados en un documento que pueda ser auditado o fiscalizado.",
+"grupo": "11. Gestión de la prevención (que influyeron en el accidente)",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1103",
+"g": "Deficiencias en la organización preventiva de la empresa respecto a los instrumentos de prevención establecidos en la normativa.",
+"e": "Según corresponda: No haber constituido o estar sin funcionamiento el Departamentos de Prevención de Riesgos Laborales y los Comités Paritarios. No disponer de: Reglamentos Internos, Sistema de Gestión de SST, Reglamento Especial de Empresas Contratistas, y Registro de Antecedentes. No cumplimiento de las obligaciones de los reglamentos de instrumentos preventivos (DS 44, DS 594, DS 76).",
+"grupo": "11. Gestión de la prevención (que influyeron en el accidente)",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1104",
+"g": "Inexistencia procedimientos de evaluación y auditoría en el sistema de gestión de riesgos Laborales.",
+"e": "La empresa no cuenta con sistema de gestión desarrollado en documentos comprobables o bien no tiene procedimientos de auditoría interna para evaluar su gestión respecto a riesgos laborales.",
+"grupo": "11. Gestión de la prevención (que influyeron en el accidente)",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1105",
+"g": "Falta de coordinación entre empresas sobre procedimientos de trabajo seguro (PTS).",
+"e": "Cuando entre 2 o más empresas no han acordado un PTS y existen diversas formas de proceder /No hay evidencia de la coordinación.",
+"grupo": "11. Gestión de la prevención (que influyeron en el accidente)",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1106",
+"g": "Inexistencia o deficiencia en la coordinación entre trabajadores para la realización del trabajo. Deficiencias del trabajo en equipo.",
+"e": "El informe indica en forma explícita que hay mala coordinación entre los trabajadores, que se detectan ausencia o fallas en el trabajo de equipo.",
+"grupo": "11. Gestión de la prevención (que influyeron en el accidente)",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1107",
+"g": "Inexistencia o deficiencias de Procedimiento de Trabajo Seguro (PTS) en la o las empresas del accidente",
+"e": "La o las empresas involucradas no cuenta(n) con PTS, o este presenta características que lo hacen insuficiente, incorrecto o poco claro.",
+"grupo": "11. Gestión de la prevención (que influyeron en el accidente)",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1108",
+"g": "Sistema inexistente, inadecuado o mal aplicado de asignación de tareas",
+"e": "Las tareas se asignan sin una planificación, sin asignación de recursos materiales, equipos, herramientas, sin explicar al trabajador el método de trabajo correcto.",
+"grupo": "11. Gestión de la prevención (que influyeron en el accidente)",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1109",
+"g": "Los trabajadores no participan en la gestión preventiva de la empresa.",
+"e": "Los reportes de investigación no evidencian la participación de los trabajadores ya sea en consulta con los trabajadores o no se considera la opinión respecto a temas de seguridad.",
+"grupo": "11. Gestión de la prevención (que influyeron en el accidente)",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1110",
+"g": "No considerar las características de los trabajadores para la realización de la tarea o en función de los riesgos.",
+"e": "El empleador no considera las capacidades físicas y psicológicas de los trabajadores para la asignación de tareas. No hay evidencias de realización de exámenes preocupacionales y/o ocupacionales que avalen que el trabajador puede realizar una tarea que requiere evaluación de características físicas, dado el riesgo existente. Ejemplos. Exámenes para exposición a altitud, exámenes a conductores, requisitos de visión, etc.",
+"grupo": "11. Gestión de la prevención (que influyeron en el accidente)",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1111",
+"g": "Política de compras inexistente o inadecuada desde el punto de vista de la prevención para la Seguridad.",
+"e": "No existe una política establecida que contemple las implicancias de las adquisiciones respecto a temas de seguridad, o la política de adquisiciones existe, pero no incorpora los aspectos relacionados con la salud y seguridad en el trabajo.",
+"grupo": "11. Gestión de la prevención (que influyeron en el accidente)",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1112",
+"g": "No existe plan de emergencia o el plan es inadecuado",
+"e": "La empresa no cuenta con un plan de emergencias ante situaciones de riesgo graves ya sea por situaciones derivadas del trabajo, catástrofes naturales, o cualquier otra condición que ponga en riesgo inminente la vida y salud de los trabajadores. Incluye inexistencia o defectos de plan de emergencias en tránsito de vehículos.",
+"grupo": "11. Gestión de la prevención (que influyeron en el accidente)",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1113",
+"g": "Inexistencia de procedimiento de investigación de incidentes.",
+"e": "No se evidencia un procedimiento establecido por la empresa para encontrar las causas y evitar la repetición de los incidentes.",
+"grupo": "11. Gestión de la prevención (que influyeron en el accidente)",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1199",
+"g": "Otras causas relativas a la gestión de la prevención. Especificar:",
+"e": "Otras causas relacionadas con sistema de gestión en SST no incluidas en ítems anteriores.",
+"grupo": "11. Gestión de la prevención (que influyeron en el accidente)",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1201",
+"g": "Falta de control del cumplimiento del Plan de seguridad y salud en el trabajo para evitar accidentes.",
+"e": "Incluye mantenimiento programado y revisión diaria o aleatoria de todas las partes relacionadas con seguridad de máquinas, vehículos, equipos y herramientas.",
+"grupo": "12. Actividades preventivas",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1202",
+"g": "No existe programa de mantenimiento preventivo de espacios de trabajo y máquinas, o este es inadecuado.",
+"e": "Incluye mantenimiento programado y revisión diaria o aleatoria de todas las partes relacionadas con seguridad de máquinas, vehículos, equipos y herramientas.",
+"grupo": "12. Actividades preventivas",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1202a",
+"g": "Mantenimiento preventivo inexistente o inadecuado del lugar de trabajo, vehículos, máquinas y herramientas.",
+"e": "No se evidencia con documento la realización de mantención. Incluye mantenimiento programado y revisión diaria o aleatoria de todas las partes relacionadas con seguridad de máquinas, vehículos, equipos y herramientas.",
+"grupo": "12. Actividades preventivas",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1202b",
+"g": "Mantenimiento preventivo inexistente o inadecuado de vías interiores.",
+"e": "Incluye mantenimiento programado y revisión diaria o aleatoria de todas las vías peatonales o vehiculares al interior de la empresa.",
+"grupo": "12. Actividades preventivas",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1203",
+"g": "No identificación del/ los peligros específicos y evaluación de los riesgos que han materializado el accidente.",
+"e": "La empresa no evidencia Análisis Seguro del Trabajo (AST) previo a ejecutar las tareas en la que ocurre el accidente.",
+"grupo": "12. Actividades preventivas",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1204",
+"g": "Falta o deficiencias en los controles de salud.",
+"e": "No hay registro que evidencie el ingreso de trabajadores a Vigilancia de Salud.",
+"grupo": "12. Actividades preventivas",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1205",
+"g": "Ausencia/deficiencias de permisos y/o procedimientos de trabajo en intervenciones peligrosas.",
+"e": "Los permisos o procedimientos no existen o no cumplen con su propósito en tareas de alto riesgo tales como: trabajo en altura, tareas con exposición a circuitos eléctricos, excavaciones, conducción en condiciones extremas, transporte de cargas peligrosas, etc.",
+"grupo": "12. Actividades preventivas",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1206",
+"g": "Deficiente gestión en la selección y control en la entrega y uso de Elementos de Protección Personal, EPP.",
+"e": "La empresa no selecciona adecuadamente los EPP respecto al riesgo a proteger o bien no controla que los trabajadores sepan usarlos y lo usen correctamente. Considerar Elementos de Protección personal tales como: cascos, zapatos de seguridad dieléctricos, arneses, chalecos reflectantes, chalecos salvavidas, paracaídas, equipos protección incendios, sistemas de bloqueos, etc. que correspondan al riesgo.",
+"grupo": "12. Actividades preventivas",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1206a",
+"g": "Falta de EPP.",
+"e": "No se ha suministrado EPP.",
+"grupo": "12. Actividades preventivas",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1206b",
+"g": "EPP no adecuados al riesgo que materializó el accidente.",
+"e": "Los EPP suministrados no son adecuados al riesgo del accidente producido.",
+"grupo": "12. Actividades preventivas",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1206c",
+"g": "EPP en malas condiciones por falta de mantención o renovación.",
+"e": "Los EPP suministrados se encuentran en malas condiciones y no protegen bien a los trabajadores debido a que no están sometidos a un plan de control, mantenimiento y renovación.",
+"grupo": "12. Actividades preventivas",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1206d",
+"g": "No hay supervisión para el uso de elementos de protección personal.",
+"e": "La empresa no dispone de un sistema de supervisión de uso de elementos de protección personal.",
+"grupo": "12. Actividades preventivas",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1207",
+"g": "Ausencia o falla en procedimientos de control y supervisión en el puesto de trabajo.",
+"e": "Informe constata que no existen procedimientos para asegurar que controles operacionales estén en funcionamiento o que estos existen, pero las personas responsables no los aplicaron o los aplicaron de manera incorrecta.",
+"grupo": "12. Actividades preventivas",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "1299",
+"g": "Otras causas relativas a las actividades preventivas Especificar:",
+"e": "Otras causas relacionadas con actividades preventivas no incluidas en los ítems anteriores.",
+"grupo": "12. Actividades preventivas",
+"familia": "1. Gestión preventiva de la empresa"
+},
+{
+"c": "2101",
+"g": "Exceder la jornada máxima legal diaria y/o semanal.",
+"e": "En el informe de accidente se constata que el trabajador afectado había excedido el límite de jornada diaria o semanal, legalmente establecida en el último período. (semanal o último período de turno de jornada especial).",
+"grupo": "21. Jornadas de trabajo y descansos",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2102",
+"g": "Exceder el máximo de horas de conducción continuas.",
+"e": "En el informe de accidente se constata que el conductor del vehículo había excedido el tiempo máximo de conducción. Especificar si inmediatamente antes del accidente o en días previos.",
+"grupo": "21. Jornadas de trabajo y descansos",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2103",
+"g": "El descanso, dentro de la jornada y al término de la jornada, es inferior al legal pactado entre las partes.",
+"e": "En el informe se constata que el trabajador afectado no tenía pausas dentro de su jornada laboral, en el período previo al accidente. Se otorga un descanso diario y/o semanal, inferior al legal.",
+"grupo": "21. Jornadas de trabajo y descansos",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2104",
+"g": "Ausencia de pausas programadas en el caso de trabajo repetitivo de alta frecuencia.",
+"e": "Aplicables a trabajo repetitivo, a trabajo monótono o por sobrecarga.",
+"grupo": "21. Jornadas de trabajo y descansos",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2199",
+"g": "Otras causas asociadas a jornadas y sistemas de turno Especificar:",
+"e": "Usar esta opción si se indica otra causa asociada a jornada laboral o a sistema de turnos. Especificar según como esté escrito en el informe.",
+"grupo": "21. Jornadas de trabajo y descansos",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2201",
+"g": "Ritmo de trabajo elevado por sobre las capacidades normales.",
+"e": "El informe indica en forma explícita que se trabajaba a alta velocidad o que se trabajaba bajo exigencia de cumplir tiempos.",
+"grupo": "22. Carga mental y física en el trabajo",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2202",
+"g": "Trabajo monótono o rutinario sin aplicar medidas para evitar efecto nocivo.",
+"e": "El informe indica que el trabajo realizado por el trabajador afectado era monótono, falto de variedad.",
+"grupo": "22. Carga mental y física en el trabajo",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2203",
+"g": "Trabajo solitario sin medidas de asistencia.",
+"e": "El informe indica que el trabajador se encontraba en un puesto de trabajo regularmente sin compañeros de trabajo en el mismo espacio",
+"grupo": "22. Carga mental y física en el trabajo",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2204",
+"g": "Sobrecarga mental en tareas de supervisión de personas o equipos",
+"e": "Sobre carga mental en la supervisión de personas o equipos más allá de sus capacidades. Ejemplo supervisión de tareas en varias secciones, control de equipos automatizados en tiempo escaso, controles de entrada y salida de bodegas, etc.",
+"grupo": "22. Carga mental y física en el trabajo",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2205",
+"g": "Organizar el trabajo sin tomar en cuenta condiciones meteorológicas adversas.",
+"e": "El informe indica que no se han considerado las condiciones meteorológicas en la asignación de tareas, de los turnos y horarios, en la conformación de los equipos u otros aspectos de la organización del trabajo, lo que ha implicado mayor carga física o mental para la ejecución de la tarea por exceso de calor, frío, lluvia, etc.",
+"grupo": "22. Carga mental y física en el trabajo",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2206",
+"g": "Ganancia de un incentivo económico por hacer el trabajo más rápido.",
+"e": "El informe indica que el trabajador afectado percibía un pago de incentivo por mayor cantidad de piezas, productos, resultados x unidad de tiempo.",
+"grupo": "22. Carga mental y física en el trabajo",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2207",
+"g": "Ganancia de un beneficio económico por no tener accidentes.",
+"e": "El informe indica que el trabajador afectado tenía estipulado en su contrato un pago de incentivo por no accidentarse o por no ausentarse por razones de salud.",
+"grupo": "22. Carga mental y física en el trabajo",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2212",
+"g": "Ritmo de trabajo impuesto.",
+"e": "El trabajo se realiza a una velocidad impuesta que ha significado aumentar el riesgo de accidente.",
+"grupo": "22. Carga mental y física en el trabajo",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2213",
+"g": "Elevado nivel de atención",
+"e": "Se refiere a trabajos que requieren altos niveles de atención personal y no se han tomado las medidas adecuadas para las pausas necesarias o los resguardos ante la pérdida de atención que materializa el accidente.",
+"grupo": "22. Carga mental y física en el trabajo",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2214",
+"g": "Falta de autonomía en la toma de decisiones respecto de la tarea.",
+"e": "El trabajador no participa de la decisión de cómo ejecutar su tarea aumentando el riesgo.",
+"grupo": "22. Carga mental y física en el trabajo",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2299",
+"g": "Otras causas asociadas a métodos de trabajo (Tales como utilizar métodos, técnicas o materiales inadecuados). Especificar:",
+"e": "Informe constata otra causa relacionada con los procedimientos de trabajo (no con los procedimientos de seguridad).",
+"grupo": "22. Carga mental y física en el trabajo",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2301",
+"g": "Trabajador no cuenta con capacitación o no ha sido informado sobre los riesgos a los que se encuentra expuesto, las medidas preventivas y los métodos de trabajo correcto.",
+"e": "Informe constata que la empresa o el departamento de prevención o el comité paritario no habían entregado capacitación al trabajador afectado, en las materias de seguridad y prevención específicas a la tarea que realizaba. No existen procedimientos para informar y capacitar a los trabajadores en temas de seguridad, o los procedimientos no contemplan alguno de los temas mencionados y/o la formación entregada no permite asegurar que el trabajador conoce sus riesgos, medidas preventivas y métodos correcto de trabajo.",
+"grupo": "23. Formación, capacitación e información",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2301a",
+"g": "Conductor(a) sin capacitación y/o adiestramiento insuficiente para conducir el vehículo del accidente.",
+"e": "Para el caso de conductores de vehículos solamente, dado que es una causa importante de accidentes respecto a maquinaria pesada.",
+"grupo": "23. Formación, capacitación e información",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2302",
+"g": "Operador de máquinas, equipos o herramientas sin la capacitación o adiestramiento suficiente para usar la máquina, equipo o herramienta implicada.",
+"e": "Informe constata que el trabajador no tenía la capacitación o adiestramiento suficientes requeridos para usar la máquina, equipo o herramienta.",
+"grupo": "23. Formación, capacitación e información",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2303",
+"g": "Inexistencia o deficiencias en información sobre cómo actuar en condiciones críticas del trabajo.",
+"e": "Actuaciones en emergencias, respuesta a agresiones o conflictos sociales, respuestas seguras ante peligros manifiestos. Ejemplos no hay procedimientos escritos, el trabajador no estaba capacitado en respuesta a emergencias, no hay señalética de actuación en condiciones críticas tales como: “en caso de incendio presione botón de alarma”.",
+"grupo": "23. Formación, capacitación e información",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2304",
+"g": "El trabajador no es capacitado en uso de equipos y elementos de protección personal.",
+"e": "No se ha entrenado a los trabajadores sobre el correcto uso, mantenimiento y almacenamiento de EPP.",
+"grupo": "23. Formación, capacitación e información",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2309",
+"g": "Otras causas relativas a capacitación, formación e información. Especificar:",
+"e": "Otras causas relacionadas con la capacitación, formación o información no comprendidas en ítems anteriores.",
+"grupo": "23. Formación, capacitación e información",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2401",
+"g": "Abuso o maltrato.",
+"e": "Informe constata que existen situaciones de abuso o maltrato en el lugar de trabajo o empresa donde ocurrió el accidente (denunciadas, informadas por testigos u observadas por el investigador del accidente).",
+"grupo": "24. Clima organizacional",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2401a",
+"g": "De jefaturas.",
+"e": "El maltrato que se constata es ejercido por autoridades, directivos, mandos superiores.",
+"grupo": "24. Clima organizacional",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2401b",
+"g": "De compañeros(as) de trabajo.",
+"e": "El maltrato que se constata se ejerce entre colegas o pares de trabajo.",
+"grupo": "24. Clima organizacional",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2402",
+"g": "Excesiva verticalidad del mando, no hay mecanismos para recoger sugerencias, quejas o propuestas.",
+"e": "Informe constata que la estructura jerárquica vertical no tiene mecanismos para recoger sugerencias, quejas o propuestas.",
+"grupo": "24. Clima organizacional",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2403",
+"g": "Falta de participación en la toma de decisiones sobre su tarea.",
+"e": "Informe constata que los trabajadores no participan en la toma de decisiones sobre la ejecución de sus tareas.",
+"grupo": "24. Clima organizacional",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2404",
+"g": "Comunicaciones inexistentes, insuficientes o inadecuadas desde los mandos.",
+"e": "Informe constata que no ha existido comunicación entre mando superior y trabajador afectado en período previo al accidente, o que esta fue insuficiente o inadecuada. Informe constata que el trabajador pidió instrucciones y no las recibió.",
+"grupo": "24. Clima organizacional",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "2499",
+"g": "Otras causas relativas a clima laboral Especificar:",
+"e": "Otras causas relacionadas con clima laboral no incluidas en ítems anteriores.",
+"grupo": "24. Clima organizacional",
+"familia": "2. Factores de la organización del trabajo"
+},
+{
+"c": "3101",
+"g": "Fatiga del (de la) trabajador(a).",
+"e": "Se evidencia estado de disminución de la alerta, atención y del rendimiento físico y mental ya sea por examen objetivo o por declaración de testigos.",
+"grupo": "31. Condiciones de salud",
+"familia": "3. Factores individuales"
+},
+{
+"c": "3102",
+"g": "Enfermedad.",
+"e": "Alteración de salud física, mental o social. Contempla patologías agudas, crónicas descompensadas, emergencias/urgencias médicas. Evidenciadas en la investigación.",
+"grupo": "31. Condiciones de salud",
+"familia": "3. Factores individuales"
+},
+{
+"c": "3103",
+"g": "Trastornos del sueño.",
+"e": "Conjunto de patologías relacionadas a dificultades para dormir, especialmente para iniciar y mantener el sueño. Evidenciada mediante exámenes o declaraciones.",
+"grupo": "31. Condiciones de salud",
+"familia": "3. Factores individuales"
+},
+{
+"c": "3104",
+"g": "Consumo de fármacos.",
+"e": "Referido al consumo de medicamentos indicados por profesional de salud. Contempla la automedicación de fármacos no recetados.",
+"grupo": "31. Condiciones de salud",
+"familia": "3. Factores individuales"
+},
+{
+"c": "3105",
+"g": "Sensibilidad o alergias a sustancias.",
+"e": "Reacción alérgica de tipo inmediata asociada a alimentos, aditivos y colorantes, medicamentos, inhalantes, insectos, u otros.",
+"grupo": "31. Condiciones de salud",
+"familia": "3. Factores individuales"
+},
+{
+"c": "3106",
+"g": "Deficiencia o limitación de los sentidos (audición/equilibrio, visión).",
+"e": "Alteración de los órganos de los sentidos, que limitan la capacidad del individuo.",
+"grupo": "31. Condiciones de salud",
+"familia": "3. Factores individuales"
+},
+{
+"c": "3107",
+"g": "Incapacidad para realizar la tarea.",
+"e": "Insuficiencia o inhabilidad para realizar la tarea.",
+"grupo": "31. Condiciones de salud",
+"familia": "3. Factores individuales"
+},
+{
+"c": "3107a",
+"g": "Incapacidad física.",
+"e": "Insuficiencia o inhabilidad física para realizar la tarea.",
+"grupo": "31. Condiciones de salud",
+"familia": "3. Factores individuales"
+},
+{
+"c": "3107b",
+"g": "Incapacidad mental.",
+"e": "Insuficiencia o inhabilidad mental para realizar la tarea.",
+"grupo": "31. Condiciones de salud",
+"familia": "3. Factores individuales"
+},
+{
+"c": "3199",
+"g": "Otras condiciones relativas a salud. Especificar:",
+"e": "Otras condiciones relativas a salud no especificadas anteriormente.",
+"grupo": "31. Condiciones de salud",
+"familia": "3. Factores individuales"
+},
+{
+"c": "3201",
+"g": "Consumo de alcohol.",
+"e": "Contempla consumo de alcohol detectado por algún medio de detección de consumo o presencia de alcohol en la sangre durante la ejecución de la tarea.",
+"grupo": "32. Factores del comportamiento",
+"familia": "3. Factores individuales"
+},
+{
+"c": "3201a",
+"g": "Conducción de vehículo o realización de la tarea bajo la influencia del alcohol o estado de ebriedad.",
+"e": "Contempla conducción de vehículos o ejecución de tareas estando bajo efectos agudos del consumo de alcohol.",
+"grupo": "32. Factores del comportamiento",
+"familia": "3. Factores individuales"
+},
+{
+"c": "3201b",
+"g": "Peatón bajo la influencia del alcohol.",
+"e": "Contempla la circulación de peatones estando bajo efectos agudos del consumo de alcohol.",
+"grupo": "32. Factores del comportamiento",
+"familia": "3. Factores individuales"
+},
+{
+"c": "3201c",
+"g": "Pasajero u ocupante bajo la influencia del alcohol.",
+"e": "Contempla consumo de alcohol o presencia de alcohol en la sangre en pasajeros u ocupantes de maquinarias/vehículos.",
+"grupo": "32. Factores del comportamiento",
+"familia": "3. Factores individuales"
+},
+{
+"c": "3201d",
+"g": "Trabajar bajo la influencia del alcohol.",
+"e": "Contempla el desarrollo de las actividades laborales estando bajo la influencia del alcohol.",
+"grupo": "32. Factores del comportamiento",
+"familia": "3. Factores individuales"
+},
+{
+"c": "3202",
+"g": "Consumo drogas ilícitas.",
+"e": "Contempla consumo o presencia de drogas ilícitas durante la ejecución de la tarea, detectadas en fluidos o tejidos corporales.",
+"grupo": "32. Factores del comportamiento",
+"familia": "3. Factores individuales"
+},
+{
+"c": "3202a",
+"g": "Conducción de vehículo o realización de la tarea bajo la influencia de drogas ilícitas.",
+"e": "Implica la conducción de vehículos y la operación de maquinaria bajo los efectos agudos del consumo de drogas ilícitas.",
+"grupo": "32. Factores del comportamiento",
+"familia": "3. Factores individuales"
+},
+{
+"c": "3202b",
+"g": "Peatón bajo la influencia de drogas ilícitas.",
+"e": "Implica la circulación de peatones bajo los efectos agudos del consumo de drogas ilícitas.",
+"grupo": "32. Factores del comportamiento",
+"familia": "3. Factores individuales"
+},
+{
+"c": "3202c",
+"g": "Pasajero u ocupante bajo la influencia de drogas ilícitas.",
+"e": "Implica la realización de tareas por parte de pasajeros u ocupantes, bajo los efectos agudos del consumo de drogas ilícitas.",
+"grupo": "32. Factores del comportamiento",
+"familia": "3. Factores individuales"
+},
+{
+"c": "3202d",
+"g": "Trabajar bajo la influencia de las drogas.",
+"e": "Contempla el desarrollo de las actividades laborales estando bajo la influencia de las drogas.",
+"grupo": "32. Factores del comportamiento",
+"familia": "3. Factores individuales"
+},
+{
+"c": "4101",
+"g": "Camino en mal estado",
+"e": "Pavimento mal estado, baches, camino resbaladizo por acción antropogénica o cualquier condición que pueda provocar accidentes en desplazamiento de vehículos, máquinas o personas.",
+"grupo": "41. Condiciones estructurales y deficiencias de lugares de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4102",
+"g": "Diseño de la vía o camino inadecuado.",
+"e": "Inconsistencia del trazado, existencia de rampas y pendientes prolongadas, insuficiencia de peralte en curvas, taludes mal calculados, etc.",
+"grupo": "41. Condiciones estructurales y deficiencias de lugares de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4103",
+"g": "Iluminación deficiente de la vía.",
+"e": "Condición constatada en la investigación que intervino en el accidente.",
+"grupo": "41. Condiciones estructurales y deficiencias de lugares de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4104",
+"g": "Inexistencia de barreras (o en mal estado) para contención vehículos, paso de animales o peatones.",
+"e": "El camino de circulación no dispone de barreras que pudieran evitar accidentes o están en mal estado.",
+"grupo": "41. Condiciones estructurales y deficiencias de lugares de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4105",
+"g": "Presencia de animales sueltos en la vía.",
+"e": "Presencia de animales debido a descuidos de un tercero o porque el diseño de la vía no evita el paso de animales de envergadura que pueden provocar accidentes.",
+"grupo": "41. Condiciones estructurales y deficiencias de lugares de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4106",
+"g": "Condiciones naturales peligrosas del terreno.",
+"e": "Ejemplo: caminos con excesiva pendiente, riesgos de derrumbes, asociada a una condición geográfica.",
+"grupo": "41. Condiciones estructurales y deficiencias de lugares de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4107",
+"g": "Inexistencia de berma.",
+"e": "Aplicable a vías de circulación de vehículos tales como carreteras o caminos.",
+"grupo": "41. Condiciones estructurales y deficiencias de lugares de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4110",
+"g": "Vías de circulación de personas en lugar de trabajo, estrechas o poco iluminadas.",
+"e": "Se refiere a lugares de desplazamiento interno en el lugar de trabajo por donde transitan personas.",
+"grupo": "41. Condiciones estructurales y deficiencias de lugares de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4111",
+"g": "Obstrucción de vías de circulación de personas.",
+"e": "Objetos presentes en la vía, materiales acumulados por derrumbes o caída de cargas.",
+"grupo": "41. Condiciones estructurales y deficiencias de lugares de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4112",
+"g": "Vías de circulación de personas con baches o peligro de colapso.",
+"e": "Vías con perforaciones o con posibilidad de desplome.",
+"grupo": "41. Condiciones estructurales y deficiencias de lugares de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4113",
+"g": "Falta de protección colectiva contra caídas en vías de circulación.",
+"e": "Ausencia de barandas, pasamanos, antideslizantes, y otros.",
+"grupo": "41. Condiciones estructurales y deficiencias de lugares de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4114",
+"g": "Vías con desniveles peligrosos.",
+"e": "Desniveles que pueden provocar caídas peligrosas, volcamientos de vehículos, caída de carga etc.",
+"grupo": "41. Condiciones estructurales y deficiencias de lugares de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4115",
+"g": "Estructuras del lugar de trabajo mal construidas.",
+"e": "Construcciones que no se ajustan a las exigencias de seguridad establecidas en la normativa o no cumplen criterios técnicos para la realización del trabajo.",
+"grupo": "41. Condiciones estructurales y deficiencias de lugares de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4116",
+"g": "Estructuras mal mantenidas con probabilidad de colapso.",
+"e": "Condiciones riesgosas de las estructuras debido a falta de mantenimiento.",
+"grupo": "41. Condiciones estructurales y deficiencias de lugares de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4199",
+"g": "Otras causas relativas a condiciones estructurales de la vía. Especificar:",
+"e": "Otras condiciones estructurales de la vía no consideradas en este grupo.",
+"grupo": "41. Condiciones estructurales y deficiencias de lugares de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4201",
+"g": "Circulación por camino resbaladizo provocado por condiciones climáticas.",
+"e": "Condiciones climáticas que afectan la seguridad en el desplazamiento de personas o vehículos.",
+"grupo": "42. Condiciones climáticas y geográficas adversas",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4201a",
+"g": "Camino resbaladizo por llovizna/lluvia.",
+"e": "Riesgo de pérdida de control del vehículo por lluvia que afecta adherencia al camino.",
+"grupo": "42. Condiciones climáticas y geográficas adversas",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4201b",
+"g": "Camino resbaladizo por nieve.",
+"e": "Riesgo de pérdida de control del vehículo por nieve que afecta adherencia al camino.",
+"grupo": "42. Condiciones climáticas y geográficas adversas",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4201c",
+"g": "Camino resbaladizo por formación de hielo.",
+"e": "Riesgo de pérdida de control de vehículo por formación de hielo que afecta adherencia al camino.",
+"grupo": "42. Condiciones climáticas y geográficas adversas",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4202",
+"g": "Baja visibilidad por neblina, lluvia, nieve, oscuridad, baja luminosidad diurna, u otras relativas a la geografía.",
+"e": "Riesgo de pérdida de control del vehículo o colisión debido a problemas de visibilidad por condiciones climáticas.",
+"grupo": "42. Condiciones climáticas y geográficas adversas",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4203",
+"g": "Conducción de vehículos en condiciones de altura geográfica.",
+"e": "Sólo aplicable a conducción de vehículo en condiciones de altura geográfica que pueda afectar su condición física (sobre 3.000 msnm).",
+"grupo": "42. Condiciones climáticas y geográficas adversas",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4204",
+"g": "Condiciones de alta velocidad de viento.",
+"e": "Viento a velocidad que puede mover objetos o personas y puede provocar accidentes por desplazamiento de vehículo o golpes por objetos volando.",
+"grupo": "42. Condiciones climáticas y geográficas adversas",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4205",
+"g": "Condiciones de turbulencia extrema navegación en aire o agua.",
+"e": "Turbulencia de agua o aire en navegación aérea o marítima.",
+"grupo": "42. Condiciones climáticas y geográficas adversas",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4206",
+"g": "Exposición a temperaturas extremas por razones climáticas.",
+"e": "Temperaturas del medio natural que pueden causar congelamiento en poco tiempo o golpe de calor.",
+"grupo": "42. Condiciones climáticas y geográficas adversas",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4207",
+"g": "Falta de protección anti-rayos en zonas expuestas a caídas de rayos.",
+"e": "Aplicable a aquellas zonas de recurrencia de tempestades con caída de rayos.",
+"grupo": "42. Condiciones climáticas y geográficas adversas",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4208",
+"g": "Atrapamiento en aluviones.",
+"e": "Riesgo de atrapamiento de personas por aluviones sin haber tomad",
+"grupo": "42. Condiciones climáticas y geográficas adversas",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4299",
+"g": "Otras causas relativas a condiciones climáticas o geográficas. Especificar:",
+"e": "Causas relativas a condiciones climáticas o geográficas adversas no consideradas.",
+"grupo": "42. Condiciones climáticas y geográficas adversas",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4301",
+"g": "Señalización vial inexistente.",
+"e": "Señales necesarias no instaladas o retiradas.",
+"grupo": "43. Señalización",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4302",
+"g": "Señalización vial en mal estado.",
+"e": "Señalización deteriorada que no permite percatarse del peligro.",
+"grupo": "43. Señalización",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4303",
+"g": "Señalización vial confusa.",
+"e": "Señalización no normalizada que puede confundir al conductor o peatón sobre la conducta a seguir.",
+"grupo": "43. Señalización",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4304",
+"g": "Señalización vial no visible.",
+"e": "Señalización obstruida por objetos, árboles o cualquier medio que impida verla con claridad.",
+"grupo": "43. Señalización",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4305",
+"g": "Líneas poco visibles en calzada.",
+"e": "Líneas de demarcación de la calzada inexistentes o poco visibles por deterioro.",
+"grupo": "43. Señalización",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4306",
+"g": "Inexistencia de paso peatonal.",
+"e": "Inexistencia de paso peatonal donde debiera existir por el paso habitual de peatones.",
+"grupo": "43. Señalización",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4307",
+"g": "Baches o desperfectos viales temporales no señalizados.",
+"e": "Baches o desperfectos de la vía producidos por cualquier situación (natural o antropogénica) sin barreras o señalización.",
+"grupo": "43. Señalización",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4308",
+"g": "Señalización en vías internas, estacionamientos o lugares de la faena, inexistente, inadecuada o en mal estado.",
+"e": "Se refiere a vías internas y espacios de circulación de vehículos controladas por la empresa.",
+"grupo": "43. Señalización",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4309",
+"g": "Señales de peligro inexistentes o no visibles en el lugar de trabajo.",
+"e": "Contempla aquella señalética que es necesaria para advertir a los trabajadores de peligros (máquinas, energía, caídas, golpes).",
+"grupo": "43. Señalización",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4310",
+"g": "Señalización inexistente en zonas delimitadas por razones de seguridad.",
+"e": "Espacios delimitados, pero no señalizados en el lugar de trabajo.",
+"grupo": "43. Señalización",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4311",
+"g": "Vías de evacuación no señalizada.",
+"e": "Ausencia de señalética que indique lugares donde se encuentran las vías de evacuación.",
+"grupo": "43. Señalización",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4312",
+"g": "Señales inexistentes o inadecuadas sobre uso obligatorio de EPP.",
+"e": "Aplicable a aquellos lugares donde el uso de determinado EPP es obligatorio.",
+"grupo": "43. Señalización",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4313",
+"g": "Señales inadecuadas de cualquier tipo",
+"e": "Incluye confusión idiomática, imagen, características de visibilidad.",
+"grupo": "43. Señalización",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4399",
+"g": "Otras causas relativas a señalización. Especificar:",
+"e": "Otras causas de señalización (vial o de lugar de trabajo) no consideradas en los ítems anteriores.",
+"grupo": "43. Señalización",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4401",
+"g": "Exposición a hiperbaría.",
+"e": "Trabajos en condiciones de presiones mayores a la atmosférica medido como presión atmosférica absoluta (ATA). Ej. Buzos profesionales en todas sus categorías, trabajadores/as de cámaras hiperbáricas, instructores/as profesionales de buceo deportivo u otros.",
+"grupo": "44. Condiciones del medio ambiente natural",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4402",
+"g": "Exposición a hipobaría.",
+"e": "Trabajos realizados en condiciones de presión atmosférica menores a 1 ATM por sobre los 3000 msnm",
+"grupo": "44. Condiciones del medio ambiente natural",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4403",
+"g": "Deslumbramiento por luz natural.",
+"e": "Deslumbramiento que puede causar accidentes debido a iluminación directa o indirecta del sol",
+"grupo": "44. Condiciones del medio ambiente natural",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4404",
+"g": "Exposición a frío o calor del medio ambiente natural.",
+"e": "Condiciones de temperaturas extrema, humedad y velocidad del viento en el medio natural que pueden provocar hipotermia o golpe de calor.",
+"grupo": "44. Condiciones del medio ambiente natural",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4499",
+"g": "Otras causas relativas a alteraciones del medio ambiente. Especificar:",
+"e": "Causas relativas a otras condiciones del medio natural que puedan afectar la salud de forma aguda.",
+"grupo": "44. Condiciones del medio ambiente natural",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4501",
+"g": "Exposición a calor extremo generado por fuentes antropogénicas del lugar de trabajo.",
+"e": "Condiciones que pueden provocar golpe de calor (alta radiación infrarroja de hornos o superficies muy caliente, aire sobrecalentado).",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4502",
+"g": "Ruido excesivo que afecta la realización de la tarea o detección de peligros.",
+"e": "Ruidos que puedan alterar las respuestas ante peligros (ruidos que enmascaran alertas, distraen foco de atención, ruidos de impacto por sobre lo permisible u otros).",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4503",
+"g": "Superficies de trabajo inestables, frágiles o resbaladizas.",
+"e": "Trabajos realizados en plataformas y superficies móviles (barcos, plataformas en movimiento, etc.) o bien estructuras frágiles que se puedan romper (ej. Techos o plataformas con debilidad estructural). O superficies resbaladizas.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4504",
+"g": "Ausencia o deficiencia de protecciones colectivas frente a caída de personas.",
+"e": "Por ejemplo, barreras, barandas, mallas anticaídas, etc. Especialmente caídas de altura.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4505",
+"g": "Inexistencia de barreras ante excavaciones o huecos en pisos.",
+"e": "Barreras en pisos para evitar que personas caigan a huecos perforados o naturales.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4506",
+"g": "Taludes mal construidos o inestables por cualquier condición. Ausencia o deficiencias en entibaciones",
+"e": "Mal diseño o deficiencia estructural de taludes que pueda provocar derrumbes. Incluye ausencia o deficiencia de entibaciones en las excavaciones.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4507",
+"g": "Mecanismos y espacios de subida de personas inseguros (escaleras, escalas y ramplas).",
+"e": "Escaleras no seguras por anchura, tipos y espaciados de peldaños, sistemas mecánicos de elevación de personas.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4508",
+"g": "Inexistencia u obstrucción de vías de evacuación.",
+"e": "Inexistencia de vías de evacuación por error de diseño, obstrucción o problemas de acceso a las mismas (puertas cerradas con llave).",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4509",
+"g": "Inexistencia, insuficiencia o ineficacia de aislamiento y protecciones en espacios altamente peligrosos.",
+"e": "Espacios de trabajo con peligros inherentes tales como atmósferas explosivas, riesgos de incendio por vapores combustibles, espacios confinados con déficit de oxígeno etc.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4510",
+"g": "Ausencia de sistemas de seguridad para trabajos en espacios confinados.",
+"e": "Falta de sistema de detección de atmósferas peligrosas y sistemas de rescate, instalados.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4511",
+"g": "No delimitación de zonas de trabajo peligrosas.",
+"e": "No existencia de delimitación de circulación de personas cerca de vehículos, maniobras o trabajo cerca de máquinas peligrosas.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4512",
+"g": "Pisos resbaladizos por acción humana tales como derrame de líquidos o sólidos.",
+"e": "Condición de resbaladizo de carácter permanente o circunstancial por derrame de líquidos o sólidos.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4513",
+"g": "Diseño ergonómico inadecuado del puesto de trabajo que lo tornan peligroso.",
+"e": "Exigencia de posturas inadecuadas o con peligros de caída, atrapamiento u otro.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4514",
+"g": "Deficiencia en orden y limpieza",
+"e": "Factores del orden y limpieza que determina accidentes laborales como golpes con o contra, caídas, cortes, etc.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4515",
+"g": "Sistema de ventilación deficiente o en mal estado",
+"e": "Aplicable a lugares en que se suministra aire por ventilación natural o forzada.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4516",
+"g": "Vía de circulación habitual ubicada en zona peligrosa.",
+"e": "Vía ubicada en zona de derrumbe, caída de objetos, circulación de vehículos.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4517",
+"g": "Deficiencia en la iluminación en el puesto de trabajo.",
+"e": "Iluminación deficiente por debajo de los niveles recomendados para la realización de las tareas.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4518",
+"g": "Estructuras interiores inestables con riesgos de desplomes y aplastamientos.",
+"e": "Incluye socavones con riesgo de desprendimientos de planchones, murallas interiores con riesgo de caídas.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4519",
+"g": "Equipos de izaje inadecuados o en mal estado.",
+"e": "Aplica a lugares de trabajo con izaje mecánico de carga",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4520",
+"g": "Apilamiento de carga inseguro.",
+"e": "Sistema de apilamiento inseguro ya sea por diseño del apilamiento o por condiciones circunstanciales.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4521",
+"g": "Exceso de carga en el sistema de izaje o transporte.",
+"e": "Carga de mayor tonelaje que lo que permite el equipo o el procedimiento seguro.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4522",
+"g": "Manejo manual de carga en condiciones inseguras.",
+"e": "Carga con mayor peso que el recomendado, estabilidad de la carga manual, entre otras. Incluye levantar carga en forma manual por sobre los límites permisibles.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4523",
+"g": "Vehículo con sobrecarga o mal estibado.",
+"e": "Se evidencia que en la actividad preventiva no hubo control de sobrecarga o disposición de la carga en el vehículo de transporte.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4524",
+"g": "Sistemas eléctricos de la instalación no protegidos o mal manejados.",
+"e": "Puntos vivos no protegidos, ausencia de dispositivos de seguridad como interruptores térmicos y diferenciales, no puesta a tierra.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4525",
+"g": "Sistemas que utilizan grandes presiones no bien protegidos o deficientemente manejados.",
+"e": "Sistemas de gases a presión con exceso de presión o con fallas tanto en el sistema de control como de materiales",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4526",
+"g": "Fuentes radiactivas no bien protegidas.",
+"e": "Problemas en el diseño de los bunkers de almacenamiento, o en los blindajes de las fuentes.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4527",
+"g": "Calderas y generadores de vapor sin mantención preventiva o con ausencia de sistema de protección.",
+"e": "Incumplimiento de las normas sobre seguridad de los sistemas de generación de vapor.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4528",
+"g": "No disponer de sistemas de bloqueo de energía cuando sea necesario",
+"e": "No se dispone de sistemas de bloqueo para mantenimiento, reparaciones, cortes de producción y otros que requieran asegurar el corte de energía de cualquier tipo. Ej., ausencia de sistema de bloqueo con candados especiales.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4529",
+"g": "Sistemas de detección y extinción de incendios insuficientes o ineficaces.",
+"e": "Sistemas de detección y extinción inexistente o deficiente cuando es obligatorio",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4530",
+"g": "Almacenamiento de sustancias peligrosas no reglamentario.",
+"e": "Cualquier incumplimiento al reglamento de almacenamiento que involucre riesgos de accidentes del trabajo",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4531",
+"g": "Inexistencia de instalaciones anti-explosivas en atmósferas potencialmente explosivas.",
+"e": "Se refiere a los dispositivos de seguridad anti-chispas para evitar explosiones.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4532",
+"g": "Sistemas de alarma inexistente o deficiente.",
+"e": "Sistemas de alarmas inexistente o deficiente cuando es obligatorio.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4533",
+"g": "Ausencia de duchas de seguridad.",
+"e": "No disposición de duchas de seguridad en instalaciones que lo requieren.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4534",
+"g": "Ausencia o deficiencia de aislación de superficies calientes.",
+"e": "Incendios provocados por falta de aislación de superficies calientes.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4599",
+"g": "Otras causas relativas a condiciones de riesgo en el espacio de trabajo. Especificar:",
+"e": "Factores del medio ambiente de trabajo no considerados en los ítems anteriores.",
+"grupo": "45. Condiciones de riesgo en el espacio de trabajo",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4601",
+"g": "Ataque de animales.",
+"e": "Producido en el lugar de trabajo o con ocasión del trabajo.",
+"grupo": "46. Factores de riesgos químicos y biológicos",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4602",
+"g": "Picaduras de insectos que cause reacción alérgica o intoxicación.",
+"e": "Picaduras o mordeduras de insectos que puedan causar una reacción aguda grave o la muerte.",
+"grupo": "46. Factores de riesgos químicos y biológicos",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4603",
+"g": "Contaminación con material biológico altamente peligroso",
+"e": "Manipulación o contacto con sustancias biológicas (virus, hongos, bacterias, parásitos).",
+"grupo": "46. Factores de riesgos químicos y biológicos",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4604",
+"g": "Manipulación o presencia de sustancias químicas peligrosas en el ambiente de trabajo.",
+"e": "Se refiere a contaminantes químicos presentes en ambientes de trabajo propio o ambiente en que los trabajadores se exponen por ocasión del trabajo. Incluye situaciones críticas que pueden ocasionar un efecto agudo debido a manipulación de sustancias o contacto por cualquier razón. Se incluye deficiencias en el control de derrames de sustancias químicas peligrosas.",
+"grupo": "46. Factores de riesgos químicos y biológicos",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4605",
+"g": "Manejo de sustancias radiactivas.",
+"e": "Factor asociado a la manipulación o contacto con sustancias radiactivas que pueden generar contaminación o irradiación. Considerar en este código solo fuentes radiactivas abiertas.",
+"grupo": "46. Factores de riesgos químicos y biológicos",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4606",
+"g": "Programa de control de plagas y vectores inexistente o caducado.",
+"e": "No existe programa de control de plagas indicado por autoridad sanitaria o dicho programa ha perdido la vigencia.",
+"grupo": "46. Factores de riesgos químicos y biológicos",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "4699",
+"g": "Otras causas relativas a factores químicos y biológicos. Especificar:",
+"e": "Factores químicos y biológicos no considerados en el listado anterior.",
+"grupo": "46. Factores de riesgos químicos y biológicos",
+"familia": "4. Factores asociados al medio"
+},
+{
+"c": "5101",
+"g": "Vehículo inadecuado para el transporte de carga común.",
+"e": "Vehículo no diseñado para el transporte de carga y utilizado como tal.",
+"grupo": "51. Características de los vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5102",
+"g": "Vehículo inadecuado para el transporte de sustancias peligrosas.",
+"e": "Vehículo que transporta cargas peligrosas que no cumple la normativa de este tipo de transporte",
+"grupo": "51. Características de los vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5103",
+"g": "Buses urbanos o interurbanos que no disponen de condiciones de seguridad según exigencias legales.",
+"e": "Buses de transporte de pasajeros que no cumplen con la normativa vigente en materia de seguridad de conductor y pasajeros. Ejemplo Exigencias del DS 175 /2006 MTT modificado por DS 158/2013.",
+"grupo": "51. Características de los vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5104",
+"g": "Vehículo no destinado al transporte de pasajeros.",
+"e": "Transporte de pasajeros en vehículo no destinado para ello (Ej. Tractores, grúas horquilla, acoplados, etc.).",
+"grupo": "51. Características de los vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5105",
+"g": "Embarcación no apta para navegar en esas aguas.",
+"e": "Embarcación no autorizada por autoridad competente para navegar en esas aguas.",
+"grupo": "51. Características de los vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5106",
+"g": "Carencia de elementos de protección ante emergencias (triángulos, extintores, otros sistemas).",
+"e": "No dispone de elementos para avisar, señalar o enfrentar emergencias según corresponda al tipo de trabajo.",
+"grupo": "51. Características de los vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5107",
+"g": "Ausencia o deficiencia de alarmas de retroceso.",
+"e": "Vehículos de carga que no disponen de alarma de retroceso o bien está no operativa.",
+"grupo": "51. Características de los vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5199",
+"g": "Otras causas relacionadas con características de los vehículos (terrestres, acuáticos o aéreos). Especificar:",
+"e": "Otras características de los vehículos que provocan riesgos para la seguridad de las personas no contempladas en ítems anteriores.",
+"grupo": "51. Características de los vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5201",
+"g": "Sistema de frenado inseguro (sin circuito independiente, sin ABS).",
+"e": "Elementos que se incorporan al vehículo para evitar la ocurrencia de accidentes.",
+"grupo": "52. Sistemas de protección activa de vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5202",
+"g": "Sistema de dirección inseguro.",
+"e": "No cuenta con sistema de dirección asistida o se encuentra defectuosa.",
+"grupo": "52. Sistemas de protección activa de vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5203",
+"g": "Sistema de suspensión sin estabilización.",
+"e": "Sistema de suspensión en mal estado o deficiente",
+"grupo": "52. Sistemas de protección activa de vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5204",
+"g": "Neumáticos inadecuados para la vía de circulación.",
+"e": "Los neumáticos no cumplen con la normativa vigente (revisión técnica).",
+"grupo": "52. Sistemas de protección activa de vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5205",
+"g": "Iluminación delantera inadecuada.",
+"e": "Iluminación delantera no cumple con estándar normativo.",
+"grupo": "52. Sistemas de protección activa de vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5206",
+"g": "Iluminación trasera inadecuada",
+"e": "Iluminación trasera no cumple con estándar normativo.",
+"grupo": "52. Sistemas de protección activa de vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5207",
+"g": "Sin sistema de control de estabilidad virajes.",
+"e": "Sistema electrónico de estabilización del vehículo principalmente para curvas o emergencias.",
+"grupo": "52. Sistemas de protección activa de vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5299",
+"g": "Otras causas relacionadas con protección activa de vehículos. Especificar:",
+"e": "Otras causas relativas a elementos de protección",
+"grupo": "52. Sistemas de protección activa de vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5301",
+"g": "Ausencia de cinturón seguridad.",
+"e": "No disponer de cinturón de seguridad o que esté en mal estado.",
+"grupo": "53. Sistema de protección pasiva de vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5302",
+"g": "Chasis y carrocería inadecuados para transporte de personas.",
+"e": "Estructura inadecuada del vehículo para prevenir mayor daño a las personas cuando ocurren accidentes.",
+"grupo": "53. Sistema de protección pasiva de vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5303",
+"g": "Ausencia de sistema de airbags.",
+"e": "No dispone de sistema de airbags para contención de pasajeros ante choques.",
+"grupo": "53. Sistema de protección pasiva de vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5304",
+"g": "Ausencia de apoya-cabezas.",
+"e": "Butacas de conductor y acompañantes sin apoya cabeza.",
+"grupo": "53. Sistema de protección pasiva de vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5305",
+"g": "Ausencia de barra antivuelco normalizada en vehículo (cuando corresponda).",
+"e": "Barra antivuelco en vehículos de carga liviana inexistente o no construida bajo estándares de calidad.",
+"grupo": "53. Sistema de protección pasiva de vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5306",
+"g": "Cabina no protegida.",
+"e": "Cabina del vehículo no protegida ante golpes ni proyección de objetos.",
+"grupo": "53. Sistema de protección pasiva de vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5307",
+"g": "Cristal parabrisas inadecuado.",
+"e": "Se ha cambiado el cristal de parabrisas por uno no recomendado por el fabricante.",
+"grupo": "53. Sistema de protección pasiva de vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5399",
+"g": "Otras causas relacionadas con protección pasiva de vehículos. Especificar:",
+"e": "Otros elementos de seguridad pasiva no considerados.",
+"grupo": "53. Sistema de protección pasiva de vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5401",
+"g": "Fallas mecánicas de carrocería.",
+"e": "Todas las fallas atribuibles a la carrocería.",
+"grupo": "54. Fallas en vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5402",
+"g": "Fallas mecánicas de dirección",
+"e": "Fallas del sistema de dirección o piezas de este en mal estado.",
+"grupo": "54. Fallas en vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5403",
+"g": "Fallas mecánicas eléctricas.",
+"e": "Fallas de cualquier parte del sistema eléctrico que influyeron en el accidente (luces, encendido, etc.).",
+"grupo": "54. Fallas en vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5404",
+"g": "Fallas mecánicas del sistema de frenos.",
+"e": "Fallas en sistemas de frenado cualquiera sea el tipo (con o sin sistema de ABS).",
+"grupo": "54. Fallas en vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5405",
+"g": "Fallas mecánicas del motor.",
+"e": "Fallas del sistema de propulsión (motor de cualquier tipo).",
+"grupo": "54. Fallas en vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5406",
+"g": "Fallas de neumáticos.",
+"e": "Fallos de neumáticos por fabricación, mantenimiento o desgaste.",
+"grupo": "54. Fallas en vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5407",
+"g": "Fallas mecánicas de suspensión.",
+"e": "Fallas en el sistema de suspensión del vehículo que intervinieron en el accidente.",
+"grupo": "54. Fallas en vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5408",
+"g": "Vehículo en panne sin señalización o deficiente.",
+"e": "Vehículo no cumple con exigencias de señalización ante detención en la vía por fallas.",
+"grupo": "54. Fallas en vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5409",
+"g": "Falla en sistema de vuelo (vehículos aéreos).",
+"e": "Aplicable a vehículos de transporte aéreo. Cualquier falla del vehículo por cualquier razón. Fabricación, mantenimiento, desgaste, sobre esfuerzo, etc.",
+"grupo": "54. Fallas en vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5410",
+"g": "Falla en sistema de navegación de la embarcación (vehículos acuáticos).",
+"e": "Aplicable a vehículos de transporte marítimo. Cualquier falla del vehículo por cualquier razón. Fabricación, mantenimiento, desgaste, sobre esfuerzo, etc.",
+"grupo": "54. Fallas en vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5499",
+"g": "Otras fallas del vehículo. Especificar:",
+"e": "Otras fallas no consideradas en los ítems anteriores.",
+"grupo": "54. Fallas en vehículos",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5501",
+"g": "Diseño riesgoso de máquinas y/o herramientas o utilización de ellas para fines no concebidos.",
+"e": "Se refiera a máquinas que no cumplen estándares de seguridad en su diseño. Incluye máquinas y herramientas hechizas, máquinas diseñadas sin guardas de partes móviles, escudos protectores etc. Se incorporan aquí problemas de diseño no ergonómico de la máquina que puede provocar accidentes.",
+"grupo": "55. Máquinas y herramientas",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5502",
+"g": "Modificaciones realizadas en la máquina que dan lugar a situaciones de riesgo no previstas por el fabricante.",
+"e": "Por ejemplo, adiciones de partes hechizas que no cumplen estándares de seguridad, modificaciones en los sistemas de protección, modificación en sistemas de alarmas.",
+"grupo": "55. Máquinas y herramientas",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5503",
+"g": "Acceso inadecuado a la máquina o deficiente ubicación.",
+"e": "Aplicable a todos aquellos equipos en el que los trabajadores deban permanecer en el por un tiempo. El acceso y permanencia en la máquina debe ser seguro sin riesgos de accidentes.",
+"grupo": "55. Máquinas y herramientas",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5504",
+"g": "Máquinas sin enclavamiento o estibación segura para la realización de la tarea.",
+"e": "Máquinas o sus componentes que pueden volcarse por mal enclavamiento. Se presentan defectos de estabilidad que ponen en riesgo a los trabajadores. Dispositivos de enclavamiento violados o intervenidos.",
+"grupo": "55. Máquinas y herramientas",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5505",
+"g": "Falta o falla de elementos de protección y aislación de máquinas.",
+"e": "Se incorporan todas aquellas fallas por ausencia de protección de partes móviles, de presión, corte, proyección de partícula aislación de energía eléctrica o calórica, debido al retiro o falta de mantenimiento de la protección. Incorpora defensas y guardas que impidan que el trabajador tome contacto con la parte peligrosa de la máquina. Incorpora las fallas en la aislación de energía calórica en los materiales que puede provocar quemaduras en las personas.",
+"grupo": "55. Máquinas y herramientas",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5506",
+"g": "Materiales defectuosos o de mala calidad en máquinas que involucran altos cambios de energía (eléctrica, calor, flujo de masa, energía química, hidráulica).",
+"e": "Deficiencia en calidad de los materiales que toman riesgosa a la máquina. Ej. Acero o soldadura de mala calidad en estanques o recipientes de presión, engranajes que provocan saltos, contactos eléctricos inadecuados para la cantidad de energía, etc",
+"grupo": "55. Máquinas y herramientas",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5507",
+"g": "Fallas en el sistema eléctrico, neumático o hidráulico.",
+"e": "Riesgo de shock eléctrico, quemaduras, golpes o atrapamiento debido a fallas del sistema de energía motriz.",
+"grupo": "55. Máquinas y herramientas",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5508",
+"g": "Ausencia de dispositivos de control de emanaciones de las máquinas.",
+"e": "Incluye emanaciones de material particulado, gases, vapores y fluidos líquidos peligrosos.",
+"grupo": "55. Máquinas y herramientas",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5509",
+"g": "Fallas en el sistema de control y comando de la máquina.",
+"e": "Controles y comandos que no funcionan (o lo hacen con deficiencias) para la puesta en marcha, funcionamiento o paro de la máquina.",
+"grupo": "55. Máquinas y herramientas",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5510",
+"g": "Visibilidad insuficiente Sistema de iluminación de máquina inexistente, inadecuado, en mal estado o deficiente.",
+"e": "Se refiere a iluminación localizada de la máquina que genera riesgo de accidente.",
+"grupo": "55. Máquinas y herramientas",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5511",
+"g": "Inexistencia de manual de operación o instrucciones en la máquina. O ilegibles para el operador.",
+"e": "No existe manual de operación, no se entiende por estar en otro idioma está muy deteriorado. Las señales de modos de operación no existen o están borradas.",
+"grupo": "55. Máquinas y herramientas",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5512",
+"g": "Partes estructurales de máquinas, vehículos, equipos y/o herramientas en mal estado.",
+"e": "Poleas, protecciones, motores, neumáticos, sistema de frenos, carrocería, etc.",
+"grupo": "55. Máquinas y herramientas",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5513",
+"g": "Ausencia o deficiencias de sistemas de bloqueo automático de funcionamiento.",
+"e": "Máquinas o sistemas sin dispositivos de seguridad que bloquean el funcionamiento o alejan automáticamente al trabajador ante el peligro.",
+"grupo": "55. Máquinas y herramientas",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5514",
+"g": "Sistemas de puesta en marcha o paro de la máquina fuera de diseño o sin sistema de parada de emergencia.",
+"e": "Involucra a aquellas máquinas que se le ha acondicionado un sistema de marcha o paro distinto al diseño y que incorpora peligros.",
+"grupo": "55. Máquinas y herramientas",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5515",
+"g": "Máquinas sin dispositivos anti-explosión en atmósferas explosivas.",
+"e": "Máquinas que tienen riesgos de chispas por encendido o por fricción sin elementos apropiados en atmósferas con riesgo de explosión.",
+"grupo": "55. Máquinas y herramientas",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5516",
+"g": "Ausencia de alarmas de puesta en marcha y funcionamiento.",
+"e": "Aplicable a máquinas peligrosas que requieren dar cuenta de puesta en marcha y funcionamiento.",
+"grupo": "55. Máquinas y herramientas",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "5599",
+"g": "Otras causas relativas a máquinas y herramientas. Especificar",
+"e": "Causas relativas a máquinas y herramientas no especificadas en los ítems anteriores.",
+"grupo": "55. Máquinas y herramientas",
+"familia": "5. Factores tecnológicos"
+},
+{
+"c": "6101",
+"g": "Desastres naturales: Inundaciones terremotos, maremotos, erupciones volcánicas imprevistas, aluviones, incendios forestales.",
+"e": "Perturbaciones naturales de carácter mayor que afectan poblaciones. Incluye a los trabajadores de respuestas a emergencias tales como brigadas de incendios forestales, rescatistas.",
+"grupo": "61. Fuerza mayor",
+"familia": "6. Factores externos"
+},
+{
+"c": "6102",
+"g": "Desastres tecnológicos: Explosiones, incendio, fugas radiactivas reactor, colapsos de grandes estructuras.",
+"e": "Accidentes antropogénicos mayores que afectan a lugares en gran escala.",
+"grupo": "61. Fuerza mayor",
+"familia": "6. Factores externos"
+},
+{
+"c": "6103",
+"g": "Acciones delictuales de personas: Delitos de terceros, actos de sabotaje, actos vandálicos, atentados, suicidios.",
+"e": "Actos delictuales de terceros no aislados a la víctima ni la empresa.",
+"grupo": "61. Fuerza mayor",
+"familia": "6. Factores externos"
+},
+{
+"c": "6104",
+"g": "Accidentes involuntarios provocados por terceros no relacionados con la empresa de la víctima.",
+"e": "(Ejemplo choque por imprudencia de un conductor de vehículo ajeno en carretera, atropellos, accidentes de un bus en que la víctima va de pasajero etc.).",
+"grupo": "61. Fuerza mayor",
+"familia": "6. Factores externos"
+},
+{
+"c": "7999",
+"g": "Otros factores no considerados en ninguno de los grupos principales anteriores. Especificar:",
+"e": "Cualquier otro factor que no cabe en los grupos principales definidos.",
+"grupo": "7. Otros factores",
+"familia": "7. Otros"
+}
+]
+}
