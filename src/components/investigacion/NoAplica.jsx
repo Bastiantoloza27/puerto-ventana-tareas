@@ -1,7 +1,7 @@
 import { Ban, Undo2 } from "lucide-react";
 
 // Marca "No aplica" de un bloque de preguntas sobre la persona: no bloquea el avance y se puede desmarcar.
-export default function NoAplica({ activo, auto, etiqueta = "No aplica", onChange }) {
+export default function NoAplica({ activo, auto, etiqueta = "«No aplica»", onChange }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
       {activo && (
@@ -11,7 +11,7 @@ export default function NoAplica({ activo, auto, etiqueta = "No aplica", onChang
       )}
       <button type="button" onClick={() => onChange(!activo)} className="text-xs text-[#2a64b8] font-medium inline-flex items-center gap-1 disabled:opacity-50">
         {activo ? <Undo2 className="w-3.5 h-3.5" /> : <Ban className="w-3.5 h-3.5" />}
-        {activo ? "Quitar «No aplica»" : `Marcar ${etiqueta.toLowerCase() === "no aplica" ? "«No aplica»" : etiqueta}`}
+        {activo ? "Quitar «No aplica»" : `Marcar ${etiqueta}`}
       </button>
     </div>
   );
