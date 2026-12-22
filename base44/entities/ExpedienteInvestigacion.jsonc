@@ -320,6 +320,16 @@
       "type": "object",
       "additionalProperties": true,
       "description": "Cierre sin investigaci\u00f3n por Jefatura: motivo, usuario, email, fecha, estado_previo"
+    },
+    "analisis_na": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "An\u00e1lisis de causas no aplica: activo, motivo, usuario, email, fecha"
+    },
+    "eliminado": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Eliminada de las listas por Jefatura (recuperable): motivo, usuario, email, fecha"
     }
   },
   "required": [
