@@ -1,25 +1,7 @@
 {
   "name": "User",
-  "type": "object",
   "properties": {
-    "perfil": {
-      "type": "string",
-      "enum": [
-        "jefatura",
-        "asesor",
-        "inspector"
-      ],
-      "description": "Perfil de uso en la app",
-      "rls": {
-        "update": {
-          "user_condition": {
-            "collaborator_role": "editor"
-          }
-        }
-      }
-    },
     "coordinador": {
-      "type": "boolean",
       "description": "Tiene acceso al espacio de Coordinaci\u00f3n (seg\u00fan su cargo en el equipo)",
       "rls": {
         "update": {
@@ -27,7 +9,30 @@
             "collaborator_role": "editor"
           }
         }
-      }
+      },
+      "type": "boolean"
+    },
+    "perfil": {
+      "description": "Perfil de uso en la app",
+      "enum": [
+        "jefatura",
+        "asesor",
+        "vigilante",
+        "inspector"
+      ],
+      "rls": {
+        "update": {
+          "user_condition": {
+            "collaborator_role": "editor"
+          }
+        }
+      },
+      "type": "string"
     }
-  }
+  },
+  "required": [
+    "perfil",
+    "coordinador"
+  ],
+  "type": "object"
 }
