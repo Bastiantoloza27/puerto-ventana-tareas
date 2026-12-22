@@ -4,16 +4,17 @@ import { txt, json, no404, norm, fechaOk, num, cargarRegistro, esPropio, avisarA
 // Chequeo de Equipos de Emergencia: única puerta de entrada a las unidades y a sus chequeos.
 // Inspector de Equipos ve y registra solo lo suyo; Coordinación y Jefatura supervisan todo.
 const ESTADOS = ['ok', 'faltante', 'danado', 'revisar'];
+// 'na' (No aplica) solo en unidades marcadas con permite_na; no es hallazgo ni exige cantidad presente.
 const TURNOS = ['T1', 'T2', 'T3'];
 const CAMPOS = [['fecha', 'Fecha'], ['hora', 'Hora'], ['turno', 'Turno'], ['responsable', 'Responsable'], ['kilometraje', 'Kilometraje'], ['firma_responsable', 'Firma del responsable']];
 
 
 function resumen(items) {
-  const r = { total: items.length, ok: 0, faltante: 0, danado: 0, revisar: 0, sin_chequear: 0, incompletos: 0 };
+  const r = { total: items.length, ok: 0, faltante: 0, danado: 0, revisar: 0, na: 0, sin_chequear: 0, incompletos: 0 };
   items.forEach((i) => {
     if (!i.estado) r.sin_chequear += 1;
     else r[i.estado] += 1;
-    if (i.presente != null && i.presente < i.requerida) r.incompletos += 1;
+    if (i.estado !== 'na' && i.presente != null && i.presente < i.requerida) r.incompletos += 1;
   });
   return r;
 }
@@ -21,7 +22,7 @@ function resumen(items) {
 function faltantes(f) {
   const out = CAMPOS.filter(([k]) => !String(f[k] ?? '').trim()).map(([, l]) => l);
   if (f.items.some((i) => !i.estado)) out.push('Materiales sin estado');
-  if (f.items.some((i) => i.presente == null)) out.push('Materiales sin cantidad presente');
+  if (f.items.some((i) => i.estado !== 'na' && i.presente == null)) out.push('Materiales sin cantidad presente');
   if (f.items.some((i) => i.estado === 'ok' && i.presente < i.requerida)) out.push('Materiales marcados OK con cantidad incompleta');
   return out;
 }
@@ -46,7 +47,7 @@ export default async function (req) {
 
     if (accion === 'unidades') {
       const { items } = await sr.entities.UnidadEmergencia.filter({ activa: true }, { sort: 'orden', limit: 50 });
-      return json({ items: items.map((u) => ({ id: u.id, nombre: u.nombre, tipo: u.tipo, items: u.items || [] })) });
+      return json({ items: items.map((u) => ({ id: u.id, nombre: u.nombre, tipo: u.tipo, permite_na: !!u.permite_na, items: u.items || [] })) });
     }
 
     if (accion === 'listar') {
@@ -79,17 +80,18 @@ export default async function (req) {
       const unidad = await sr.entities.UnidadEmergencia.get(txt(d.unidad_id || previo?.unidad_id, 60)).catch(no404);
       if (!unidad || !unidad.activa) return json({ error: 'Unidad no disponible' }, 400);
       const entrada = Array.isArray(d.items) ? d.items : [];
+      const validos = unidad.permite_na ? [...ESTADOS, 'na'] : ESTADOS;
       const items = (unidad.items || []).map((u, i) => {
         const x = entrada.find((e) => e && e.material === u.material && e.ubicacion === u.ubicacion) || entrada[i] || {};
         return {
           ubicacion: u.ubicacion, material: u.material, requerida: u.requerida,
           presente: x.presente === '' || x.presente == null ? null : num(x.presente),
-          estado: ESTADOS.includes(x.estado) ? x.estado : '',
+          estado: validos.includes(x.estado) ? x.estado : '',
           obs: txt(x.obs, 500),
         };
       });
       const datos = {
-        unidad_id: unidad.id, unidad: unidad.nombre,
+        unidad_id: unidad.id, unidad: unidad.nombre, permite_na: !!unidad.permite_na,
         fecha: fechaOk(d.fecha), hora: txt(d.hora, 5),
         turno: TURNOS.includes(d.turno) ? d.turno : '',
         responsable: txt(d.responsable, 200),
