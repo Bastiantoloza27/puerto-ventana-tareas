@@ -65,6 +65,18 @@ export async function flujo(c, accion, body) {
     return json({ ok: true });
   }
 
+  // Análisis de causas "no aplica" (por ejemplo, patología propia sin factor organizacional): con motivo,
+  // el informe se envía sin listado de hechos, árbol, causas ni medidas. El relato final sigue siendo obligatorio.
+  if (accion === 'analisis_no_aplica') {
+    const err = editaInforme(); if (err) return err;
+    const activo = !!body.activo;
+    const motivo = txt(body.motivo, 2000).trim();
+    if (activo && !motivo) return json({ error: 'Indica el motivo por el que el análisis de causas no aplica' }, 400);
+    await Exp.update(id, { analisis_na: activo ? { activo: true, motivo, usuario: autor, email: mail, fecha: ahora() } : { activo: false } });
+    await audit(id, activo ? 'Análisis de causas marcado como no aplica' : 'Análisis de causas vuelve a ser obligatorio', motivo);
+    return json({ ok: true });
+  }
+
   if (accion === 'causas') {
     const err = editaInforme(); if (err) return err;
     const hechoIds = new Set((exp.analisis?.hechos || []).map((h) => h.id));
@@ -97,11 +109,14 @@ export async function flujo(c, accion, body) {
     const err = soloEquipo() || exigir('en_investigacion'); if (err) return err;
     const a = exp.analisis || {};
     const faltan = [];
+    const sinAnalisis = !!exp.analisis_na?.activo;
     if (!String(a.relato || '').trim()) faltan.push('relato final');
-    if (!(a.hechos || []).length) faltan.push('listado de hechos');
-    if (!a.final_id) faltan.push('último hecho del árbol de causas');
-    if (!(exp.causas || []).length) faltan.push('causas codificadas');
-    if (!acciones.length) faltan.push('medidas de control');
+    if (!sinAnalisis) {
+      if (!(a.hechos || []).length) faltan.push('listado de hechos');
+      if (!a.final_id) faltan.push('último hecho del árbol de causas');
+      if (!(exp.causas || []).length) faltan.push('causas codificadas');
+      if (!acciones.length) faltan.push('medidas de control');
+    }
     if (acciones.some((x) => !x.responsable || !x.plazo || !x.causa_id)) faltan.push('causa, responsable y plazo en cada medida');
     // Con trabajador lesionado el formato corporativo exige identificarlo; sin daños a personas no se exige.
     // Si los datos del trabajador están en "No aplica" (sin personas lesionadas, o marcado a mano), tampoco.
@@ -133,18 +148,23 @@ export async function flujo(c, accion, body) {
     }
     const ronda = etapa === 'informe' ? exp.ronda_informe || 1 : exp.ronda_cierre || 1;
     const v = { etapa, ronda, rol, resultado, usuario: autor, email: mail, fecha: ahora(), observaciones: obs };
+    // Sin medidas de control no hay nada que seguir ni verificar: al validar el informe, el expediente se cierra.
+    const sinMedidas = etapa === 'informe' && !acciones.length;
     const estado = resultado === 'observado'
       ? (etapa === 'informe' ? 'en_investigacion' : 'en_seguimiento')
-      : (etapa === 'informe' ? 'informe_validado' : 'cerrado');
+      : (etapa === 'informe' ? (sinMedidas ? 'cerrado' : 'informe_validado') : 'cerrado');
     await Exp.update(id, { validaciones: [...(exp.validaciones || []), v], estado, ...(estado === 'cerrado' ? { cerrado_en: v.fecha } : {}) });
     const que = etapa === 'informe' ? 'informe de investigación' : 'cierre definitivo';
     await audit(id, `${resultado === 'aprobado' ? 'Aprobado' : 'Observado'} por Jefatura: ${que}`, obs);
+    if (estado === 'cerrado' && sinMedidas) await audit(id, 'Expediente cerrado al validar el informe: no tiene medidas de control', '');
     // El informe final se remite solo al equipo de Prevención de Riesgos, para control interno.
     if (resultado === 'aprobado') {
       const enviado = await avisarArea(sr, 'InformeInvestigacion', {
         folio: exp.folio || '', incidente: exp.incidente_folio || '',
-        etapa: etapa === 'informe' ? 'Informe de investigación validado' : 'Expediente cerrado',
-        detalle: etapa === 'informe' ? 'Jefatura validó el informe final de investigación. Comienza el seguimiento de las medidas de control.' : 'Jefatura verificó todas las medidas de control y cerró el expediente.',
+        etapa: etapa === 'informe' ? (sinMedidas ? 'Informe validado y expediente cerrado' : 'Informe de investigación validado') : 'Expediente cerrado',
+        detalle: etapa === 'informe'
+          ? (sinMedidas ? 'Jefatura validó el informe final de investigación. No tiene medidas de control, por lo que el expediente queda cerrado.' : 'Jefatura validó el informe final de investigación. Comienza el seguimiento de las medidas de control.')
+          : 'Jefatura verificó todas las medidas de control y cerró el expediente.',
         relato: String(exp.analisis?.relato || '').slice(0, 3000),
         medidas: String((exp.acciones || []).length), validado_por: autor, obs: obs || 'Sin observaciones',
       });
@@ -233,6 +253,25 @@ export async function flujo(c, accion, body) {
     if (est !== 'cerrado' || !exp.no_amerita?.motivo) return json({ error: 'El expediente no fue cerrado como "no amerita investigación"' }, 409);
     await Exp.update(id, { estado: exp.no_amerita.estado_previo || 'en_investigacion', cerrado_en: '', no_amerita: {} });
     await audit(id, 'Expediente reabierto (se deja sin efecto el cierre por no amerita investigación)', exp.no_amerita.motivo);
+    return json({ ok: true });
+  }
+
+  // Jefatura elimina una investigación de las listas (con motivo). Se conserva completa y se puede restaurar.
+  if (accion === 'eliminar') {
+    const err = soloJefatura(); if (err) return err;
+    if (exp.eliminado?.motivo) return json({ error: 'La investigación ya está eliminada' }, 409);
+    const motivo = txt(body.motivo, 1000).trim();
+    if (!motivo) return json({ error: 'Indica el motivo para eliminar la investigación' }, 400);
+    await Exp.update(id, { eliminado: { motivo, usuario: autor, email: mail, fecha: ahora() } });
+    await audit(id, 'Investigación eliminada de las listas', motivo);
+    return json({ ok: true });
+  }
+
+  if (accion === 'restaurar') {
+    const err = soloJefatura(); if (err) return err;
+    if (!exp.eliminado?.motivo) return json({ error: 'La investigación no está eliminada' }, 409);
+    await Exp.update(id, { eliminado: {} });
+    await audit(id, 'Investigación restaurada', exp.eliminado.motivo);
     return json({ ok: true });
   }
 
