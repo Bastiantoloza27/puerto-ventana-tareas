@@ -29,6 +29,7 @@ export default function VigMiTurno({ v, fecha, turno }) {
   const setSes = (s) => { if (s) localStorage.setItem(SES, JSON.stringify(s)); else localStorage.removeItem(SES); setSesS(s); };
   const [abriendo, setAbriendo] = useState(false);
   const [errorApertura, setErrorApertura] = useState("");
+  const [intento, setIntento] = useState(0);
   const pidiendo = useRef("");
 
   // Al cambiar de turno (o de fecha) se vuelve a preguntar quién está.
@@ -43,10 +44,13 @@ export default function VigMiTurno({ v, fecha, turno }) {
     setAbriendo(true);
     setErrorApertura("");
     base44.functions.invoke("turnoVigilante", { accion: "abrir", vigilante: ses.vigilante, fecha, turno, puesto, dispositivo: datosDispositivo() })
-      .then((r) => setSes({ ...ses, puesto, apertura_id: r.data?.id || "" }))
+      .then((r) => {
+        if (!r.data?.id) throw new Error("sin id");
+        setSes({ ...ses, puesto, apertura_id: r.data.id });
+      })
       .catch(() => { pidiendo.current = ""; setErrorApertura("No se pudo registrar la apertura del turno. Revisa la conexión e inténtalo de nuevo."); })
       .finally(() => setAbriendo(false));
-  }, [ses?.vigilante, ses?.apertura_id, ses?.puesto, puesto, fecha, turno]);
+  }, [ses?.vigilante, ses?.apertura_id, ses?.puesto, puesto, fecha, turno, intento]);
 
   const entregar = () => { pidiendo.current = ""; setSes(null); };
   const salir = () => { localStorage.removeItem(SES); base44.auth.logout(window.location.origin + "/login"); };
@@ -68,7 +72,7 @@ export default function VigMiTurno({ v, fecha, turno }) {
       {errorApertura ? (
         <>
           <span className="text-sm text-[#9b3b2e]">{errorApertura}</span>
-          <button onClick={() => { setErrorApertura(""); setSesS({ ...ses }); }} className="self-start px-4 py-2.5 rounded-md text-sm bg-[#2a64b8] hover:bg-[#16386a] text-white">Reintentar</button>
+          <button onClick={() => { setErrorApertura(""); setIntento((i) => i + 1); }} className="self-start px-4 py-2.5 rounded-md text-sm bg-[#2a64b8] hover:bg-[#16386a] text-white">Reintentar</button>
         </>
       ) : (
         <div className="py-6 grid place-items-center"><div className="w-6 h-6 border-[3px] border-[#cdd4d4] border-t-[#2a64b8] rounded-full animate-spin" /></div>
