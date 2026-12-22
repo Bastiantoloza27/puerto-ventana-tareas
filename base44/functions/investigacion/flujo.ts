@@ -104,11 +104,16 @@ export async function flujo(c, accion, body) {
     if (!acciones.length) faltan.push('medidas de control');
     if (acciones.some((x) => !x.responsable || !x.plazo || !x.causa_id)) faltan.push('causa, responsable y plazo en cada medida');
     // Con trabajador lesionado el formato corporativo exige identificarlo; sin daños a personas no se exige.
+    // Si los datos del trabajador están en "No aplica" (sin personas lesionadas, o marcado a mano), tampoco.
     const inc = await sr.entities.ReporteIncidente.get(exp.incidente_id).catch(() => null);
-    if (['stp', 'ctp', 'grave', 'fatal', 'trayecto'].includes(inc?.tipo_confirmado || inc?.tipo)) {
-      const at = exp.antecedentes || {};
+    const at = exp.antecedentes || {};
+    const hubo = at.hubo_lesionados || (inc?.afectados_tipo === 'ninguno' ? 'no' : inc?.afectados_tipo ? 'si' : '');
+    const naTrab = typeof at.na_trabajador === 'boolean' ? at.na_trabajador : hubo === 'no';
+    if (!naTrab && ['stp', 'ctp', 'grave', 'fatal', 'trayecto'].includes(inc?.tipo_confirmado || inc?.tipo)) {
       if (!String(at.nombre || '').trim() || !String(at.run || '').trim()) faltan.push('nombre y R.U.N. del trabajador lesionado');
     }
+    // Las declaraciones no son obligatorias; lo obligatorio es el registro de Jefatura sobre si hubo o no.
+    if (!exp.decl_autorizacion?.resultado) faltan.push('registro de Jefatura sobre si hubo o no declaraciones');
     if (faltan.length) return json({ error: 'Falta completar: ' + faltan.join(', ') }, 400);
     const ronda = (exp.ronda_informe || 0) + 1;
     await Exp.update(id, { estado: 'pendiente_validacion', ronda_informe: ronda });
@@ -187,6 +192,47 @@ export async function flujo(c, accion, body) {
       ? (cambios.estado === 'verificada' ? 'Medida verificada' : 'Medida no verificada')
       : (cambios.estado === 'cierre_solicitado' ? 'Cierre de medida solicitado' : 'Avance de medida registrado');
     await audit(id, `${etiqueta}: N° ${a.numero}`, cambios.verificacion?.obs || cambios.avance_obs || '');
+    return json({ ok: true });
+  }
+
+  // Jefatura registra si hubo o no declaraciones: requisito para enviar el informe a validación.
+  if (accion === 'autorizar_declaraciones') {
+    const err = soloJefatura(); if (err) return err;
+    if (est === 'cerrado') return json({ error: 'El expediente está cerrado' }, 409);
+    if (!['hubo', 'no_hubo'].includes(body.resultado)) return json({ error: 'Indica si hubo o no declaraciones' }, 400);
+    const reg = { resultado: body.resultado, obs: txt(body.observaciones, 1000).trim(), usuario: autor, email: mail, fecha: ahora() };
+    await Exp.update(id, { decl_autorizacion: reg });
+    await audit(id, `Jefatura registró: ${reg.resultado === 'hubo' ? 'hubo declaraciones' : 'no hubo declaraciones'}`, reg.obs);
+    return json({ ok: true });
+  }
+
+  // Jefatura cierra el expediente sin investigación cuando el caso no lo amerita, con motivo obligatorio.
+  if (accion === 'no_amerita') {
+    const err = soloJefatura(); if (err) return err;
+    if (est === 'cerrado') return json({ error: 'El expediente ya está cerrado' }, 409);
+    const motivo = txt(body.motivo, 2000).trim();
+    if (!motivo) return json({ error: 'Indica el motivo por el que no amerita investigación' }, 400);
+    const fecha = ahora();
+    await Exp.update(id, { estado: 'cerrado', cerrado_en: fecha, no_amerita: { motivo, usuario: autor, email: mail, fecha, estado_previo: est } });
+    await audit(id, 'Expediente cerrado: no amerita investigación', motivo);
+    // Se deja constancia en el seguimiento del reporte original, visible para quien reportó.
+    const inc = await sr.entities.ReporteIncidente.get(exp.incidente_id).catch(() => null);
+    if (inc) {
+      const d = new Date();
+      const f = d.toLocaleDateString('en-CA', { timeZone: 'America/Santiago' });
+      const h = d.toLocaleTimeString('en-GB', { timeZone: 'America/Santiago', hour: '2-digit', minute: '2-digit' });
+      await sr.entities.ReporteIncidente.update(inc.id, {
+        seguimiento: [...(inc.seguimiento || []), { fecha: f, hora: h, texto: `Investigación cerrada: no amerita investigación. ${motivo}`, autor, estado: inc.estado }].slice(-300),
+      }).catch(() => null);
+    }
+    return json({ ok: true });
+  }
+
+  if (accion === 'reabrir_no_amerita') {
+    const err = soloJefatura(); if (err) return err;
+    if (est !== 'cerrado' || !exp.no_amerita?.motivo) return json({ error: 'El expediente no fue cerrado como "no amerita investigación"' }, 409);
+    await Exp.update(id, { estado: exp.no_amerita.estado_previo || 'en_investigacion', cerrado_en: '', no_amerita: {} });
+    await audit(id, 'Expediente reabierto (se deja sin efecto el cierre por no amerita investigación)', exp.no_amerita.motivo);
     return json({ ok: true });
   }
 
