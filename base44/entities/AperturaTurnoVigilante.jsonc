@@ -1,0 +1,84 @@
+{
+  "name": "AperturaTurnoVigilante",
+  "type": "object",
+  "properties": {
+    "fecha": {
+      "type": "string",
+      "format": "date"
+    },
+    "turno": {
+      "type": "string",
+      "enum": [
+        "T1",
+        "T2",
+        "T3"
+      ]
+    },
+    "puesto": {
+      "type": "string"
+    },
+    "vigilante": {
+      "type": "string",
+      "description": "Nombre elegido en la lista al abrir el turno"
+    },
+    "cuenta_email": {
+      "type": "string",
+      "description": "Cuenta con la que se ingres\u00f3"
+    },
+    "inicio": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Hora del servidor al abrir el turno"
+    },
+    "dispositivo_id": {
+      "type": "string",
+      "description": "C\u00f3digo guardado en el navegador de ese equipo"
+    },
+    "tipo_equipo": {
+      "type": "string"
+    },
+    "sistema": {
+      "type": "string"
+    },
+    "navegador": {
+      "type": "string"
+    },
+    "pantalla": {
+      "type": "string"
+    },
+    "ip": {
+      "type": "string",
+      "description": "Red desde la que se conect\u00f3 (aproximada)"
+    },
+    "user_agent": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "fecha",
+    "turno",
+    "vigilante"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
