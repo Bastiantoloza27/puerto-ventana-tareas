@@ -43,7 +43,8 @@ export default async function (req) {
     if (accion === 'estado' || accion === 'iniciar') {
       const incidente_id = txt(body.incidente_id, 60);
       if (!incidente_id) return json({ error: 'Falta el incidente' }, 400);
-      const primero = async () => (await Exp.filter({ incidente_id }, { sort: 'created_date', limit: 1 })).items[0];
+      // Una investigación eliminada por Jefatura no cuenta: el incidente puede investigarse de nuevo.
+      const primero = async () => (await Exp.filter({ incidente_id }, { sort: 'created_date', limit: 50 })).items.find((x) => !x.eliminado?.motivo);
       const previo = await primero();
       // Todo el personal con sesión puede iniciar la investigación de cualquier incidente.
       const puede_iniciar = true;
@@ -83,9 +84,14 @@ export default async function (req) {
         Exp.filter(admin ? {} : { equipo_emails: mail }, { sort: '-created_date', limit: 100 }),
         Exp.filter({ 'acciones.responsable_email': mail }, { sort: '-created_date', limit: 100 }),
       ]);
-      const mias = asignados.items.flatMap((e) => (e.acciones || []).filter((a) => a.responsable_email === mail)
+      const vigente = (e) => !e.eliminado?.motivo;
+      const mias = asignados.items.filter(vigente).flatMap((e) => (e.acciones || []).filter((a) => a.responsable_email === mail)
         .map((a) => ({ ...a, expediente_id: e.id, folio: e.folio, estado_expediente: estadoDe(e) })));
-      return json({ expedientes: propios.items.map(resumen), acciones: mias });
+      // Las eliminadas solo las ve Jefatura, para poder restaurarlas.
+      const eliminadas = editorTotal
+        ? (await Exp.filter({}, { sort: '-created_date', limit: 100 })).items.filter((e) => !vigente(e)).map((e) => ({ ...resumen(e), eliminado: e.eliminado }))
+        : [];
+      return json({ expedientes: propios.items.filter(vigente).map(resumen), acciones: mias, eliminadas, es_validador: editorTotal });
     }
 
     const id = txt(body.id, 60);
@@ -94,6 +100,11 @@ export default async function (req) {
     if (!exp) return json({ error: 'Expediente no encontrado' }, 404);
     const responsableDe = accion === 'accion_avance' && (exp.acciones || []).some((a) => a.id === body.accion_id && a.responsable_email === mail);
     if (!acceso(exp) && !responsableDe) return json({ error: 'No integras el equipo investigador de este expediente' }, 403);
+    // Una investigación eliminada queda en solo lectura para Jefatura, que puede restaurarla; nadie más la abre.
+    if (exp.eliminado?.motivo) {
+      if (!editorTotal) return json({ error: 'Esta investigación fue eliminada por Jefatura' }, 404);
+      if (!['obtener', 'restaurar'].includes(accion)) return json({ error: 'La investigación está eliminada: restaurala para hacer cambios' }, 409);
+    }
 
     const originador = exp.responsable_email === mail;
     const res = await flujo({ sr: base44.asServiceRole, Exp, exp, id, mail, autor, admin, audit, json, corrige: originador || editorTotal, validador: editorTotal }, accion, body);
