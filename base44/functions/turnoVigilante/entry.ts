@@ -5,6 +5,8 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 // accion "abrir": registra quién abrió el turno, en qué puesto y desde qué equipo (solo Jefatura lo lee).
 const txt = (v, n) => String(v ?? '').trim().slice(0, n);
 const json = (d, status = 200) => Response.json(d, { status });
+// Cuenta compartida de los vigilantes: no es una persona, no aparece en la lista.
+const CUENTA_COMPARTIDA = 'vigilantes@pvsa.cl';
 
 export default async function (req) {
   try {
@@ -19,7 +21,7 @@ export default async function (req) {
     const r = await sr.Integrante.filter({ perfil: 'vigilante' }, { sort: 'nombre', limit: 50 });
     const items = Array.isArray(r) ? r : r?.items || [];
     const nombres = items
-      .filter((i) => String(i.email || '').toLowerCase() !== mail)
+      .filter((i) => ![mail, CUENTA_COMPARTIDA].includes(String(i.email || '').toLowerCase()))
       .map((i) => txt(i.nombre, 120))
       .filter(Boolean);
 
