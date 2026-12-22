@@ -16,7 +16,8 @@ export default async function (req) {
     const sr = base44.asServiceRole.entities;
     const mail = String(user.email || '').toLowerCase();
 
-    const { items } = await sr.Integrante.filter({ perfil: 'vigilante' }, { sort: 'nombre', limit: 50 });
+    const r = await sr.Integrante.filter({ perfil: 'vigilante' }, { sort: 'nombre', limit: 50 });
+    const items = Array.isArray(r) ? r : r?.items || [];
     const nombres = items
       .filter((i) => String(i.email || '').toLowerCase() !== mail)
       .map((i) => txt(i.nombre, 120))
