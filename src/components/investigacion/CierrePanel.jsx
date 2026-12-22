@@ -3,13 +3,24 @@ import { btnP } from "@/lib/coord";
 import useAccionInv from "@/hooks/useAccionInv";
 import DecisionForm from "@/components/investigacion/DecisionForm";
 import { alertasExpediente } from "@/lib/invAlertas";
+import NoAmerita from "@/components/investigacion/NoAmerita";
 
 const Nota = ({ children }) => <div className="text-sm text-[#3c4849] rounded-md bg-[#eef1f1] px-3 py-2">{children}</div>;
 
-// Acción que corresponde según el estado del expediente y el rol de quien lo abre.
+// Acción que corresponde según el estado del expediente y el rol de quien lo abre, más el cierre
+// "No amerita investigación" que solo usa Jefatura.
 export default function CierrePanel({ d, refresh }) {
-  const e = d.expediente;
   const { busy, run } = useAccionInv(refresh);
+  return (
+    <div className="flex flex-col gap-3">
+      {!d.expediente.no_amerita?.motivo && <Paso d={d} busy={busy} run={run} />}
+      <NoAmerita d={d} busy={busy} run={run} />
+    </div>
+  );
+}
+
+function Paso({ d, busy, run }) {
+  const e = d.expediente;
   const etapa = e.estado === "pendiente_validacion" ? "informe" : "cierre";
   const bloqueos = alertasExpediente(d).filter((x) => x.bloquea).length;
   const acciones = e.acciones || [];
