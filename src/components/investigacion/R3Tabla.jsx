@@ -1,10 +1,12 @@
 // Tabla del formulario de recolección: presencia durante el accidente y presencia habitual.
+// Cada factor se responde Sí, No o No aplica.
 const COLS = [["acc", "Durante el accidente"], ["hab", "Presencia habitual"]];
+export const OPC_FACTOR = [["si", "Sí"], ["no", "No"], ["na", "No aplica"]];
 
 function SiNo({ val, onChange }) {
   return (
-    <div className="inline-flex rounded-md border border-[#cdd4d4] overflow-hidden">
-      {[["si", "Sí"], ["no", "No"]].map(([k, l]) => (
+    <div className="inline-flex rounded-md border border-[#cdd4d4] overflow-hidden whitespace-nowrap">
+      {OPC_FACTOR.map(([k, l]) => (
         <button key={k} type="button" onClick={() => onChange(val === k ? "" : k)} className={"px-3 py-1.5 text-xs " + (val === k ? "bg-[#2a64b8] text-white" : "bg-white text-[#3c4849]")}>{l}</button>
       ))}
     </div>
