@@ -14,6 +14,22 @@ export const SECCIONES = [
 // Ítems en que responder "Sí" es el hallazgo.
 export const INVERSOS = ["Fugas de aire o líquidos", "Sobre dimensión"];
 export const esHallazgo = (r) => !!r.valor && (INVERSOS.includes(r.item) ? r.valor === "si" : r.valor === "no");
+// Ítems que admiten "No aplica" (acordado con Prevención). Lo demás es normativo: solo Sí o No. El servidor valida lo mismo.
+const SECCIONES_NA = ["Elementos de estiba", "Estado de la carga"];
+const ITEMS_NA = ["Baliza", "Pértiga", "Luz de pértiga buena"];
+export const admiteNa = (r) => SECCIONES_NA.includes(r.seccion) || (r.seccion === "Luces de equipos y micas" && ITEMS_NA.includes(r.item));
+
+// Descarga el PDF del checklist (lo arma el servidor, igual al que llega adjunto por correo).
+export async function descargarPdfCamion(id) {
+  const { base64, filename } = await camion("pdf", { id });
+  const bin = atob(base64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: filename });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
 
 export const DOCUMENTOS = ["Licencia de conducir", "Perm. circ. tracto camión", "Rev. téc. tracto camión", "Seg. oblig. tracto camión", "Perm. circ. semi remolque", "Rev. téc. semi remolque", "Seg. oblig. semi remolque", "Examen pre/ocupacional", "Examen psicosensotécnico"];
 export const DOC_ESTADOS = [["vigente", "Vigente"], ["vencido", "Vencido"], ["na", "No aplica"]];
