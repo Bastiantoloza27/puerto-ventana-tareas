@@ -75,7 +75,11 @@
     "resumen": {
       "type": "object",
       "additionalProperties": true,
-      "description": "Totales calculados: total, ok, faltante, danado, revisar, sin_chequear, incompletos"
+      "description": "Totales calculados: total, ok, faltante, danado, revisar, na (no aplica), sin_chequear, incompletos"
+    },
+    "permite_na": {
+      "type": "boolean",
+      "description": "Copia de la unidad: sus materiales admiten No aplica"
     },
     "observaciones": {
       "type": "string"
