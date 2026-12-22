@@ -1,15 +1,27 @@
-import { useState } from "react";
-import { ChevronDown, Truck } from "lucide-react";
-import { esHallazgo } from "@/lib/camiones";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, Download, Loader2, Truck } from "lucide-react";
+import { toast } from "@/components/ui/use-toast";
+import { esHallazgo, descargarPdfCamion } from "@/lib/camiones";
 
-// Un checklist registrado, con sus hallazgos desplegables.
-export default function CamionCard({ c }) {
-  const [ver, setVer] = useState(false);
+// Un checklist registrado, con sus hallazgos desplegables y su PDF.
+// destacado: viene del enlace del correo; se abre desplegado y se marca.
+export default function CamionCard({ c, destacado = false }) {
+  const [ver, setVer] = useState(destacado);
+  const [bajando, setBajando] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => { if (destacado) ref.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }, [destacado]);
   const hall = (c.respuestas || []).filter(esHallazgo);
+  const na = (c.respuestas || []).filter((r) => r.valor === "na");
   const vencidos = (c.documentos || []).filter((d) => d.estado === "vencido");
   const ok = c.resultado === "aprobado";
+  const pdf = async () => {
+    setBajando(true);
+    try { await descargarPdfCamion(c.id); }
+    catch (e) { toast({ title: "No se pudo descargar el PDF", description: e?.response?.data?.error || e.message, variant: "destructive" }); }
+    setBajando(false);
+  };
   return (
-    <div className="rounded-xl bg-white border border-[#dde5e4]">
+    <div ref={ref} className={"rounded-xl bg-white border scroll-mt-4 " + (destacado ? "border-[#2a64b8] ring-2 ring-[#2a64b8]/25" : "border-[#dde5e4]")}>
       <button onClick={() => setVer(!ver)} className="w-full text-left p-3.5 flex items-center gap-3">
         <Truck className="w-5 h-5 text-[#2a64b8] flex-none" />
         <div className="flex-1 min-w-0">
@@ -25,7 +37,11 @@ export default function CamionCard({ c }) {
           {!hall.length && !vencidos.length && <div className="text-[#1f6b40]">Sin hallazgos.</div>}
           {hall.map((r) => <div key={r.seccion + r.item} className="text-[#9b2c1f]">{r.seccion}: {r.item} ({r.valor === "si" ? "Sí" : "No"})</div>)}
           {vencidos.map((d) => <div key={d.item} className="text-[#9b2c1f]">Documento vencido: {d.item}</div>)}
+          {na.length > 0 && <div className="text-xs text-[#6b7778]">No aplica: {na.map((r) => r.item).join(", ")}</div>}
           {c.observaciones && <div className="text-[#4b5b70] whitespace-pre-wrap mt-1">{c.observaciones}</div>}
+          <button onClick={pdf} disabled={bajando} className="self-start mt-2 min-h-[44px] px-4 rounded-md border border-[#cdd4d4] bg-white text-[#16386a] hover:border-[#2a64b8] text-sm font-medium inline-flex items-center gap-2 disabled:opacity-60">
+            {bajando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />} Descargar PDF
+          </button>
         </div>
       )}
     </div>
