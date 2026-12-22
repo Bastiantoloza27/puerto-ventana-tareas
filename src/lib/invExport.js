@@ -81,6 +81,7 @@ export async function descargarInformePdf(d) {
   const naTrab = noAplica(a, "na_trabajador", a, r);
   const naPersona = noAplica(o, "na_persona", a, r);
   const NA = "No aplica";
+  const sinAnalisis = e.analisis_na?.activo ? `<div class="bx">No aplica: ${esc(e.analisis_na.motivo)}</div>` : "";
   const criterio = (r.criterios_grave || []).map((k) => CRITERIOS_GRAVE.find((c) => c[0] === k)?.[1] || k).join("; ") || (["grave", "fatal"].includes(tipo) ? tipoInc(tipo) : "No aplica");
   const fotos = (await evidenciasHtml([{ titulo: "Levantamiento fotográfico", evidencias: e.evidencias }], esc)).replace(/<h2>[^<]*<\/h2>/, "");
   const equipo = (e.equipo || []).map((p) => `<tr><td>${esc(p.nombre)}</td><td>${esc(p.cargo)}</td><td style="height:30px;width:30%"></td></tr>`).join("") || `<tr><td colspan="3">Sin registros</td></tr>`;
@@ -102,9 +103,9 @@ export async function descargarInformePdf(d) {
 <div class="nt">* Indicar si corresponde a muerte del trabajador, desaparecido producto del accidente, maniobras de reanimación, maniobras de rescate, caída de altura de más de 1.8 mts., amputación traumática, número de trabajadores afecta el desarrollo normal de la faena o accidente en condición hiperbárica.</div>
 <h1>CUADRO DE OBSERVACIÓN</h1>${ficha(OBSERVACION.map(([k, l]) => [[l.toUpperCase(), k === "persona" && naPersona ? NA : o[k]]]))}
 <h1>CONSTRUCCIÓN DEL RELATO</h1><h3>Relato final</h3><div class="bx">${esc(e.analisis?.relato) || "—"}</div>
-<h3>Listado de Hechos</h3>${hechos.length ? `<ol class="hx">${hechos.map((h) => `<li>${esc(h.texto)}</li>`).join("")}</ol>` : `<div class="bx">—</div>`}
-<h1>ESQUEMA ÁRBOL DE CAUSAS</h1><div class="ar">${e.analisis?.final_id ? svgArbol(hechos, e.analisis.final_id) : "Sin árbol"}</div>
-<h1>DETERMINACIÓN DE CAUSAS Y MEDIDAS DE CONTROL</h1>${causasHtml(e)}
+<h3>Listado de Hechos</h3>${hechos.length ? `<ol class="hx">${hechos.map((h) => `<li>${esc(h.texto)}</li>`).join("")}</ol>` : sinAnalisis || `<div class="bx">—</div>`}
+<h1>ESQUEMA ÁRBOL DE CAUSAS</h1>${e.analisis?.final_id ? `<div class="ar">${svgArbol(hechos, e.analisis.final_id)}</div>` : sinAnalisis || `<div class="ar">Sin árbol</div>`}
+<h1>DETERMINACIÓN DE CAUSAS Y MEDIDAS DE CONTROL</h1>${(e.causas || []).length || (e.acciones || []).length ? causasHtml(e) : sinAnalisis || causasHtml(e)}
 <h1>SEGUIMIENTO DE LA IMPLEMENTACIÓN DE LAS MEDIDAS DE CONTROL</h1><table class="t"><tr><th rowspan="2">N° DE MEDIDA</th><th rowspan="2">FECHA REAL DE IMPLEMENTACIÓN</th><th colspan="2">APLICACIÓN</th><th rowspan="2">RAZONES DE LA NO IMPLEMENTACIÓN O DEMORA EN LA CONCRECIÓN</th></tr><tr><th>SI</th><th>NO</th></tr>${seguimiento}</table>
 <h1>EQUIPO RESPONSABLE DE LA INVESTIGACIÓN</h1><table class="t"><tr><th>NOMBRE</th><th>CARGO</th><th>FIRMA</th></tr>${equipo}</table>
 <h1>LEVANTAMIENTO FOTOGRÁFICO</h1>${fotos || `<div class="bx">Sin fotografías</div>`}`;
