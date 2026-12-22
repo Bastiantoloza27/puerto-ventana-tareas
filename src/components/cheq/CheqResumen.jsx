@@ -14,6 +14,7 @@ export default function CheqResumen({ r }) {
       {CHIPS.map(([k, l, cls]) => (
         <span key={k} className={"text-[11px] font-medium px-2.5 py-1 rounded-full whitespace-nowrap " + cls}>{l} · {r[k] || 0}</span>
       ))}
+      {r.na > 0 && <span className="text-[11px] font-medium px-2.5 py-1 rounded-full whitespace-nowrap bg-[#eceff3] text-[#4b5b70]">No aplica · {r.na}</span>}
       <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#0f2340] text-white whitespace-nowrap">Total · {r.total || 0}</span>
     </div>
   );
