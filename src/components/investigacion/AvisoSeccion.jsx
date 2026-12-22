@@ -34,6 +34,6 @@ export default function AvisoSeccion({ d, sec }) {
 
 export const seccionEditable = (d, sec) => {
   const est = d.expediente.estado;
-  if (est === "cerrado") return false;
+  if (est === "cerrado" || d.expediente.eliminado?.motivo) return false;
   return DATOS.includes(sec) || est === "en_investigacion" || !!d.corrige;
 };
