@@ -51,6 +51,15 @@ export const MATRIZ_URL = "https://base44.app/api/apps/6acfba2bbe6123d4e500ba2b/
 export const fechaCl = (iso) => (iso ? new Date(iso).toLocaleString("es-CL", { timeZone: "America/Santiago", dateStyle: "short", timeStyle: "short" }) : "");
 export const fechaCorta = (d) => (d ? d.split("-").reverse().join("-") : "—");
 
+// ¿Hubo personas lesionadas? Lo registrado en Antecedentes generales prevalece; si no se ha respondido,
+// se toma del reporte original ("Sin personas afectadas" = no).
+export const huboLesionados = (ant, inc) => ant?.hubo_lesionados || (inc?.afectados_tipo === "ninguno" ? "no" : inc?.afectados_tipo ? "si" : "");
+// Un bloque de preguntas sobre la persona queda "No aplica" si se marcó a mano, o automáticamente
+// cuando no hubo personas lesionadas y nadie lo desmarcó.
+export const noAplica = (datos, clave, ant, inc) => (typeof datos?.[clave] === "boolean" ? datos[clave] : huboLesionados(ant, inc) === "no");
+// Registro de Jefatura sobre las declaraciones y cierre sin investigación.
+export const JEFATURA_DECL = { hubo: "Hubo declaraciones", no_hubo: "No hubo declaraciones" };
+
 // Campos: [clave, etiqueta, tipo, ayuda]
 export const TRABAJADOR = [
   ["nombre", "Nombre completo"],
