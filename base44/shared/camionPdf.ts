@@ -28,12 +28,12 @@ export const nombrePdfCamion = (c: any) => `Checklist camion ${c.patente_camion 
 
 // Devuelve el PDF en base64.
 export async function pdfCamion(c: any) {
-  const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+  const doc = new jsPDF({ unit: 'pt', format: 'a4', compress: true });
   const W = 595, M = 36, AN = W - M * 2, ALTO = 842, PIE = 800;
   let y = M;
 
   const salto = (h: number) => { if (y + h > PIE) { doc.addPage(); y = M; } };
-  const texto = (t: string, x: number, yy: number, o: any = {}) => doc.text(String(t ?? ''), x, yy, o);
+  const texto = (t: string | string[], x: number, yy: number, o: any = {}) => doc.text(Array.isArray(t) ? t : String(t ?? ''), x, yy, o);
   const titulo = (t: string) => {
     salto(30);
     y += 10;
@@ -46,7 +46,7 @@ export async function pdfCamion(c: any) {
   const logo = await logoDataUrl();
   doc.setDrawColor(154, 169, 189); doc.setLineWidth(0.8);
   doc.setFillColor(...NAVY); doc.rect(M, y, 120, 56, 'F');
-  if (logo) { try { doc.addImage(logo, 'PNG', M + 30, y + 8, 60, 40); } catch { /* sin logo */ } }
+  if (logo) { try { doc.addImage(logo, 'PNG', M + 12, y + 7, 96, 42); } catch { /* sin logo */ } }
   doc.rect(M, y, AN, 56);
   doc.line(M + 120, y, M + 120, y + 56); doc.line(W - M - 120, y, W - M - 120, y + 56); doc.line(M + 120, y + 26, W - M - 120, y + 26);
   doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(...GRIS);
