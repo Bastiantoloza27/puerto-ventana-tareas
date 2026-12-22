@@ -3,7 +3,7 @@ import { htmlToPdf, evidenciasHtml } from "@/lib/reportPdf";
 import { LOGO } from "@/lib/apr";
 import { tipoInc, CRITERIOS_GRAVE } from "@/lib/incidentes";
 import { svgArbol } from "@/lib/arbol";
-import { ESTADOS_ACC, OBSERVACION, fechaCl, fechaCorta } from "@/lib/investigacion";
+import { ESTADOS_ACC, OBSERVACION, fechaCl, fechaCorta, noAplica } from "@/lib/investigacion";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const csv = (v) => `"${String(v ?? "").replace(/"/g, '""').replace(/\r?\n/g, " ")}"`;
@@ -78,6 +78,9 @@ export async function descargarInformePdf(d) {
   const e = d.expediente, r = d.incidente || {}, a = e.antecedentes || {}, o = e.observacion || {};
   const hechos = e.analisis?.hechos || [];
   const tipo = r.tipo_confirmado || r.tipo;
+  const naTrab = noAplica(a, "na_trabajador", a, r);
+  const naPersona = noAplica(o, "na_persona", a, r);
+  const NA = "No aplica";
   const criterio = (r.criterios_grave || []).map((k) => CRITERIOS_GRAVE.find((c) => c[0] === k)?.[1] || k).join("; ") || (["grave", "fatal"].includes(tipo) ? tipoInc(tipo) : "No aplica");
   const fotos = (await evidenciasHtml([{ titulo: "Levantamiento fotográfico", evidencias: e.evidencias }], esc)).replace(/<h2>[^<]*<\/h2>/, "");
   const equipo = (e.equipo || []).map((p) => `<tr><td>${esc(p.nombre)}</td><td>${esc(p.cargo)}</td><td style="height:30px;width:30%"></td></tr>`).join("") || `<tr><td colspan="3">Sin registros</td></tr>`;
@@ -85,7 +88,7 @@ export async function descargarInformePdf(d) {
   const html = `<table class="hd"><tr><td class="lg"><img src="${LOGO}" crossorigin="anonymous"></td><td class="tt">FORMATO DE INVESTIGACIÓN DE INCIDENTES<br><span style="font-weight:500;font-size:10px">R2-P-011-SGI · ${esc(tipoInc(tipo))}</span></td><td class="fo">EXPEDIENTE<b>${esc(e.folio)}</b>Incidente ${esc(r.folio || e.incidente_folio)}</td></tr></table>
 <h1>ANTECEDENTES GENERALES</h1>
 <h3>DATOS DEL EMPLEADOR</h3>${ficha(EMPLEADOR)}
-<h3>DATOS DEL TRABAJADOR / A ACCIDENTADO / A</h3>${ficha([
+<h3>DATOS DEL TRABAJADOR / A ACCIDENTADO / A</h3>${naTrab ? ficha([[["Datos del trabajador", "No aplica: sin personas lesionadas"]]]) : ficha([
     [["Nombre Completo", a.nombre], ["R.U.N.", a.run]],
     [["Fecha de Nacimiento", fDoc(a.nacimiento)], ["Nacionalidad", a.nacionalidad]],
     [["Lugar Nacimiento", a.lugar_nacimiento], ["Pueblo Originario", a.pueblo_originario], ["Edad", a.edad]],
@@ -93,11 +96,11 @@ export async function descargarInformePdf(d) {
     [["Fecha Contrato", fDoc(a.fecha_contrato)], ["Antigüedad en el cargo", a.antiguedad]],
   ])}
 <h3>DATOS DEL ACCIDENTE</h3>${ficha([
-    [["Fecha Accidente", fDoc(r.fecha)], ["Día de la Semana", diaSemana(r.fecha)], ["Hora del Día", r.hora], ["Horas de Trabajo", a.horas_trabajo]],
+    [["Fecha Accidente", fDoc(r.fecha)], ["Día de la Semana", diaSemana(r.fecha)], ["Hora del Día", r.hora], ["Horas de Trabajo", naTrab ? NA : a.horas_trabajo]],
     [["Lugar Accidente", r.lugar], ["Comuna", a.comuna], ["Criterio de Gravedad *", criterio]],
   ])}
 <div class="nt">* Indicar si corresponde a muerte del trabajador, desaparecido producto del accidente, maniobras de reanimación, maniobras de rescate, caída de altura de más de 1.8 mts., amputación traumática, número de trabajadores afecta el desarrollo normal de la faena o accidente en condición hiperbárica.</div>
-<h1>CUADRO DE OBSERVACIÓN</h1>${ficha(OBSERVACION.map(([k, l]) => [[l.toUpperCase(), o[k]]]))}
+<h1>CUADRO DE OBSERVACIÓN</h1>${ficha(OBSERVACION.map(([k, l]) => [[l.toUpperCase(), k === "persona" && naPersona ? NA : o[k]]]))}
 <h1>CONSTRUCCIÓN DEL RELATO</h1><h3>Relato final</h3><div class="bx">${esc(e.analisis?.relato) || "—"}</div>
 <h3>Listado de Hechos</h3>${hechos.length ? `<ol class="hx">${hechos.map((h) => `<li>${esc(h.texto)}</li>`).join("")}</ol>` : `<div class="bx">—</div>`}
 <h1>ESQUEMA ÁRBOL DE CAUSAS</h1><div class="ar">${e.analisis?.final_id ? svgArbol(hechos, e.analisis.final_id) : "Sin árbol"}</div>
