@@ -49,7 +49,7 @@ export async function descargarPdf(c) {
 <table class="k"><tr><th>Ítems totales</th><td>${r.total}</td><th>OK</th><td>${r.ok}</td></tr>
 <tr><th>Faltante</th><td>${r.faltante}</td><th>Dañado</th><td>${r.danado}</td></tr>
 <tr><th>Revisar</th><td>${r.revisar}</td><th>Sin chequear</th><td>${r.sin_chequear}</td></tr>
-<tr><th>Ítems con cantidad incompleta</th><td>${r.incompletos}</td><th>Hallazgos</th><td>${hallazgos(r)}</td></tr></table>
+<tr><th>Ítems con cantidad incompleta</th><td>${r.incompletos}</td><th>Hallazgos</th><td>${hallazgos(r)}</td></tr>${r.na ? `<tr><th>No aplica</th><td colspan="3">${r.na}</td></tr>` : ""}</table>
 <h2>Observaciones generales</h2><div class="bx">${esc(c.observaciones) || "—"}</div>
 ${await fotos(c)}
 <div class="sig"><div>${esc(c.firma_responsable) || "Firma responsable"}</div><div>${esc(c.visto_bueno) || "V°B° Oficial"}</div></div>`;
