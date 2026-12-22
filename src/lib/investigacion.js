@@ -46,8 +46,6 @@ export const ESTADOS_ACC = {
 const hoy = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Santiago" });
 export const vencida = (a) => ["pendiente", "en_ejecucion"].includes(a.estado || "pendiente") && !!a.plazo && a.plazo < hoy();
 
-// Matriz de factores de causas (Anexo 3 del P-011-SGI v12), cargada tal cual desde el procedimiento.
-export const MATRIZ_URL = "https://base44.app/api/apps/6acfba2bbe6123d4e500ba2b/files/mp/public/6acfba2bbe6123d4e500ba2b/e3f6895e902e1e8ced1db06a3b38a5c3_matriz-causas-p011.json";
 export const fechaCl = (iso) => (iso ? new Date(iso).toLocaleString("es-CL", { timeZone: "America/Santiago", dateStyle: "short", timeStyle: "short" }) : "");
 export const fechaCorta = (d) => (d ? d.split("-").reverse().join("-") : "—");
 
