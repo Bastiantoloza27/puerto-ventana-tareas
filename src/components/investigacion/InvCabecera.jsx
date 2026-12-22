@@ -14,7 +14,7 @@ export default function InvCabecera({ d }) {
     <div className={card + " p-5 flex flex-col gap-4"}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link to="/investigacion" className="inline-flex items-center gap-1 text-xs text-[#2a64b8] font-medium"><ArrowLeft className="w-3.5 h-3.5" /> Investigaciones</Link>
-        <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-[#16386a] text-white">{nombreEstado(e.estado)}</span>
+        <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-[#16386a] text-white">{nombreEstado(e.estado)}{e.no_amerita?.motivo ? " · No amerita investigación" : ""}</span>
       </div>
       {(!d.incidente || r.anulado) && (
         <div className="rounded-md bg-[#f6e4e0] border border-[#e8c3bb] text-[#9b3b2e] text-sm px-3.5 py-2.5">
