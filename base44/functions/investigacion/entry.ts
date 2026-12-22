@@ -103,7 +103,7 @@ export default async function (req) {
     // Una investigación eliminada queda en solo lectura para Jefatura, que puede restaurarla; nadie más la abre.
     if (exp.eliminado?.motivo) {
       if (!editorTotal) return json({ error: 'Esta investigación fue eliminada por Jefatura' }, 404);
-      if (!['obtener', 'restaurar'].includes(accion)) return json({ error: 'La investigación está eliminada: restaurala para hacer cambios' }, 409);
+      if (!['obtener', 'restaurar'].includes(accion)) return json({ error: 'La investigación está eliminada: restáurala para hacer cambios' }, 409);
     }
 
     const originador = exp.responsable_email === mail;
