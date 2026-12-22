@@ -49,7 +49,8 @@ export function avance(items) {
 }
 
 export function marcar({ reg, t, fecha, turno, puesto, vigilante }, data) {
-  if (reg) return base44.entities.RegistroVigilante.update(reg.id, data);
+  // El nombre es el del vigilante elegido al abrir el turno (la cuenta es compartida); queda el último que registró.
+  if (reg) return base44.entities.RegistroVigilante.update(reg.id, vigilante ? { ...data, vigilante } : data);
   return base44.entities.RegistroVigilante.create({ fecha, turno, puesto, tarea_id: t.id, mensual: t.grupo === "mes", vigilante, ...data });
 }
 
