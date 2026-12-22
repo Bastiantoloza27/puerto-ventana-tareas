@@ -9,6 +9,11 @@ import MfaManage from "@/components/MfaManage";
 import { MfaHeader, MfaNotice, MfaScreen, useAppInfo } from "@/components/MfaParts";
 import { finishSignIn, resumeMfa, signInToManageMfa, signInWithProvider } from "@/lib/authMfaFlow";
 import { safeReturnTo } from "@/lib/authReturnTo";
+import { useAuth } from "@/lib/AuthContext";
+import { CUENTA_VIGILANTES } from "@/lib/vigilantes";
+
+// La cuenta compartida de vigilantes no puede activar la verificación en dos pasos: dejaría fuera a los demás.
+const AVISO_VIG = "La cuenta compartida de vigilantes no puede usar la verificación en dos pasos. Si necesitas cambiar algo, pide ayuda a Jefatura.";
 
 const PROVIDERS = [
   { id: "google", flag: "enable_google_login", name: "Google" },
@@ -20,6 +25,7 @@ const PROVIDERS = [
 // /mfa: finishes a Google, Microsoft, Facebook, Apple or SSO sign-in that needs a second step
 // (?mfa_code=…), and opened directly it is the two-factor authentication settings page.
 export default function Mfa() {
+  const { user } = useAuth();
   const returnTo = safeReturnTo();
   const [challenge, setChallenge] = useState(null);
   const [managing, setManaging] = useState(null);
@@ -44,6 +50,12 @@ export default function Mfa() {
       </div>
     );
   }
+  const esVig = user?.perfil === "vigilante" || String(user?.email || "").toLowerCase() === CUENTA_VIGILANTES;
+  if (esVig && !challenge?.access_token) return (
+    <MfaScreen>
+      <MfaHeader title="Verificación en dos pasos" description={AVISO_VIG} />
+    </MfaScreen>
+  );
   return (
     <MfaScreen>
       {managing ? <MfaManage session={managing} returnTo={returnTo} />
@@ -65,6 +77,7 @@ function ConfirmIdentity({ returnTo, onChallenge, initialError }) {
   const submit = async (e) => {
     e.preventDefault();
     setError(null);
+    if (email.trim().toLowerCase() === CUENTA_VIGILANTES) return setError(new Error(AVISO_VIG));
     setBusy(true);
     try {
       onChallenge(await signInToManageMfa(email, password));
