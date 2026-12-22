@@ -1,7 +1,7 @@
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import Login from '@/pages/Login';
 import Register from '@/pages/Register';
@@ -30,6 +30,13 @@ import ChequeoEquipos from '@/pages/ChequeoEquipos';
 import Soporte from '@/pages/Soporte';
 import Hallazgos from '@/pages/Hallazgos';
 // Add page imports here
+
+// Sin sesión: al login, recordando a dónde iba (por ejemplo, el checklist que abrió desde un correo).
+const LoginRedirect = () => {
+  const { pathname, search } = useLocation();
+  const destino = pathname + search;
+  return <Navigate to={destino !== "/" ? "/login?returnTo=" + encodeURIComponent(destino) : "/login"} replace />;
+};
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -62,7 +69,7 @@ const AuthenticatedApp = () => {
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="/mfa" element={<Mfa />} />
-      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+      <Route element={<ProtectedRoute unauthenticatedElement={<LoginRedirect />} />}>
         <Route element={<AppLayout />}>
           <Route path="/" element={<Inicio />} />
           <Route path="/turno" element={<MiTurno />} />
