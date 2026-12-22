@@ -16,6 +16,11 @@ export default function InvCabecera({ d }) {
         <Link to="/investigacion" className="inline-flex items-center gap-1 text-xs text-[#2a64b8] font-medium"><ArrowLeft className="w-3.5 h-3.5" /> Investigaciones</Link>
         <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-[#16386a] text-white">{nombreEstado(e.estado)}{e.no_amerita?.motivo ? " · No amerita investigación" : ""}</span>
       </div>
+      {e.eliminado?.motivo && (
+        <div className="rounded-md bg-[#f6e4e0] border border-[#e8c3bb] text-[#9b3b2e] text-sm px-3.5 py-2.5">
+          Investigación eliminada por {e.eliminado.usuario}: {e.eliminado.motivo}. Queda en solo lectura; puedes restaurarla desde la lista de investigaciones.
+        </div>
+      )}
       {(!d.incidente || r.anulado) && (
         <div className="rounded-md bg-[#f6e4e0] border border-[#e8c3bb] text-[#9b3b2e] text-sm px-3.5 py-2.5">
           {d.incidente ? `El reporte de origen fue anulado${r.anulacion?.motivo ? `: ${r.anulacion.motivo}` : ""}. El expediente se conserva para trazabilidad.` : "No se encontró el reporte de origen. El expediente se conserva para trazabilidad."}
