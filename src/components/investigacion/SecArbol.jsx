@@ -6,6 +6,7 @@ import useAccionInv from "@/hooks/useAccionInv";
 import Bloque from "@/components/investigacion/Bloque";
 import ArbolGrafico from "@/components/investigacion/ArbolGrafico";
 import ArbolEnlaces from "@/components/investigacion/ArbolEnlaces";
+import { AvisoAnalisisNA } from "@/components/investigacion/AnalisisNoAplica";
 
 // R2 · Esquema del árbol de causas, construido desde el último hecho hacia atrás.
 export default function SecArbol({ d, refresh }) {
@@ -22,9 +23,10 @@ export default function SecArbol({ d, refresh }) {
     const mapa = Object.fromEntries(hechos.map((h) => [h.id, h.antecedentes]));
     if (await run("arbol", { id: e.id, final_id: finalId, enlaces: mapa }, "Árbol de causas guardado")) { setDirty(false); setEnlaces({}); }
   };
-  if (!base.length) return <div className="text-sm text-[#6b7778]">Primero registra y guarda el listado de hechos en «Relato y listado de hechos».</div>;
+  if (!base.length) return e.analisis_na?.activo ? <AvisoAnalisisNA e={e} /> : <div className="text-sm text-[#6b7778]">Primero registra y guarda el listado de hechos en «Relato y listado de hechos».</div>;
   return (
     <div className="flex flex-col gap-6">
+      <AvisoAnalisisNA e={e} />
       <Bloque titulo="Esquema" nota="Validación: si un hecho no se hubiese producido, ¿habría ocurrido la consecuencia? La respuesta siempre debe ser no.">
         <ArbolGrafico hechos={hechos} finalId={finalId} />
       </Bloque>
