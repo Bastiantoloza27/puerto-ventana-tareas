@@ -5,6 +5,7 @@ import useAccionInv from "@/hooks/useAccionInv";
 import Bloque from "@/components/investigacion/Bloque";
 import CausasEditor from "@/components/investigacion/CausasEditor";
 import AccionFila from "@/components/investigacion/AccionFila";
+import { AvisoAnalisisNA } from "@/components/investigacion/AnalisisNoAplica";
 
 // R2 · Determinación de causas y medidas de control (plan de acciones correctivas y preventivas).
 export default function SecCausas({ d, refresh }) {
@@ -19,9 +20,10 @@ export default function SecCausas({ d, refresh }) {
   const setC = (v) => { setCausas(v); setDirty(true); };
   const setA = (v) => { setAcciones(v); setDirty(true); };
   const guardar = async () => { if (await run("causas", { id: e.id, causas, acciones }, "Causas y medidas guardadas")) setDirty(false); };
-  if (!hechos.length) return <div className="text-sm text-[#6b7778]">Primero registra el listado de hechos y arma el árbol de causas.</div>;
+  if (!hechos.length) return e.analisis_na?.activo ? <AvisoAnalisisNA e={e} /> : <div className="text-sm text-[#6b7778]">Primero registra el listado de hechos y arma el árbol de causas.</div>;
   return (
     <div className="flex flex-col gap-6">
+      <AvisoAnalisisNA e={e} />
       <Bloque titulo="Causas asociadas" nota="Conviene actuar sobre los hechos más cercanos a los extremos de cada rama del árbol: así se previene toda la rama. Código y glosa según el Anexo 3 (pág. 20) del P-011-SGI.">
         <CausasEditor causas={causas} hechos={hechos} onChange={setC} />
       </Bloque>
