@@ -24,8 +24,10 @@ function hayCiclo(hechos) {
 }
 
 export async function flujo(c, accion, body) {
-  const { sr, Exp, exp, id, mail, autor, admin, audit, json, corrige, validador } = c;
+  const { sr, Exp, exp, id, mail, autor, admin, audit, json, corrige, validador, cierra } = c;
   const soloJefatura = () => (validador ? null : json({ error: 'La validación y el cierre los realiza solo Jefatura' }, 403));
+  // Cerrar como "no amerita investigación" y eliminar o restaurar: Jefatura y la administración autorizada.
+  const soloCierre = () => (cierra ? null : json({ error: 'Solo Jefatura cierra sin investigación o elimina investigaciones' }, 403));
   const est = estadoDe(exp);
   // Relato, árbol y causas: el equipo los edita en investigación; quien originó el expediente
   // y la Jefatura con edición transversal pueden corregirlos en cualquier etapa hasta el cierre.
@@ -228,7 +230,7 @@ export async function flujo(c, accion, body) {
 
   // Jefatura cierra el expediente sin investigación cuando el caso no lo amerita, con motivo obligatorio.
   if (accion === 'no_amerita') {
-    const err = soloJefatura(); if (err) return err;
+    const err = soloCierre(); if (err) return err;
     if (est === 'cerrado') return json({ error: 'El expediente ya está cerrado' }, 409);
     const motivo = txt(body.motivo, 2000).trim();
     if (!motivo) return json({ error: 'Indica el motivo por el que no amerita investigación' }, 400);
@@ -249,7 +251,7 @@ export async function flujo(c, accion, body) {
   }
 
   if (accion === 'reabrir_no_amerita') {
-    const err = soloJefatura(); if (err) return err;
+    const err = soloCierre(); if (err) return err;
     if (est !== 'cerrado' || !exp.no_amerita?.motivo) return json({ error: 'El expediente no fue cerrado como "no amerita investigación"' }, 409);
     await Exp.update(id, { estado: exp.no_amerita.estado_previo || 'en_investigacion', cerrado_en: '', no_amerita: {} });
     await audit(id, 'Expediente reabierto (se deja sin efecto el cierre por no amerita investigación)', exp.no_amerita.motivo);
@@ -258,7 +260,7 @@ export async function flujo(c, accion, body) {
 
   // Jefatura elimina una investigación de las listas (con motivo). Se conserva completa y se puede restaurar.
   if (accion === 'eliminar') {
-    const err = soloJefatura(); if (err) return err;
+    const err = soloCierre(); if (err) return err;
     if (exp.eliminado?.motivo) return json({ error: 'La investigación ya está eliminada' }, 409);
     const motivo = txt(body.motivo, 1000).trim();
     if (!motivo) return json({ error: 'Indica el motivo para eliminar la investigación' }, 400);
@@ -268,7 +270,7 @@ export async function flujo(c, accion, body) {
   }
 
   if (accion === 'restaurar') {
-    const err = soloJefatura(); if (err) return err;
+    const err = soloCierre(); if (err) return err;
     if (!exp.eliminado?.motivo) return json({ error: 'La investigación no está eliminada' }, 409);
     await Exp.update(id, { eliminado: {} });
     await audit(id, 'Investigación restaurada', exp.eliminado.motivo);

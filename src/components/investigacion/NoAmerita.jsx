@@ -17,7 +17,7 @@ export default function NoAmerita({ d, busy, run }) {
           <b>Cerrado sin investigación: no amerita.</b> {na.motivo}
           <div className="text-xs text-[#6b7778] mt-0.5">Registró {na.usuario} el {fechaCl(na.fecha)}.</div>
         </div>
-        {d.es_validador && (
+        {d.puede_cerrar && (
           <button disabled={busy} onClick={() => run("reabrir_no_amerita", { id: e.id }, "Expediente reabierto")} className={btnS + " self-start disabled:opacity-50"}>
             {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <RotateCcw className="w-4 h-4" />} Reabrir expediente
           </button>
@@ -25,7 +25,7 @@ export default function NoAmerita({ d, busy, run }) {
       </div>
     );
   }
-  if (!d.es_validador || e.estado === "cerrado") return null;
+  if (!d.puede_cerrar || e.estado === "cerrado") return null;
   if (!abierto) {
     return (
       <button type="button" onClick={() => setAbierto(true)} className="self-start text-sm text-[#5b6b80] hover:text-[#16386a] inline-flex items-center gap-1.5">

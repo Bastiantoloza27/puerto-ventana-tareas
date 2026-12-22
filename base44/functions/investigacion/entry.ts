@@ -1,5 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
-import { EDITORES, txt, fechaLocal, moduloHabilitado, limpiarDatos, limpiarArchivos } from './helpers.ts';
+import { EDITORES, CIERRE, txt, fechaLocal, moduloHabilitado, limpiarDatos, limpiarArchivos } from './helpers.ts';
 import { flujo, estadoDe } from './flujo.ts';
 
 // Investigación de Incidentes: única puerta de entrada a los expedientes.
@@ -37,6 +37,7 @@ export default async function (req) {
     const Exp = svc.ExpedienteInvestigacion;
     const Decl = svc.DeclaracionInvestigacion;
     const editorTotal = EDITORES.includes(mail);
+    const cierra = CIERRE.includes(mail);
     const acceso = (e) => admin || editorTotal || (e.equipo_emails || []).includes(mail);
     const audit = (expediente_id, que, detalle) => svc.AuditoriaInvestigacion.create({
       expediente_id, accion: que, detalle: txt(detalle, 500), usuario: autor, email: mail, fecha: new Date().toISOString(),
@@ -90,10 +91,10 @@ export default async function (req) {
       const mias = asignados.items.filter(vigente).flatMap((e) => (e.acciones || []).filter((a) => a.responsable_email === mail)
         .map((a) => ({ ...a, expediente_id: e.id, folio: e.folio, estado_expediente: estadoDe(e) })));
       // Las eliminadas solo las ve Jefatura, para poder restaurarlas.
-      const eliminadas = editorTotal
+      const eliminadas = cierra
         ? (await Exp.filter({}, { sort: '-created_date', limit: 100 })).items.filter((e) => !vigente(e)).map((e) => ({ ...resumen(e), eliminado: e.eliminado }))
         : [];
-      return json({ expedientes: propios.items.filter(vigente).map(resumen), acciones: mias, eliminadas, es_validador: editorTotal });
+      return json({ expedientes: propios.items.filter(vigente).map(resumen), acciones: mias, eliminadas, es_validador: editorTotal, puede_cerrar: cierra });
     }
 
     const id = txt(body.id, 60);
@@ -104,12 +105,12 @@ export default async function (req) {
     if (!acceso(exp) && !responsableDe) return json({ error: 'No integras el equipo investigador de este expediente' }, 403);
     // Una investigación eliminada queda en solo lectura para Jefatura, que puede restaurarla; nadie más la abre.
     if (exp.eliminado?.motivo) {
-      if (!editorTotal) return json({ error: 'Esta investigación fue eliminada por Jefatura' }, 404);
+      if (!cierra) return json({ error: 'Esta investigación fue eliminada por Jefatura' }, 404);
       if (!['obtener', 'restaurar'].includes(accion)) return json({ error: 'La investigación está eliminada: restáurala para hacer cambios' }, 409);
     }
 
     const originador = exp.responsable_email === mail;
-    const res = await flujo({ sr: base44.asServiceRole, Exp, exp, id, mail, autor, admin, audit, json, corrige: originador || editorTotal, validador: editorTotal }, accion, body);
+    const res = await flujo({ sr: base44.asServiceRole, Exp, exp, id, mail, autor, admin, audit, json, corrige: originador || editorTotal, validador: editorTotal, cierra }, accion, body);
     if (res) return res;
 
     // Antecedentes, observación, recolección, evidencias y declaraciones siguen abiertos hasta el cierre definitivo,
@@ -128,7 +129,7 @@ export default async function (req) {
         expediente: { ...exp, estado: estadoDe(exp) }, incidente, declaraciones: decl.items, historial: hist.items,
         gestiona_equipo: admin || exp.responsable_email === mail,
         corrige: (originador || editorTotal) && estadoDe(exp) !== 'cerrado',
-        es_equipo: acceso(exp), es_validador: editorTotal, es_admin: admin, mail,
+        es_equipo: acceso(exp), es_validador: editorTotal, puede_cerrar: cierra, es_admin: admin, mail,
       });
     }
 

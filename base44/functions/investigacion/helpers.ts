@@ -2,6 +2,9 @@
 export const txt = (v, n) => String(v ?? '').slice(0, n);
 // Jefatura con edición transversal: corrigen cualquier expediente hasta su cierre.
 export const EDITORES = ['marco.andrades@pvsa.cl', 'andres.burgos@pvsa.cl'];
+// Además de Jefatura, pueden cerrar como "no amerita investigación" y eliminar o restaurar investigaciones
+// las cuentas de Bastián Toloza (administración de Edusoftcare). No validan informes ni verifican medidas.
+export const CIERRE = [...EDITORES, 'bstnyoung5@gmail.com', 'psic.bastiantoloza@gmail.com'];
 export const fechaLocal = (d) => d.toLocaleDateString('en-CA', { timeZone: 'America/Santiago' });
 
 // Habilitación comercial: sin registro o en "desactivado" el módulo queda bloqueado para todos.

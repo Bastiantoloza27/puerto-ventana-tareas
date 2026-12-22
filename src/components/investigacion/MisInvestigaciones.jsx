@@ -12,7 +12,7 @@ export default function MisInvestigaciones() {
   const q = useQuery({ queryKey: ["investigaciones"], queryFn: () => inv("lista") });
   const { busy, run } = useAccionInv(() => q.refetch());
   if (q.isLoading) return <div className="py-24 grid place-items-center"><div className="w-7 h-7 border-[3px] border-[#cdd4d4] border-t-[#2a64b8] rounded-full animate-spin" /></div>;
-  const { expedientes = [], acciones = [], eliminadas = [], es_validador } = q.data || {};
+  const { expedientes = [], acciones = [], eliminadas = [], puede_cerrar } = q.data || {};
   const eliminar = (e) => {
     const motivo = window.prompt(`Vas a eliminar la investigación ${e.folio}. Deja de aparecer en las listas, pero se conserva y se puede restaurar.\n\nMotivo para eliminarla:`);
     if (!motivo?.trim()) return;
@@ -41,7 +41,7 @@ export default function MisInvestigaciones() {
               <span className="text-xs text-[#5b6b80]">Incidente {e.incidente_folio} · inició {e.responsable}</span>
               <span className="ml-auto text-[11px] px-2 py-0.5 rounded-full bg-[#dbe7f7] text-[#16386a]">{nombreEstado(e.estado)}</span>
             </Link>
-            {es_validador && (
+            {puede_cerrar && (
               <button type="button" disabled={busy} onClick={() => eliminar(e)} aria-label={`Eliminar investigación ${e.folio}`} title="Eliminar investigación" className="p-2.5 rounded-md hover:bg-[#f6e4e0] disabled:opacity-50">
                 <Trash2 className="w-4 h-4 text-[#9b3b2e]" />
               </button>
@@ -49,7 +49,7 @@ export default function MisInvestigaciones() {
           </div>
         ))}
       </section>
-      {es_validador && eliminadas.length > 0 && (
+      {puede_cerrar && eliminadas.length > 0 && (
         <section className={card + " p-5 flex flex-col gap-2"}>
           <div className="font-mono text-[10.5px] tracking-[.12em] text-[#9b3b2e]">INVESTIGACIONES ELIMINADAS</div>
           <div className="text-xs text-[#6b7778]">Solo Jefatura las ve. Se conservan completas y se pueden restaurar.</div>
