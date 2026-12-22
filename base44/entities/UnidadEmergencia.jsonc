@@ -17,6 +17,11 @@
       "type": "boolean",
       "default": true
     },
+    "permite_na": {
+      "type": "boolean",
+      "default": false,
+      "description": "Si sus materiales admiten el estado No aplica"
+    },
     "items": {
       "type": "array",
       "description": "Lista de chequeo de la unidad: ubicaci\u00f3n, material y cantidad requerida",
