@@ -1,12 +1,10 @@
-import { useQuery } from "@tanstack/react-query";
-import { MATRIZ_URL } from "@/lib/investigacion";
+import MATRIZ from "@/lib/matrizCausas.json";
 
-// Causas del Anexo 3 del P-011: [{ c: código, g: glosa, e: explicación, grupo }].
+// Matriz de factores de causas (Anexo I de la Guía del árbol de causas, Anexo 3 del P-011-SGI):
+// [{ c: código, g: glosa, e: explicación, grupo: subtítulo, familia }]. Va incluida en la app.
+export const FAMILIAS = MATRIZ.familias;
+export const GRUPOS = MATRIZ.grupos;
+
 export default function useMatriz() {
-  const q = useQuery({
-    queryKey: ["matriz-causas-p011"],
-    queryFn: async () => (await (await fetch(MATRIZ_URL)).json()).causas,
-    staleTime: Infinity,
-  });
-  return q.data || [];
+  return MATRIZ.causas;
 }
