@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useSearchParams } from "react-router-dom";
 import { Plus, Loader2 } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { cheq } from "@/lib/chequeo";
@@ -18,7 +19,11 @@ export default function ChequeoEquipos() {
   const equipos = true;
   const derrames = true;
   const [abierto, setAbierto] = useState(null);
-  const [vista, setVista] = useState(equipos ? "unidades" : "derrames");
+  // ?camion=<id> llega desde el correo del checklist: abre la pestaña de camiones con ese registro desplegado.
+  const [params, setParams] = useSearchParams();
+  const camionId = params.get("camion");
+  const [vista, setVistaBase] = useState(camionId ? "camiones" : equipos ? "unidades" : "derrames");
+  const setVista = (v) => { setVistaBase(v); if (camionId) setParams({}, { replace: true }); };
   const [camionNuevo, setCamionNuevo] = useState(false);
   const [unidadId, setUnidadId] = useState("");
   const [foco, setFoco] = useState(false);
@@ -57,7 +62,7 @@ export default function ChequeoEquipos() {
           <button key={v} onClick={() => setVista(v)} className={"flex-none min-h-[44px] md:min-h-[40px] px-3 md:px-4 rounded-md text-[13px] md:text-sm font-medium whitespace-nowrap " + (vista === v ? "bg-[#16386a] text-white" : "text-[#4b5b70] hover:text-[#16386a]")}>{l}</button>
         ))}
       </div>}
-      {vista === "derrames" ? <DerrPanel supervisor={panel} onFoco={setFoco} /> : vista === "camiones" ? <CamionLista /> : <>
+      {vista === "derrames" ? <DerrPanel supervisor={panel} onFoco={setFoco} /> : vista === "camiones" ? <CamionLista abrirId={camionId} /> : <>
       {unidad && <p className="text-xs text-[#6b7778] px-1">Unidad activa: <span className="font-medium text-[#16386a]">{unidad.nombre}</span> · {unidad.items.length} materiales en {(unidad.items.reduce((s, i) => s.concat(i.ubicacion), []).filter((v, i, a) => a.indexOf(v) === i)).length} ubicaciones</p>}
       {panel ? <CheqPanel onOpen={setAbierto} /> : <CheqLista onOpen={setAbierto} />}
       </>}
