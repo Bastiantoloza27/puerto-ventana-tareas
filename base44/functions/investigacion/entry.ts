@@ -22,6 +22,8 @@ export default async function (req) {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me().catch((e) => (e.status === 401 ? null : Promise.reject(e)));
     if (!user) return json({ error: 'Debes iniciar sesión' }, 401);
+    // La cuenta compartida de vigilantes solo registra sus tareas de turno.
+    if (user.perfil === 'vigilante' && user.role !== 'admin') return json({ error: 'Tu perfil no tiene acceso a este módulo' }, 403);
     const body = await req.json().catch(() => ({}));
     const accion = txt(body.accion, 40);
     const svc = base44.asServiceRole.entities;
