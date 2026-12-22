@@ -14,9 +14,15 @@ export const cargarRegistro = async (entidad: any, id: unknown) => {
 };
 // Copia al correo genérico del área cada vez que se registra (finaliza) un registro. Un fallo no impide guardar.
 export const CORREO_AREA = 'prevencion.riesgos@pvsa.cl';
-export const avisarArea = async (sr: any, template_name: string, variables: Record<string, unknown>) => {
-  const res = await sr.integrations.Core.SendEmail({ to: CORREO_AREA, template_name, variables, category: 'transactional' })
-    .catch((e: any) => ({ success: false, message: e?.message }));
+// attachments (opcional): si el adjunto es rechazado, la copia sale igual sin él.
+export const avisarArea = async (sr: any, template_name: string, variables: Record<string, unknown>, attachments?: unknown[]) => {
+  const base = { to: CORREO_AREA, template_name, variables, category: 'transactional' };
+  const enviar = (extra = {}) => sr.integrations.Core.SendEmail({ ...base, ...extra }).catch((e: any) => ({ success: false, message: e?.message }));
+  let res = attachments?.length ? await enviar({ attachments }) : await enviar();
+  if (attachments?.length && res?.success === false) {
+    console.error('Copia con adjunto rechazada, se reenvía sin adjunto:', res.reason || res.message);
+    res = await enviar();
+  }
   if (res?.success === false) console.error('Copia al área no enviada:', res.reason || res.message);
   return res?.success !== false;
 };
