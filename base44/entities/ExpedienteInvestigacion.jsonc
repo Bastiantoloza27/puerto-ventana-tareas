@@ -310,6 +310,16 @@
     },
     "cerrado_en": {
       "type": "string"
+    },
+    "decl_autorizacion": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Registro de Jefatura sobre si hubo o no declaraciones: resultado (hubo | no_hubo), obs, usuario, email, fecha"
+    },
+    "no_amerita": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Cierre sin investigaci\u00f3n por Jefatura: motivo, usuario, email, fecha, estado_previo"
     }
   },
   "required": [
