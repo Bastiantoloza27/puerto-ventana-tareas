@@ -69,7 +69,7 @@
           },
           "valor": {
             "type": "string",
-            "description": "si | no"
+            "description": "si | no | na (no aplica, solo en \u00edtems que lo admiten)"
           }
         }
       }
