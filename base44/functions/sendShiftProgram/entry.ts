@@ -9,6 +9,7 @@ export default async function (req) {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me().catch((e) => (e.status === 401 ? null : Promise.reject(e)));
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    if (user.perfil === 'vigilante' && user.role !== 'admin') return Response.json({ error: 'Tu perfil no tiene acceso a esta función' }, { status: 403 });
     const { programacion_id, programar } = await req.json().catch(() => ({}));
     if (!programacion_id || typeof programacion_id !== 'string') return Response.json({ error: 'programacion_id requerido' }, { status: 400 });
 
