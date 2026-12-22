@@ -1,5 +1,8 @@
 import { base44 } from "@/api/base44Client";
 
+// Cuenta compartida con la que ingresan todos los vigilantes (la crea Jefatura).
+export const CUENTA_VIGILANTES = "vigilantes@pvsa.cl";
+
 // Solo los puestos propios de la empresa; los guardias externos se incorporarán más adelante.
 export const PUESTOS = [
   ["Vigilante Privado Turno", "Vigilante de turno"],
