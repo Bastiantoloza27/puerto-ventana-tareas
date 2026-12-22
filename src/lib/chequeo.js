@@ -11,18 +11,20 @@ export const ESTADOS = [
   ["danado", "Dañado", "bg-[#a8752a] text-white border-[#a8752a]"],
   ["revisar", "Revisar", "bg-[#2a64b8] text-white border-[#2a64b8]"],
 ];
-export const estadoLabel = (v) => (ESTADOS.find((e) => e[0] === v) || [, "Sin chequear"])[1];
-const SUAVE = { ok: "bg-[#e3f4ea] text-[#1f6b40]", faltante: "bg-[#fbeceb] text-[#9b2c1f]", danado: "bg-[#f6ecd0] text-[#6d5310]", revisar: "bg-[#dbe7f7] text-[#16386a]" };
+// "No aplica": solo en unidades marcadas para ello (E-One Typhoon). No es hallazgo ni exige cantidad presente.
+export const ESTADO_NA = ["na", "No aplica", "bg-[#6b7778] text-white border-[#6b7778]"];
+export const estadoLabel = (v) => ([...ESTADOS, ESTADO_NA].find((e) => e[0] === v) || [, "Sin chequear"])[1];
+const SUAVE = { ok: "bg-[#e3f4ea] text-[#1f6b40]", faltante: "bg-[#fbeceb] text-[#9b2c1f]", danado: "bg-[#f6ecd0] text-[#6d5310]", revisar: "bg-[#dbe7f7] text-[#16386a]", na: "bg-[#eceff3] text-[#4b5b70]" };
 export const estadoSuave = (v) => SUAVE[v] || "bg-[#eceff3] text-[#4b5b70]";
 export const TURNOS = ["T1", "T2", "T3"];
 
 // Resumen automático: mismos contadores de la planilla.
 export function resumen(items = []) {
-  const r = { total: items.length, ok: 0, faltante: 0, danado: 0, revisar: 0, sin_chequear: 0, incompletos: 0 };
+  const r = { total: items.length, ok: 0, faltante: 0, danado: 0, revisar: 0, na: 0, sin_chequear: 0, incompletos: 0 };
   items.forEach((i) => {
     if (!i.estado) r.sin_chequear += 1;
     else r[i.estado] += 1;
-    if (i.presente !== "" && i.presente != null && Number(i.presente) < Number(i.requerida)) r.incompletos += 1;
+    if (i.estado !== "na" && i.presente !== "" && i.presente != null && Number(i.presente) < Number(i.requerida)) r.incompletos += 1;
   });
   return r;
 }
@@ -39,7 +41,7 @@ export const agrupar = (items = []) => items.reduce((out, i) => {
 export function nuevoChequeo(user, unidad) {
   const d = new Date();
   return {
-    unidad_id: unidad.id, unidad: unidad.nombre, estado: "borrador",
+    unidad_id: unidad.id, unidad: unidad.nombre, permite_na: !!unidad.permite_na, estado: "borrador",
     fecha: d.toLocaleDateString("en-CA", { timeZone: "America/Santiago" }),
     hora: d.toLocaleTimeString("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", hour12: false }),
     turno: "", responsable: user?.full_name || "", kilometraje: "",
@@ -56,7 +58,7 @@ export function faltantes(f) {
   const items = f.items || [];
   const sinEstado = items.filter((i) => !i.estado).length;
   if (sinEstado) out.push(`${sinEstado} material(es) sin estado`);
-  const sinCant = items.filter((i) => i.presente === "" || i.presente == null).length;
+  const sinCant = items.filter((i) => i.estado !== "na" && (i.presente === "" || i.presente == null)).length;
   if (sinCant) out.push(`${sinCant} material(es) sin cantidad presente`);
   const okIncompleto = items.filter((i) => i.estado === "ok" && Number(i.presente) < Number(i.requerida)).length;
   if (okIncompleto) out.push(`${okIncompleto} material(es) OK con cantidad incompleta`);
