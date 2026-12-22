@@ -1,9 +1,15 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
-import { txt, json, fechaOk, avisarArea } from '../../shared/registros.ts';
+import { txt, json, fechaOk, avisarArea, cargarRegistro, esPropio } from '../../shared/registros.ts';
+import { pdfCamion, nombrePdfCamion } from '../../shared/camionPdf.ts';
 
 // Checklist de camiones R-001-PEM para porteo (buque a bodega). Se registra a demanda; fecha y hora las fija el servidor.
 const INVERSOS = ['Fugas de aire o líquidos', 'Sobre dimensión'];
 const esHallazgo = (r: any) => (INVERSOS.includes(r.item) ? r.valor === 'si' : r.valor === 'no');
+// Ítems que admiten "no aplica" (acordado con Prevención): Baliza, Pértiga y Luz de pértiga, y todo Estiba y Carga.
+// El resto de Luces y las secciones de arriba son normativas: solo Sí o No.
+const SECCIONES_NA = ['Elementos de estiba', 'Estado de la carga'];
+const ITEMS_NA = ['Baliza', 'Pértiga', 'Luz de pértiga buena'];
+const admiteNa = (r: any) => SECCIONES_NA.includes(r.seccion) || (r.seccion === 'Luces de equipos y micas' && ITEMS_NA.includes(r.item));
 const CAMPOS = [['buque', 'Buque / faena'], ['patente_camion', 'Patente camión'], ['empresa', 'Empresa de transporte'], ['origen', 'Origen'], ['destino', 'Destino'], ['conductor', 'Nombre conductor']];
 
 export default async function (req) {
@@ -27,6 +33,15 @@ export default async function (req) {
       return json({ items });
     }
 
+    // Un checklist puntual (enlace del correo) y su PDF: Jefatura, coordinadores o quien lo registró.
+    if (body.accion === 'obtener' || body.accion === 'pdf') {
+      const c = await cargarRegistro(C, body.id);
+      if (!c) return json({ error: 'Checklist no encontrado' }, 404);
+      if (!panel && !esPropio(c, 'inspector_email', mail)) return json({ error: 'No tienes acceso a este checklist' }, 403);
+      if (body.accion === 'obtener') return json({ item: c });
+      return json({ base64: await pdfCamion(c), filename: nombrePdfCamion(c) });
+    }
+
     if (body.accion === 'registrar') {
       const d = body.datos || {};
       const datos: Record<string, any> = {};
@@ -34,7 +49,8 @@ export default async function (req) {
       datos.patente_camion = datos.patente_camion.toUpperCase();
       datos.patente_rampla = txt(d.patente_rampla, 20).toUpperCase();
       datos.respuestas = (Array.isArray(d.respuestas) ? d.respuestas : []).slice(0, 80)
-        .map((r: any) => ({ seccion: txt(r?.seccion, 80), item: txt(r?.item, 120), valor: ['si', 'no'].includes(r?.valor) ? r.valor : '' }));
+        .map((r: any) => ({ seccion: txt(r?.seccion, 80), item: txt(r?.item, 120), valor: r?.valor }))
+        .map((r: any) => ({ ...r, valor: ['si', 'no'].includes(r.valor) || (r.valor === 'na' && admiteNa(r)) ? r.valor : '' }));
       datos.documentos = (Array.isArray(d.documentos) ? d.documentos : []).slice(0, 20)
         .map((x: any) => ({ item: txt(x?.item, 120), estado: ['vigente', 'vencido', 'na'].includes(x?.estado) ? x.estado : '', vencimiento: fechaOk(x?.vencimiento) }));
       datos.observaciones = txt(d.observaciones, 4000);
@@ -60,12 +76,14 @@ export default async function (req) {
         ...datos.respuestas.filter(esHallazgo).map((r: any) => `${r.seccion}: ${r.item} (${r.valor === 'si' ? 'Sí' : 'No'})`),
         ...datos.documentos.filter((x: any) => x.estado === 'vencido').map((x: any) => `Documento vencido: ${x.item}`),
       ];
+      // PDF adjunto; si no se pudo generar, la copia sale igual sin él.
+      const pdf = await pdfCamion(item).catch((e) => { console.error('PDF no generado:', e?.message); return null; });
       await avisarArea(sr, 'ChecklistCamionRegistrado', {
-        folio: item.folio, fecha: datos.fecha, hora: datos.hora, buque: datos.buque, patente_camion: datos.patente_camion,
+        id: item.id, folio: item.folio, fecha: datos.fecha, hora: datos.hora, buque: datos.buque, patente_camion: datos.patente_camion,
         patente_rampla: datos.patente_rampla || 'Sin rampla', empresa: datos.empresa, origen: datos.origen, destino: datos.destino,
         conductor: datos.conductor, inspector: item.inspector, resultado: datos.resultado === 'aprobado' ? 'APROBADO' : 'RECHAZADO',
         hallazgos: detalle.length ? detalle.join(' · ') : 'Sin hallazgos', observaciones: datos.observaciones || 'Sin observaciones',
-      });
+      }, pdf ? [{ filename: nombrePdfCamion(item), content: pdf }] : undefined);
       return json({ item });
     }
 
