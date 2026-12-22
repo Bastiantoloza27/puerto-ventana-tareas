@@ -1,9 +1,13 @@
-import { ESTADOS, estadoLabel, estadoSuave } from "@/lib/chequeo";
+import { ESTADOS, ESTADO_NA, estadoLabel, estadoSuave } from "@/lib/chequeo";
 import { inp } from "@/lib/coord";
 
 // Un material de la lista de chequeo: cantidad presente, estado y observaciones.
-export default function CheqItem({ item, index, onChange, editable }) {
-  const falta = item.presente !== "" && item.presente != null && Number(item.presente) < Number(item.requerida);
+// permiteNa: la unidad admite "No aplica", que se muestra abajo de los cuatro estados.
+export default function CheqItem({ item, index, onChange, editable, permiteNa = false }) {
+  const boton = ([v, l, cls]) => (
+    <button key={v} type="button" onClick={() => onChange({ estado: item.estado === v ? "" : v })} className={"min-h-[40px] rounded-md border text-[12px] font-medium transition-colors " + (item.estado === v ? cls : "bg-white border-[#cdd4d4] text-[#3c4849] hover:border-[#2a64b8]")}>{l}</button>
+  );
+  const falta = item.estado !== "na" && item.presente !== "" && item.presente != null && Number(item.presente) < Number(item.requerida);
   if (!editable) {
     return (
       <div className={"rounded-lg border p-3 " + (falta ? "border-[#e6b8b2] bg-[#fdf6f5]" : "border-[#e3e9f1]")}>
@@ -30,11 +34,8 @@ export default function CheqItem({ item, index, onChange, editable }) {
         <input id={"p" + index} type="number" min={0} inputMode="numeric" value={item.presente} onChange={(e) => onChange({ presente: e.target.value })} className={inp + " !w-[74px] !py-2 text-center font-mono text-base md:text-sm"} />
         {falta && <span className="text-[11px] font-medium text-[#9b2c1f]">Faltan {Number(item.requerida) - Number(item.presente)}</span>}
       </div>
-      <div className="mt-2 grid grid-cols-4 gap-1.5">
-        {ESTADOS.map(([v, l, cls]) => (
-          <button key={v} type="button" onClick={() => onChange({ estado: item.estado === v ? "" : v })} className={"min-h-[40px] rounded-md border text-[12px] font-medium transition-colors " + (item.estado === v ? cls : "bg-white border-[#cdd4d4] text-[#3c4849] hover:border-[#2a64b8]")}>{l}</button>
-        ))}
-      </div>
+      <div className="mt-2 grid grid-cols-4 gap-1.5">{ESTADOS.map(boton)}</div>
+      {permiteNa && <div className="mt-1.5 grid">{boton(ESTADO_NA)}</div>}
       <input value={item.obs || ""} onChange={(e) => onChange({ obs: e.target.value })} placeholder="Observaciones" className={inp + " mt-2 !py-2 text-base md:text-sm"} />
     </div>
   );
