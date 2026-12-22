@@ -83,7 +83,7 @@ export default function CheqEditor({ id, unidad, onClose }) {
       {grupos.map((g) => (
         <section key={g.ubicacion} className="rounded-xl bg-white border border-[#dde5e4] p-4 md:p-5 flex flex-col gap-2.5">
           <h3 className="font-heading text-[19px] text-[#16386a]">{g.ubicacion}</h3>
-          {g.items.map(({ it, idx }) => <CheqItem key={it.material + idx} item={it} index={idx + 1} onChange={(patch) => setItem(idx, patch)} editable={editable} />)}
+          {g.items.map(({ it, idx }) => <CheqItem key={it.material + idx} item={it} index={idx + 1} onChange={(patch) => setItem(idx, patch)} editable={editable} permiteNa={!!f.permite_na} />)}
         </section>
       ))}
 
