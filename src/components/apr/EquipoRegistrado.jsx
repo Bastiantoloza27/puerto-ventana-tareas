@@ -6,7 +6,7 @@ import { card } from "@/lib/apr";
 import EquipoForm from "@/components/apr/EquipoForm";
 import { attempt } from "@/lib/safe";
 
-const LBL = { jefatura: "Jefatura", asesor: "Asesor" };
+const LBL = { jefatura: "Jefatura", asesor: "Asesor", vigilante: "Vigilante", inspector: "Inspector" };
 
 // Equipo oficial. Cuando una persona ya ingresó, se le aplica su perfil automáticamente.
 export default function EquipoRegistrado({ users, onSynced }) {
