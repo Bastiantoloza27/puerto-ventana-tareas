@@ -26,7 +26,7 @@ export default function CamionForm({ onClose }) {
     const r = await camion("registrar", { datos: f }).catch((e) => ({ error: e?.response?.data?.error || e.message }));
     setEnviando(false);
     if (r?.error) return setError(r.error);
-    toast({ title: `Checklist ${r.item.folio} registrado`, description: "Se envió copia a Prevención de Riesgos." });
+    toast({ title: `Checklist ${r.item.folio} registrado`, description: "Se envió copia con el PDF a Prevención de Riesgos." });
     qc.invalidateQueries({ queryKey: ["camiones"] });
     onClose();
   };
