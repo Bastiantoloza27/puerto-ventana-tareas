@@ -142,7 +142,7 @@ export default function GuiaCarga({ onIr }) {
               <span className="font-heading text-lg leading-tight">{p.titulo.replace("{nombre}", nombre ? `, ${nombre}` : "")}</span>
             </div>
           </div>
-          <div key={paso} className={"px-4 pt-3 pb-2 animate-in " + (p.k === "saludo" ? "bg-[#f5f4ff]" : "bg-[#f4f7fb]") + "  fade-in slide-in-from-right-3 duration-300"><Dibujo /></div>
+          <div key={paso} className={"px-4 pt-3 pb-2 animate-in " + (p.k === "saludo" ? "bg-[#f5f4ff]" : "bg-[#f4f7fb]") + " fade-in slide-in-from-right-3 duration-300"}><Dibujo /></div>
           <div className="px-4 pt-3 pb-4 flex flex-col gap-3">
             <p key={"t" + paso} className="text-sm text-[#3c4849] leading-relaxed animate-in fade-in duration-300">{p.texto}</p>
             {p.k === "guardar" && <p className="text-xs text-[#4b5b70] bg-[#eef4fb] rounded-md px-2.5 py-2 inline-flex items-start gap-1.5"><Lock className="w-3.5 h-3.5 mt-px flex-none" /> Licencias, cédulas y antecedentes solo los ve la Jefatura.</p>}
