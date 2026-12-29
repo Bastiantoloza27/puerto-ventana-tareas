@@ -1,0 +1,159 @@
+{
+  "name": "VehiculoPorteo",
+  "type": "object",
+  "properties": {
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "tracto",
+        "acoplado"
+      ],
+      "description": "Tracto camión o acoplado"
+    },
+    "subtipo": {
+      "type": "string",
+      "description": "Solo acoplado: rampla | batea"
+    },
+    "patente": {
+      "type": "string",
+      "description": "Patente normalizada, sin espacios ni guiones"
+    },
+    "empresa": {
+      "type": "string"
+    },
+    "marca": {
+      "type": "string"
+    },
+    "modelo": {
+      "type": "string"
+    },
+    "activo": {
+      "type": "boolean",
+      "default": true
+    },
+    "notas": {
+      "type": "string"
+    },
+    "documentos": {
+      "type": "object",
+      "properties": {
+        "permiso_circulacion": {
+          "type": "object",
+          "properties": {
+            "vence": {
+              "type": "string",
+              "description": "Vigente hasta (YYYY-MM-DD)"
+            },
+            "emision": {
+              "type": "string"
+            },
+            "archivo": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string"
+                },
+                "is_img": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "actualizado": {
+              "type": "string"
+            }
+          }
+        },
+        "revision_tecnica": {
+          "type": "object",
+          "properties": {
+            "vence": {
+              "type": "string",
+              "description": "Vigente hasta (YYYY-MM-DD)"
+            },
+            "emision": {
+              "type": "string"
+            },
+            "archivo": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string"
+                },
+                "is_img": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "actualizado": {
+              "type": "string"
+            }
+          }
+        },
+        "seguro_obligatorio": {
+          "type": "object",
+          "properties": {
+            "vence": {
+              "type": "string",
+              "description": "Vigente hasta (YYYY-MM-DD)"
+            },
+            "emision": {
+              "type": "string"
+            },
+            "archivo": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string"
+                },
+                "is_img": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "actualizado": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "actualizado_por": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "tipo",
+    "patente"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "name": "EvidenciaPorteo",
+  "type": "object",
+  "description": "Licencia, cédula y antecedentes del conductor al momento del checklist. Solo Jefatura.",
+  "properties": {
+    "checklist_id": {
+      "type": "string"
+    },
+    "folio": {
+      "type": "string"
+    },
+    "conductor_id": {
+      "type": "string"
+    },
+    "conductor": {
+      "type": "string"
+    },
+    "rut": {
+      "type": "string"
+    },
+    "licencia": {
+      "type": "object",
+      "properties": {
+        "vence": {
+          "type": "string",
+          "description": "Vigente hasta (YYYY-MM-DD)"
+        },
+        "emision": {
+          "type": "string"
+        },
+        "archivo": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "uri": {
+              "type": "string"
+            },
+            "is_img": {
+              "type": "boolean"
+            }
+          }
+        },
+        "actualizado": {
+          "type": "string"
+        },
+        "clase": {
+          "type": "string"
+        }
+      }
+    },
+    "carnet": {
+      "type": "object",
+      "properties": {
+        "vence": {
+          "type": "string",
+          "description": "Vigente hasta (YYYY-MM-DD)"
+        },
+        "emision": {
+          "type": "string"
+        },
+        "archivo": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "uri": {
+              "type": "string"
+            },
+            "is_img": {
+              "type": "boolean"
+            }
+          }
+        },
+        "actualizado": {
+          "type": "string"
+        }
+      }
+    },
+    "antecedentes": {
+      "type": "object",
+      "properties": {
+        "vence": {
+          "type": "string",
+          "description": "Vigente hasta (YYYY-MM-DD)"
+        },
+        "emision": {
+          "type": "string"
+        },
+        "archivo": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "uri": {
+              "type": "string"
+            },
+            "is_img": {
+              "type": "boolean"
+            }
+          }
+        },
+        "actualizado": {
+          "type": "string"
+        }
+      }
+    },
+    "registrado_por": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "checklist_id"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

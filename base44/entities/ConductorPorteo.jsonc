@@ -1,0 +1,146 @@
+{
+  "name": "ConductorPorteo",
+  "type": "object",
+  "properties": {
+    "nombre": {
+      "type": "string"
+    },
+    "rut": {
+      "type": "string",
+      "description": "Número de cédula (RUT)"
+    },
+    "empresa": {
+      "type": "string"
+    },
+    "activo": {
+      "type": "boolean",
+      "default": true
+    },
+    "notas": {
+      "type": "string"
+    },
+    "documentos": {
+      "type": "object",
+      "properties": {
+        "licencia": {
+          "type": "object",
+          "properties": {
+            "vence": {
+              "type": "string",
+              "description": "Vigente hasta (YYYY-MM-DD)"
+            },
+            "emision": {
+              "type": "string"
+            },
+            "archivo": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string"
+                },
+                "is_img": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "actualizado": {
+              "type": "string"
+            },
+            "clase": {
+              "type": "string"
+            }
+          }
+        },
+        "carnet": {
+          "type": "object",
+          "properties": {
+            "vence": {
+              "type": "string",
+              "description": "Vigente hasta (YYYY-MM-DD)"
+            },
+            "emision": {
+              "type": "string"
+            },
+            "archivo": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string"
+                },
+                "is_img": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "actualizado": {
+              "type": "string"
+            }
+          }
+        },
+        "antecedentes": {
+          "type": "object",
+          "properties": {
+            "vence": {
+              "type": "string",
+              "description": "Vigente hasta (YYYY-MM-DD)"
+            },
+            "emision": {
+              "type": "string"
+            },
+            "archivo": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string"
+                },
+                "is_img": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "actualizado": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "actualizado_por": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "nombre"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
