@@ -8,11 +8,11 @@
     "fecha": {
       "type": "string",
       "format": "date",
-      "description": "Fecha de inspección, la fija el sistema al registrar"
+      "description": "Fecha de inspecci\u00f3n, la fija el sistema al registrar"
     },
     "hora": {
       "type": "string",
-      "description": "Hora de inspección, la fija el sistema al registrar"
+      "description": "Hora de inspecci\u00f3n, la fija el sistema al registrar"
     },
     "buque": {
       "type": "string",
@@ -57,7 +57,7 @@
     },
     "respuestas": {
       "type": "array",
-      "description": "Ítems SI/NO del R-001-PEM",
+      "description": "\u00cdtems SI/NO del R-001-PEM",
       "items": {
         "type": "object",
         "properties": {
@@ -69,7 +69,7 @@
           },
           "valor": {
             "type": "string",
-            "description": "si | no | na (no aplica, solo en ítems que lo admiten)"
+            "description": "si | no | na (no aplica, solo en \u00edtems que lo admiten)"
           }
         }
       }
@@ -96,29 +96,6 @@
     },
     "inspector_email": {
       "type": "string"
-    },
-    "tracto_id": {
-      "type": "string",
-      "description": "Tracto de la base de camiones (si la patente está registrada)"
-    },
-    "acoplado_id": {
-      "type": "string",
-      "description": "Acoplado de la base (rampla o batea)"
-    },
-    "conductor_id": {
-      "type": "string",
-      "description": "Conductor de la base"
-    },
-    "alerta_porteo": {
-      "type": "boolean",
-      "description": "Algún documento del tracto, acoplado o conductor estaba vencido"
-    },
-    "alertas": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Documentos vencidos al momento del checklist"
     }
   },
   "required": [
