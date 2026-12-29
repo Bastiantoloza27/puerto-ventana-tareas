@@ -71,32 +71,71 @@ const PASOS = [
   { k: "saludo", icono: HandHeart, titulo: "¡Todo listo{nombre}!", texto: "Un saludo del equipo de Edusoftcare. Hicimos esta herramienta para que ahorres tiempo y el porteo esté siempre en regla. ¡Que te sea muy útil!" },
 ];
 
+// Chispas del cierre, en los colores de Edusoftcare y de la app. Posiciones fijas para que se vea igual siempre.
+const COLORES = ["#3D2BD9", "#FFB800", "#2a64b8", "#3fbf7f", "#FF5A5F", "#7fd6d6"];
+const CHISPAS = Array.from({ length: 14 }, (_, i) => {
+  const ang = (i / 14) * Math.PI * 2;
+  const r = 46 + (i % 3) * 16;
+  return { x: Math.round(Math.cos(ang) * r), y: Math.round(Math.sin(ang) * r), t: 6 + (i % 3) * 2, color: COLORES[i % COLORES.length], d: (i % 4) * 30 };
+});
+const ESTILOS = `
+@keyframes escaneo{0%{top:-24px}50%{top:100%}100%{top:-24px}}
+@keyframes guiaCierre{0%{transform:scale(1) rotate(0);opacity:1;border-radius:1rem}
+35%{transform:scale(1.03) rotate(-1.5deg);opacity:1}
+100%{transform:translate(18%,22%) scale(.06) rotate(8deg);opacity:0;border-radius:999px;filter:blur(2px)}}
+@keyframes guiaChispa{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+@keyframes guiaPop{0%{transform:scale(.3);opacity:0}65%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+.guia-cierre{transform-origin:100% 100%;animation:guiaCierre .62s cubic-bezier(.55,0,.75,.3) forwards}
+.guia-chispa{left:0;top:0;animation:guiaChispa .85s cubic-bezier(.2,.8,.3,1) forwards}
+.guia-pop{animation:guiaPop .5s cubic-bezier(.3,1.5,.6,1)}
+@media (prefers-reduced-motion: reduce){.guia-cierre,.guia-chispa,.guia-pop{animation:none!important}}
+`;
+
 // Guía flotante para la Jefatura: se abre sola la primera vez y queda un botón «¿Cómo cargo documentos?».
 export default function GuiaCarga({ onIr }) {
   const { user } = useAuth();
   const nombre = String(user?.full_name || "").trim().split(/\s+/)[0];
   const [abierta, setAbierta] = useState(false);
   const [paso, setPaso] = useState(0);
+  const [cerrando, setCerrando] = useState(false);
+  const [chispas, setChispas] = useState(false);
   useEffect(() => { if (!localStorage.getItem(CLAVE)) setAbierta(true); }, []);
-  const cerrar = () => { localStorage.setItem(CLAVE, "1"); setAbierta(false); setPaso(0); };
+  // Al cerrar, la nube se encoge hacia el botón de ayuda y suelta chispas con los colores de Edusoftcare.
+  // Con "reducir movimiento" activado en el equipo se cierra sin animación.
+  const cerrar = (despues) => {
+    localStorage.setItem(CLAVE, "1");
+    const fin = () => { setAbierta(false); setCerrando(false); setPaso(0); despues?.(); };
+    if (cerrando) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return fin();
+    setCerrando(true);
+    setTimeout(() => { fin(); setChispas(true); setTimeout(() => setChispas(false), 950); }, 620);
+  };
   const p = PASOS[paso];
   const ultimo = paso === PASOS.length - 1;
   const Dibujo = Ilustra[p.k];
 
   return (
     <>
-      <style>{"@keyframes escaneo{0%{top:-24px}50%{top:100%}100%{top:-24px}}"}</style>
+      <style>{ESTILOS}</style>
+      {chispas && (
+        <div aria-hidden="true" className="fixed z-50 right-[110px] bottom-[112px] md:bottom-[30px] pointer-events-none">
+          {CHISPAS.map((c, i) => (
+            <span key={i} className="guia-chispa absolute rounded-full"
+              style={{ width: c.t, height: c.t, background: c.color, "--x": `${c.x}px`, "--y": `${c.y}px`, animationDelay: `${c.d}ms` }} />
+          ))}
+        </div>
+      )}
       {!abierta && (
         <button onClick={() => setAbierta(true)}
-          className="fixed z-40 right-4 bottom-[88px] md:bottom-6 min-h-[48px] pl-3 pr-4 rounded-full bg-[#16386a] text-white shadow-lg shadow-[#16386a]/30 hover:bg-[#0f2340] text-sm font-semibold inline-flex items-center gap-2 animate-in fade-in slide-in-from-bottom-2">
+          className={"fixed z-40 right-4 bottom-[88px] md:bottom-6 min-h-[48px] pl-3 pr-4 rounded-full bg-[#16386a] text-white shadow-lg shadow-[#16386a]/30 hover:bg-[#0f2340] text-sm font-semibold inline-flex items-center gap-2 " + (chispas ? "guia-pop" : "animate-in fade-in slide-in-from-bottom-2")}>
           <HelpCircle className="w-5 h-5" /> ¿Cómo cargo documentos?
         </button>
       )}
       {abierta && (
         <div role="dialog" aria-label="Guía de carga de documentos"
-          className="fixed z-50 inset-x-3 bottom-[84px] md:inset-x-auto md:right-6 md:bottom-6 md:w-[380px] rounded-2xl bg-white border border-[#dde5e4] shadow-2xl shadow-[#0f2340]/25 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300">
+          className={"fixed z-50 inset-x-3 bottom-[84px] md:inset-x-auto md:right-6 md:bottom-6 md:w-[380px] rounded-2xl bg-white border border-[#dde5e4] shadow-2xl shadow-[#0f2340]/25 overflow-hidden " + (cerrando ? "guia-cierre pointer-events-none" : "animate-in fade-in slide-in-from-bottom-4 duration-300")}>
           <div className={"bg-gradient-to-br px-4 pt-3 pb-4 text-white relative transition-colors " + (p.k === "saludo" ? "from-[#3D2BD9] to-[#2a64b8]" : "from-[#16386a] to-[#2a64b8]")}>
-            <button onClick={cerrar} className="absolute top-2 right-2 p-2 rounded-full hover:bg-white/15" aria-label="Cerrar guía"><X className="w-4 h-4" /></button>
+            <button onClick={() => cerrar()} className="absolute top-2 right-2 p-2 rounded-full hover:bg-white/15" aria-label="Cerrar guía"><X className="w-4 h-4" /></button>
             <div className="font-mono text-[10px] tracking-[.12em] text-[#c9d8ee]">GUÍA · PASO {paso + 1} DE {PASOS.length}</div>
             <div className="mt-1 flex items-center gap-2 pr-8">
               <span className="w-8 h-8 rounded-full bg-white/15 grid place-items-center flex-none"><p.icono className="w-4 h-4" /></span>
@@ -115,9 +154,9 @@ export default function GuiaCarga({ onIr }) {
               {!ultimo ? (
                 <button onClick={() => setPaso(paso + 1)} className="min-h-[40px] px-4 rounded-md bg-[#16386a] text-white text-sm font-semibold inline-flex items-center gap-1">Siguiente <ArrowRight className="w-4 h-4" /></button>
               ) : onIr ? (
-                <button onClick={() => { cerrar(); onIr(); }} className="min-h-[40px] px-4 rounded-md bg-[#16386a] text-white text-sm font-semibold inline-flex items-center gap-1.5"><FileStack className="w-4 h-4" /> Empezar</button>
+                <button onClick={() => cerrar(onIr)} className="min-h-[40px] px-4 rounded-md bg-[#16386a] text-white text-sm font-semibold inline-flex items-center gap-1.5"><FileStack className="w-4 h-4" /> Empezar</button>
               ) : (
-                <button onClick={cerrar} className="min-h-[40px] px-4 rounded-md bg-[#16386a] text-white text-sm font-semibold">Entendido</button>
+                <button onClick={() => cerrar()} className="min-h-[40px] px-4 rounded-md bg-[#16386a] text-white text-sm font-semibold">Entendido</button>
               )}
             </div>
           </div>
