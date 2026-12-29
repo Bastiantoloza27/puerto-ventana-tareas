@@ -4,6 +4,7 @@ import { AlertTriangle, FileStack, Loader2, Plus, Search, Truck, UserRound, Cont
 import { flota, DOCS_VEHICULO, DOCS_CONDUCTOR, ROL, estadoDoc, normTexto, normPatente } from "@/lib/flota";
 import FlotaFicha from "@/components/flota/FlotaFicha";
 import CargaRapida from "@/components/flota/CargaRapida";
+import GuiaCarga from "@/components/flota/GuiaCarga";
 
 const PESTANAS = [["tracto", "Tractos", Truck], ["acoplado", "Acoplados", Container], ["conductor", "Conductores", UserRound]];
 
@@ -29,6 +30,7 @@ export default function FlotaPanel({ onFoco }) {
 
   return (
     <div className="flex flex-col gap-3">
+      <GuiaCarga onIr={() => abrir("carga")} />
       <div className="flex flex-col sm:flex-row gap-2">
         <button onClick={() => abrir("carga")} className="min-h-[48px] px-4 rounded-md bg-[#16386a] text-white text-sm font-semibold inline-flex items-center justify-center gap-2">
           <FileStack className="w-4 h-4" /> Carga rápida de documentos
