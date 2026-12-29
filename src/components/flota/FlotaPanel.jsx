@@ -25,7 +25,7 @@ export default function FlotaPanel({ onFoco }) {
   const vencidos = ["tracto", "acoplado", "conductor"].reduce((s, r) => s + conteo(r, "vencido"), 0);
   const pronto = ["tracto", "acoplado", "conductor"].reduce((s, r) => s + conteo(r, "pronto"), 0);
   const t = normTexto(busca), p = normPatente(busca);
-  const lista = regs[pest].filter((r) => !t || (pest === "conductor" ? normTexto(r.nombre).includes(t) || normPatente(r.rut).includes(p) : r.patente.includes(p)) || normTexto(r.empresa).includes(t));
+  const lista = regs[pest].filter((r) => !t || (pest === "conductor" ? normTexto(r.nombre).includes(t) || (p && normPatente(r.rut).includes(p)) : p && r.patente.includes(p)) || normTexto(r.empresa).includes(t));
 
   return (
     <div className="flex flex-col gap-3">
