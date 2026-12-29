@@ -18,17 +18,17 @@ function Titulo({ children }) {
 function Tabla({ cab, filas }) {
   return (
     <div className="overflow-hidden rounded-md border border-[#b8c4d4]">
-      <table className="w-full text-[13px] border-collapse">
+      <table className="w-full text-[12px] sm:text-[13px] border-collapse">
         <thead>
           <tr className="bg-[#16386a] text-white">
-            {cab.map((k) => <th key={k.t} className={"px-2.5 py-1.5 font-semibold " + (k.c ? "text-center " + (k.w || "w-12") : "text-left")}>{k.t}</th>)}
+            {cab.map((k) => <th key={k.t} className={"px-2 sm:px-2.5 py-1.5 font-semibold " + (k.c ? "text-center " + (k.w || "w-12") : "text-left")}>{k.t}</th>)}
           </tr>
         </thead>
         <tbody>
           {filas.map((f, i) => (
             <tr key={i} className={"border-t border-[#dbe2ec] " + (f.rojo ? "bg-[#fdf5f4]" : i % 2 ? "bg-[#f9fbfd]" : "bg-white")}>
               {f.celdas.map((v, j) => (
-                <td key={j} className={"px-2.5 py-1.5 align-top " + (cab[j].c ? "text-center font-semibold whitespace-nowrap " : "") + (f.rojo && (j === 0 || v === "X") ? ROJO : "text-[#1c2526]")}>{v}</td>
+                <td key={j} className={"px-2 sm:px-2.5 py-1.5 align-top " + (cab[j].c ? "text-center font-semibold whitespace-nowrap " : "") + (f.rojo && (j === 0 || v === "X") ? ROJO : "text-[#1c2526]")}>{v}</td>
               ))}
             </tr>
           ))}
@@ -112,7 +112,7 @@ export default function CamionVistaPrevia({ c, open, onOpenChange }) {
               </dl>
 
               <Titulo>Documentos</Titulo>
-              <Tabla cab={[{ t: "Documento" }, { t: "Estado", c: true, w: "w-24" }, { t: "Vence", c: true, w: "w-24" }]}
+              <Tabla cab={[{ t: "Documento" }, { t: "Estado", c: true, w: "w-[84px] sm:w-24" }, { t: "Vence", c: true, w: "w-[88px] sm:w-24" }]}
                 filas={documentos.map((d) => ({ celdas: [d.item, DOC[d.estado] || "—", d.estado === "na" ? "" : fechaCl(d.vencimiento)], rojo: d.estado === "vencido" }))} />
 
               {secciones.map((s) => (
