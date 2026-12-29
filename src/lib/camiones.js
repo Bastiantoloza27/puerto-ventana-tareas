@@ -31,7 +31,7 @@ export async function descargarPdfCamion(id) {
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
-export const DOCUMENTOS = ["Licencia de conducir", "Perm. circ. tracto camión", "Rev. téc. tracto camión", "Seg. oblig. tracto camión", "Perm. circ. semi remolque", "Rev. téc. semi remolque", "Seg. oblig. semi remolque", "Examen pre/ocupacional", "Examen psicosensotécnico"];
+export const DOCUMENTOS = ["Licencia de conducir", "Cédula de identidad", "Certificado de antecedentes", "Perm. circ. tracto camión", "Rev. téc. tracto camión", "Seg. oblig. tracto camión", "Perm. circ. semi remolque", "Rev. téc. semi remolque", "Seg. oblig. semi remolque", "Examen pre/ocupacional", "Examen psicosensotécnico"];
 export const DOC_ESTADOS = [["vigente", "Vigente"], ["vencido", "Vencido"], ["na", "No aplica"]];
 
 export const CAMPOS = [["buque", "Buque / faena"], ["patente_camion", "Patente camión"], ["patente_rampla", "Patente rampla"], ["empresa", "Empresa de transporte"], ["origen", "Origen"], ["destino", "Destino"], ["conductor", "Nombre conductor"]];
