@@ -10,6 +10,8 @@ import {
 // - Configuración (base, guardar, leer, cargar lote, archivos y evidencia): solo Jefatura (administradores).
 const TIPOS_DOC = [...DOCS_VEHICULO, ...DOCS_CONDUCTOR];
 const ROLES = ['tracto', 'acoplado', 'conductor'];
+// filter() devuelve { items } y list() devuelve la lista directa: se aceptan ambas formas.
+const filas = (r: any) => (Array.isArray(r) ? r : r?.items || []);
 
 const PROMPT = `Eres un asistente que lee documentos chilenos de transporte de carga para armar una base de datos.
 Identifica qué documento es y extrae sus datos. tipo_documento debe ser exactamente uno de:
@@ -47,17 +49,17 @@ export default async function (req) {
     const ahora = new Date().toISOString();
 
     if (accion === 'buscar') {
-      const [{ items: vs }, { items: cs }] = await Promise.all([
+      const [vs, cs] = (await Promise.all([
         V.filter({ activo: true }, { sort: 'patente', limit: 1000 }),
         C.filter({ activo: true }, { sort: 'nombre', limit: 1000 }),
-      ]);
+      ])).map(filas);
       return json({ vehiculos: vs.map(publicoVehiculo), conductores: cs.map(publicoConductor) });
     }
 
     if (!jefatura) return json({ error: 'Solo la Jefatura puede configurar la base de camiones y conductores' }, 403);
 
     if (accion === 'base') {
-      const [{ items: vs }, { items: cs }] = await Promise.all([V.list('patente', 1000), C.list('nombre', 1000)]);
+      const [vs, cs] = (await Promise.all([V.list('patente', 1000), C.list('nombre', 1000)])).map(filas);
       return json({ vehiculos: vs.map(fichaVehiculo), conductores: cs.map(fichaConductor) });
     }
 
@@ -80,7 +82,7 @@ export default async function (req) {
       const patente = normPatente(d.patente ?? previo?.patente);
       if (!tipo) throw new Error('Indica si es tracto camión o acoplado');
       if (patente.length < 4) throw new Error('Patente no válida');
-      const { items: dup } = await V.filter({ patente, tipo }, { limit: 2 });
+      const dup = filas(await V.filter({ patente, tipo }, { limit: 2 }));
       if (dup.some((x: any) => x.id !== previo?.id)) throw new Error(`La patente ${patente} ya está registrada como ${tipo === 'tracto' ? 'tracto camión' : 'acoplado'}`);
       const datos = {
         tipo, patente,
@@ -99,7 +101,7 @@ export default async function (req) {
       if (nombre.length < 3) throw new Error('Falta el nombre del conductor');
       const rut = txt(d.rut ?? previo?.rut, 20).toUpperCase();
       if (rut) {
-        const { items } = await C.list('nombre', 1000);
+        const items = filas(await C.list('nombre', 1000));
         const otro = items.find((x: any) => x.id !== previo?.id && normRut(x.rut) && normRut(x.rut) === normRut(rut));
         if (otro) throw new Error(`El RUT ${rut} ya está registrado para ${otro.nombre}`);
       }
@@ -149,13 +151,13 @@ export default async function (req) {
           if ((rol === 'conductor') !== DOCS_CONDUCTOR.includes(tipo_documento)) throw new Error('El documento no corresponde a ese registro');
           const doc = { [tipo_documento]: { vence: f.vence, emision: f.emision, clase: f.clase, archivo: f.archivo } };
           if (rol === 'conductor') {
-            const { items } = await C.list('nombre', 1000);
+            const items = filas(await C.list('nombre', 1000));
             const existe = (normRut(f.rut) && items.find((x: any) => normRut(x.rut) === normRut(f.rut))) || items.find((x: any) => norm(x.nombre) === norm(f.nombre));
             const r = await guardarConductor(existe?.id || '', { nombre: existe ? undefined : f.nombre, rut: existe?.rut ? undefined : f.rut, empresa: existe?.empresa ? undefined : f.empresa, documentos: doc });
             resultado.push({ ok: true, rol, nombre: r.nombre, nuevo: !existe, documento: tipo_documento });
           } else {
             const patente = normPatente(f.patente);
-            const { items } = await V.filter({ patente, tipo: rol }, { limit: 1 });
+            const items = filas(await V.filter({ patente, tipo: rol }, { limit: 1 }));
             const existe = items[0];
             const r = await guardarVehiculo(existe?.id || '', { tipo: rol, patente, subtipo: f.subtipo, empresa: existe?.empresa ? undefined : f.empresa, documentos: doc });
             resultado.push({ ok: true, rol, nombre: r.patente, nuevo: !existe, documento: tipo_documento });
@@ -184,7 +186,7 @@ export default async function (req) {
     if (accion === 'evidencia') {
       const id = txt(body.checklist_id, 60);
       if (!id) return json({ error: 'Falta el checklist' }, 400);
-      const { items } = await E.filter({ checklist_id: id }, { limit: 1 });
+      const items = filas(await E.filter({ checklist_id: id }, { limit: 1 }));
       const ev = items[0];
       if (!ev) return json({ item: null });
       return json({

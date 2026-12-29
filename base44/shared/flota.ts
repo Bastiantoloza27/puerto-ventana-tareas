@@ -50,8 +50,8 @@ export async function cruzarConBase(sr: any, datos: any, ids: any = {}) {
   const porPatente = async (tipo: string, patente: string) => {
     const p = normPatente(patente);
     if (!p) return null;
-    const { items } = await V.filter({ patente: p, tipo }, { limit: 1 });
-    return items[0] || null;
+    const r = await V.filter({ patente: p, tipo }, { limit: 1 });
+    return (Array.isArray(r) ? r : r?.items || [])[0] || null;
   };
   let tracto = await porId(V, ids.tracto_id);
   if (!tracto || tracto.tipo !== 'tracto' || tracto.patente !== normPatente(datos.patente_camion)) tracto = await porPatente('tracto', datos.patente_camion);
@@ -60,8 +60,8 @@ export async function cruzarConBase(sr: any, datos: any, ids: any = {}) {
   let conductor = await porId(C, ids.conductor_id);
   if (conductor && norm(conductor.nombre) !== norm(datos.conductor)) conductor = null;
   if (!conductor && datos.conductor) {
-    const { items } = await C.filter({ activo: true }, { limit: 500 });
-    const iguales = items.filter((c: any) => norm(c.nombre) === norm(datos.conductor));
+    const r = await C.filter({ activo: true }, { limit: 500 });
+    const iguales = (Array.isArray(r) ? r : r?.items || []).filter((c: any) => norm(c.nombre) === norm(datos.conductor));
     conductor = iguales.length === 1 ? iguales[0] : null;
   }
 
