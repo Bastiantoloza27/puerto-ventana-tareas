@@ -8,6 +8,8 @@ import DatosCamion from "@/components/camion/DatosCamion";
 import DocsCamion from "@/components/camion/DocsCamion";
 import SiNoGrupo from "@/components/camion/SiNoGrupo";
 import CierreCamion from "@/components/camion/CierreCamion";
+import useCamposBase from "@/components/camion/useCamposBase";
+import AlertaPorteo from "@/components/camion/AlertaPorteo";
 
 // Checklist R-001-PEM: se completa a demanda al inicio de cada faena de porteo y envía copia al área.
 export default function CamionForm({ onClose }) {
@@ -17,6 +19,7 @@ export default function CamionForm({ onClose }) {
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState("");
   const set = (k, v) => setF((p) => ({ ...p, [k]: v }));
+  const baseP = useCamposBase(f, setF);
   const ahora = new Date().toLocaleString("es-CL", { timeZone: "America/Santiago", dateStyle: "short", timeStyle: "short" });
 
   const enviar = async () => {
@@ -38,7 +41,8 @@ export default function CamionForm({ onClose }) {
         <div className="font-mono text-[11px] tracking-[.1em] text-[#6b7778]">R-001-PEM · VERSIÓN 01</div>
         <h2 className="font-heading text-2xl text-[#16386a]">Checklist de camiones · Porteo</h2>
       </div>
-      <DatosCamion f={f} set={set} ahora={ahora} inspector={user?.full_name || user?.email} />
+      <DatosCamion f={f} set={set} ahora={ahora} inspector={user?.full_name || user?.email} especiales={baseP.campos} />
+      <AlertaPorteo f={f} reg={baseP.reg} cargada={baseP.cargada && !baseP.vacia} />
       <DocsCamion documentos={f.documentos} onChange={(v) => set("documentos", v)} />
       {SECCIONES.map(([s]) => <SiNoGrupo key={s} titulo={s} respuestas={f.respuestas} onChange={(v) => set("respuestas", v)} />)}
       <CierreCamion f={f} set={set} />
