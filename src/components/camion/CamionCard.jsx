@@ -3,6 +3,7 @@ import { ChevronDown, Download, Eye, Loader2, Truck } from "lucide-react";
 import { toast } from "@/components/ui/use-toast";
 import { esHallazgo, descargarPdfCamion } from "@/lib/camiones";
 import CamionVistaPrevia from "@/components/camion/CamionVistaPrevia";
+import EvidenciaConductor from "@/components/camion/EvidenciaConductor";
 
 // Un checklist registrado, con sus hallazgos desplegables y su PDF.
 // destacado: viene del enlace del correo; se abre desplegado y se marca.
@@ -41,6 +42,7 @@ export default function CamionCard({ c, destacado = false }) {
           {vencidos.map((d) => <div key={d.item} className="text-[#9b2c1f]">Documento vencido: {d.item}</div>)}
           {na.length > 0 && <div className="text-xs text-[#6b7778]">No aplica: {na.map((r) => r.item).join(", ")}</div>}
           {c.observaciones && <div className="text-[#4b5b70] whitespace-pre-wrap mt-1">{c.observaciones}</div>}
+          <EvidenciaConductor checklistId={c.id} />
           <div className="mt-2 flex flex-col sm:flex-row gap-2">
             <button onClick={() => setPrevia(true)} className="min-h-[44px] px-4 rounded-md bg-[#16386a] text-white hover:bg-[#0f2340] text-sm font-medium inline-flex items-center justify-center gap-2">
               <Eye className="w-4 h-4" /> Vista previa
