@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle2, FileStack, FileText, HelpCircle, Image, Lock, PencilLine, ScanSearch, Sparkles, Truck, UserRound, X, Container } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, FileStack, FileText, HandHeart, HelpCircle, Image, Lock, PencilLine, ScanSearch, Sparkles, Truck, UserRound, X, Container } from "lucide-react";
+import { useAuth } from "@/lib/AuthContext";
 
 const CLAVE = "guia_carga_porteo_vista";
+// Mismo logo que muestra la pantalla de inicio ("Desarrollado por").
+const LOGO_EDUSOFTCARE = "https://base44.app/api/apps/6acfba2bbe6123d4e500ba2b/files/mp/public/6acfba2bbe6123d4e500ba2b/c46d5faa55a90ad904a83aeb236f4d9a_edusoftcare-logo.svg";
 
 // Mini ilustración de cada paso (sin imágenes externas, en los colores de la app).
 const Ilustra = {
@@ -49,6 +52,15 @@ const Ilustra = {
       ))}
     </div>
   ),
+  saludo: () => (
+    <div className="relative h-24 flex items-center justify-center">
+      <div className="rounded-xl bg-white border border-[#dcd8fb] shadow-md px-5 py-3 animate-in zoom-in-90 duration-500">
+        <img src={LOGO_EDUSOFTCARE} alt="Edusoftcare" className="h-9 w-auto" />
+      </div>
+      <Sparkles className="absolute top-2 left-[24%] w-4 h-4 text-[#FFB800] animate-pulse" />
+      <Sparkles className="absolute bottom-3 right-[22%] w-5 h-5 text-[#3D2BD9] animate-pulse [animation-delay:400ms]" />
+    </div>
+  ),
 };
 
 const PASOS = [
@@ -56,10 +68,13 @@ const PASOS = [
   { k: "leer", icono: ScanSearch, titulo: "El sistema los lee solo", texto: "Detecta qué documento es, a qué tracto, acoplado o conductor corresponde, y la fecha de vencimiento." },
   { k: "revisar", icono: PencilLine, titulo: "Revisa cada tarjeta", texto: "Confirma de quién es, qué documento es, la patente o el nombre y la fecha. Si algo no se leyó bien, corrígelo ahí mismo." },
   { k: "guardar", icono: CheckCircle2, titulo: "Guarda y la base se arma", texto: "Se crean o actualizan los registros. Lo vencido queda en rojo y el checklist de porteo avisa al instante cuando se escribe esa patente o ese conductor." },
+  { k: "saludo", icono: HandHeart, titulo: "¡Todo listo{nombre}!", texto: "Un saludo del equipo de Edusoftcare. Hicimos esta herramienta para que ahorres tiempo y el porteo esté siempre en regla. ¡Que te sea muy útil!" },
 ];
 
 // Guía flotante para la Jefatura: se abre sola la primera vez y queda un botón «¿Cómo cargo documentos?».
 export default function GuiaCarga({ onIr }) {
+  const { user } = useAuth();
+  const nombre = String(user?.full_name || "").trim().split(/\s+/)[0];
   const [abierta, setAbierta] = useState(false);
   const [paso, setPaso] = useState(0);
   useEffect(() => { if (!localStorage.getItem(CLAVE)) setAbierta(true); }, []);
@@ -80,18 +95,18 @@ export default function GuiaCarga({ onIr }) {
       {abierta && (
         <div role="dialog" aria-label="Guía de carga de documentos"
           className="fixed z-50 inset-x-3 bottom-[84px] md:inset-x-auto md:right-6 md:bottom-6 md:w-[380px] rounded-2xl bg-white border border-[#dde5e4] shadow-2xl shadow-[#0f2340]/25 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-300">
-          <div className="bg-gradient-to-br from-[#16386a] to-[#2a64b8] px-4 pt-3 pb-4 text-white relative">
+          <div className={"bg-gradient-to-br px-4 pt-3 pb-4 text-white relative transition-colors " + (p.k === "saludo" ? "from-[#3D2BD9] to-[#2a64b8]" : "from-[#16386a] to-[#2a64b8]")}>
             <button onClick={cerrar} className="absolute top-2 right-2 p-2 rounded-full hover:bg-white/15" aria-label="Cerrar guía"><X className="w-4 h-4" /></button>
             <div className="font-mono text-[10px] tracking-[.12em] text-[#c9d8ee]">GUÍA · PASO {paso + 1} DE {PASOS.length}</div>
             <div className="mt-1 flex items-center gap-2 pr-8">
               <span className="w-8 h-8 rounded-full bg-white/15 grid place-items-center flex-none"><p.icono className="w-4 h-4" /></span>
-              <span className="font-heading text-lg leading-tight">{p.titulo}</span>
+              <span className="font-heading text-lg leading-tight">{p.titulo.replace("{nombre}", nombre ? `, ${nombre}` : "")}</span>
             </div>
           </div>
-          <div key={paso} className="px-4 pt-3 pb-2 bg-[#f4f7fb] animate-in fade-in slide-in-from-right-3 duration-300"><Dibujo /></div>
+          <div key={paso} className={"px-4 pt-3 pb-2 animate-in " + (p.k === "saludo" ? "bg-[#f5f4ff]" : "bg-[#f4f7fb]") + "  fade-in slide-in-from-right-3 duration-300"><Dibujo /></div>
           <div className="px-4 pt-3 pb-4 flex flex-col gap-3">
             <p key={"t" + paso} className="text-sm text-[#3c4849] leading-relaxed animate-in fade-in duration-300">{p.texto}</p>
-            {ultimo && <p className="text-xs text-[#4b5b70] bg-[#eef4fb] rounded-md px-2.5 py-2 inline-flex items-start gap-1.5"><Lock className="w-3.5 h-3.5 mt-px flex-none" /> Licencias, cédulas y antecedentes solo los ve la Jefatura.</p>}
+            {p.k === "guardar" && <p className="text-xs text-[#4b5b70] bg-[#eef4fb] rounded-md px-2.5 py-2 inline-flex items-start gap-1.5"><Lock className="w-3.5 h-3.5 mt-px flex-none" /> Licencias, cédulas y antecedentes solo los ve la Jefatura.</p>}
             <div className="flex items-center gap-2">
               <div className="flex gap-1.5 mr-auto">
                 {PASOS.map((_, i) => <button key={i} onClick={() => setPaso(i)} aria-label={`Paso ${i + 1}`} className={"h-2 rounded-full transition-all " + (i === paso ? "w-6 bg-[#2a64b8]" : "w-2 bg-[#cdd8e6]")} />)}
