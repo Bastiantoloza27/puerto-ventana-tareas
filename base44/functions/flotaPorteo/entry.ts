@@ -199,6 +199,7 @@ export default async function (req) {
 
     return json({ error: 'Acción no válida' }, 400);
   } catch (error) {
+    console.error('flotaPorteo:', error?.message);
     return json({ error: error.message }, error.message?.startsWith('La patente') || error.message?.startsWith('El RUT') || error.message?.startsWith('Falta') || error.message?.includes('no válida') ? 400 : 500);
   }
 }
