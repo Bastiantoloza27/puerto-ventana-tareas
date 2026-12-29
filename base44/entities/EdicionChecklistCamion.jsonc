@@ -1,0 +1,69 @@
+{
+  "name": "EdicionChecklistCamion",
+  "type": "object",
+  "description": "Registro de cada edici\u00f3n de un checklist de camiones: qui\u00e9n, cu\u00e1ndo y qu\u00e9 cambi\u00f3.",
+  "properties": {
+    "checklist_id": {
+      "type": "string"
+    },
+    "folio": {
+      "type": "string"
+    },
+    "por": {
+      "type": "string",
+      "description": "Nombre de quien edit\u00f3"
+    },
+    "email": {
+      "type": "string"
+    },
+    "en": {
+      "type": "string",
+      "description": "Fecha y hora de la edici\u00f3n (hora de Chile)"
+    },
+    "jefatura": {
+      "type": "boolean",
+      "description": "La edici\u00f3n la hizo la Jefatura"
+    },
+    "cambios": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Resumen de lo que cambi\u00f3"
+    }
+  },
+  "required": [
+    "checklist_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "data.coordinador": true
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
