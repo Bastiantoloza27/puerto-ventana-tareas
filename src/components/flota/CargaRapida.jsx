@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, FileUp, Loader2, Save, Trash2, CheckCircle2, AlertTriangle } from "lucide-react";
+import GuiaCarga from "@/components/flota/GuiaCarga";
 import { flota, subirPrivado, DOCS_VEHICULO, DOCS_CONDUCTOR, ROL, estadoDoc } from "@/lib/flota";
 
 const IN = "min-h-[44px] rounded-md border border-[#cdd4d4] bg-white px-2.5 text-sm text-[#1c2526] w-full";
@@ -55,6 +56,7 @@ export default function CargaRapida({ onClose }) {
 
   return (
     <div className="flex flex-col gap-3 max-w-3xl">
+      <GuiaCarga />
       <button onClick={onClose} className="self-start inline-flex items-center gap-1.5 text-sm text-[#2a64b8] hover:underline"><ArrowLeft className="w-4 h-4" /> Volver a la base</button>
       <h2 className="font-heading text-2xl text-[#16386a]">Carga rápida de documentos</h2>
       <p className="text-sm text-[#4b5b70] -mt-1">Sube permisos de circulación, revisiones técnicas, SOAP, licencias, cédulas o certificados de antecedentes (PDF o foto). El sistema lee cada uno y crea o actualiza el tracto, el acoplado o el conductor. Revisa lo leído antes de guardar.</p>
