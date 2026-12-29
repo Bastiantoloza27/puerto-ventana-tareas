@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 import { txt, json, fechaOk, avisarArea, cargarRegistro, esPropio } from '../../shared/registros.ts';
 import { pdfCamion, nombrePdfCamion } from '../../shared/camionPdf.ts';
+import { cruzarConBase } from '../../shared/flota.ts';
 
 // Checklist de camiones R-001-PEM para porteo (buque a bodega). Se registra a demanda; fecha y hora las fija el servidor.
 const INVERSOS = ['Fugas de aire o líquidos', 'Sobre dimensión'];
@@ -57,6 +58,9 @@ export default async function (req) {
         .map((x: any) => ({ item: txt(x?.item, 120), estado: ['vigente', 'vencido', 'na'].includes(x?.estado) ? x.estado : '', vencimiento: fechaOk(x?.vencimiento) }));
       datos.observaciones = txt(d.observaciones, 4000);
       datos.resultado = ['aprobado', 'rechazado'].includes(d.resultado) ? d.resultado : '';
+      // Base de camiones y conductores: las fechas registradas por la Jefatura mandan sobre lo marcado a mano.
+      const base = await cruzarConBase(sr, datos, d.base || {}).catch((e) => { console.error('Cruce con la base no realizado:', e?.message); return null; });
+      if (base) datos.documentos = base.documentos;
 
       const falta = CAMPOS.filter(([k]) => !datos[k]).map(([, l]) => l);
       if (!datos.respuestas.length || datos.respuestas.some((r: any) => !r.valor)) falta.push('Ítems sin responder');
@@ -78,6 +82,16 @@ export default async function (req) {
         ...datos.respuestas.filter(esHallazgo).map((r: any) => `${r.seccion}: ${r.item} (${r.valor === 'si' ? 'Sí' : 'No'})`),
         ...datos.documentos.filter((x: any) => x.estado === 'vencido').map((x: any) => `Documento vencido: ${x.item}`),
       ];
+      // Evidencia del conductor (licencia, cédula y antecedentes a esta fecha): solo la ve la Jefatura.
+      if (base?.conductor) {
+        const cd = base.conductor;
+        await sr.entities.EvidenciaPorteo.create({
+          checklist_id: item.id, folio: item.folio, conductor_id: cd.id, conductor: cd.nombre, rut: cd.rut || '',
+          licencia: cd.documentos?.licencia || {}, carnet: cd.documentos?.carnet || {}, antecedentes: cd.documentos?.antecedentes || {},
+          registrado_por: item.inspector,
+        }).catch((e) => console.error('Evidencia del conductor no guardada:', e?.message));
+      }
+      if (detalle.length && datos.documentos.some((x: any) => x.estado === 'vencido')) detalle.unshift('ALERTA: incumplimiento para porteo por documentos vencidos');
       // PDF adjunto; si no se pudo generar, la copia sale igual sin él.
       const pdf = await pdfCamion(item).catch((e) => { console.error('PDF no generado:', e?.message); return null; });
       await avisarArea(sr, 'ChecklistCamionRegistrado', {
