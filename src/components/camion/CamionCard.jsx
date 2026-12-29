@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Download, Loader2, Truck } from "lucide-react";
+import { ChevronDown, Download, Eye, Loader2, Truck } from "lucide-react";
 import { toast } from "@/components/ui/use-toast";
 import { esHallazgo, descargarPdfCamion } from "@/lib/camiones";
+import CamionVistaPrevia from "@/components/camion/CamionVistaPrevia";
 
 // Un checklist registrado, con sus hallazgos desplegables y su PDF.
 // destacado: viene del enlace del correo; se abre desplegado y se marca.
 export default function CamionCard({ c, destacado = false }) {
   const [ver, setVer] = useState(destacado);
   const [bajando, setBajando] = useState(false);
+  const [previa, setPrevia] = useState(false);
   const ref = useRef(null);
   useEffect(() => { if (destacado) ref.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }, [destacado]);
   const hall = (c.respuestas || []).filter(esHallazgo);
@@ -39,11 +41,17 @@ export default function CamionCard({ c, destacado = false }) {
           {vencidos.map((d) => <div key={d.item} className="text-[#9b2c1f]">Documento vencido: {d.item}</div>)}
           {na.length > 0 && <div className="text-xs text-[#6b7778]">No aplica: {na.map((r) => r.item).join(", ")}</div>}
           {c.observaciones && <div className="text-[#4b5b70] whitespace-pre-wrap mt-1">{c.observaciones}</div>}
-          <button onClick={pdf} disabled={bajando} className="self-start mt-2 min-h-[44px] px-4 rounded-md border border-[#cdd4d4] bg-white text-[#16386a] hover:border-[#2a64b8] text-sm font-medium inline-flex items-center gap-2 disabled:opacity-60">
-            {bajando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />} Descargar PDF
-          </button>
+          <div className="mt-2 flex flex-col sm:flex-row gap-2">
+            <button onClick={() => setPrevia(true)} className="min-h-[44px] px-4 rounded-md bg-[#16386a] text-white hover:bg-[#0f2340] text-sm font-medium inline-flex items-center justify-center gap-2">
+              <Eye className="w-4 h-4" /> Vista previa
+            </button>
+            <button onClick={pdf} disabled={bajando} className="min-h-[44px] px-4 rounded-md border border-[#cdd4d4] bg-white text-[#16386a] hover:border-[#2a64b8] text-sm font-medium inline-flex items-center justify-center gap-2 disabled:opacity-60">
+              {bajando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />} Descargar PDF
+            </button>
+          </div>
         </div>
       )}
+      {previa && <CamionVistaPrevia c={c} open={previa} onOpenChange={setPrevia} />}
     </div>
   );
 }
