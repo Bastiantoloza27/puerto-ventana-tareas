@@ -11,10 +11,14 @@ import CheqEditor from "@/components/cheq/CheqEditor";
 import CamionForm from "@/components/camion/CamionForm";
 import CamionLista from "@/components/camion/CamionLista";
 import DerrPanel from "@/components/derr/DerrPanel";
+import FlotaPanel from "@/components/flota/FlotaPanel";
+import usePerfil from "@/hooks/usePerfil";
 
 export default function ChequeoEquipos() {
   const { user } = useAuth();
   const panel = user?.role === "admin" || !!user?.coordinador;
+  // Base de camiones y conductores: solo Jefatura la configura (el servidor valida lo mismo).
+  const { isAdmin: jefatura } = usePerfil();
   // Las tres funcionalidades (unidades, checklist de camiones y control de derrames) están abiertas para todo el personal.
   const equipos = true;
   const derrames = true;
@@ -28,19 +32,19 @@ export default function ChequeoEquipos() {
   const [unidadId, setUnidadId] = useState("");
   const [foco, setFoco] = useState(false);
   const q = useQuery({ queryKey: ["cheq", "unidades"], queryFn: () => cheq("unidades"), enabled: equipos });
-  const vistas = [...(equipos ? [["unidades", "Unidades de emergencia"], ["camiones", "Checklist camiones (porteo)"]] : []), ...(derrames ? [["derrames", "Control de derrames y emergencia"]] : [])];
+  const vistas = [...(equipos ? [["unidades", "Unidades de emergencia"], ["camiones", "Checklist camiones (porteo)"], ...(jefatura ? [["base", "Base de camiones y conductores"]] : [])] : []), ...(derrames ? [["derrames", "Control de derrames y emergencia"]] : [])];
   const unidades = q.data?.items || [];
   const unidad = unidades.find((u) => u.id === (unidadId || unidades[0]?.id));
 
   if (camionNuevo) return <CamionForm onClose={() => setCamionNuevo(false)} />;
   if (abierto) return <CheqEditor key={abierto} id={abierto === "nuevo" ? null : abierto} unidad={unidad} onClose={() => setAbierto(null)} />;
 
-  const cabecera = { eyebrow: "PREVENCIÓN DE RIESGOS, SEGURIDAD Y EMERGENCIAS", titulo: "Chequeo de Equipos de Emergencia", texto: vista === "derrames" ? "Fichas de inspección e inventario de los equipos de control de derrames, con copia automática a Prevención de Riesgos." : "Verifica el material de las unidades de emergencia: cantidad presente, estado y hallazgos, con evidencia fotográfica y resumen automático." };
+  const cabecera = { eyebrow: "PREVENCIÓN DE RIESGOS, SEGURIDAD Y EMERGENCIAS", titulo: "Chequeo de Equipos de Emergencia", texto: vista === "base" ? "Tractos, acoplados y conductores con sus documentos. El checklist de porteo los autocompleta por patente o nombre y alerta los documentos vencidos." : vista === "derrames" ? "Fichas de inspección e inventario de los equipos de control de derrames, con copia automática a Prevención de Riesgos." : "Verifica el material de las unidades de emergencia: cantidad presente, estado y hallazgos, con evidencia fotográfica y resumen automático." };
 
   return (
     <div className="flex flex-col gap-4">
       {!foco && <CabeceraModulo {...cabecera}>
-        {vista === "derrames" ? null : vista === "camiones" ? (
+        {vista === "derrames" || vista === "base" ? null : vista === "camiones" ? (
           <button onClick={() => setCamionNuevo(true)} className="min-h-[48px] px-5 rounded-md bg-white text-[#0f2340] hover:bg-[#e3e9f1] text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors">
             <Plus className="w-4 h-4" /> Nuevo checklist de camión
           </button>
@@ -62,7 +66,7 @@ export default function ChequeoEquipos() {
           <button key={v} onClick={() => setVista(v)} className={"flex-none min-h-[44px] md:min-h-[40px] px-3 md:px-4 rounded-md text-[13px] md:text-sm font-medium whitespace-nowrap " + (vista === v ? "bg-[#16386a] text-white" : "text-[#4b5b70] hover:text-[#16386a]")}>{l}</button>
         ))}
       </div>}
-      {vista === "derrames" ? <DerrPanel supervisor={panel} onFoco={setFoco} /> : vista === "camiones" ? <CamionLista abrirId={camionId} /> : <>
+      {vista === "base" && jefatura ? <FlotaPanel onFoco={setFoco} /> : vista === "derrames" ? <DerrPanel supervisor={panel} onFoco={setFoco} /> : vista === "camiones" ? <CamionLista abrirId={camionId} /> : <>
       {unidad && <p className="text-xs text-[#6b7778] px-1">Unidad activa: <span className="font-medium text-[#16386a]">{unidad.nombre}</span> · {unidad.items.length} materiales en {(unidad.items.reduce((s, i) => s.concat(i.ubicacion), []).filter((v, i, a) => a.indexOf(v) === i)).length} ubicaciones</p>}
       {panel ? <CheqPanel onOpen={setAbierto} /> : <CheqLista onOpen={setAbierto} />}
       </>}
