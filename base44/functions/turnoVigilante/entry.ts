@@ -25,7 +25,18 @@ export default async function (req) {
       .map((i) => txt(i.nombre, 120))
       .filter(Boolean);
 
-    if (body.accion === 'lista') return json({ nombres });
+    if (body.accion === 'lista') {
+      // Con fecha y turno, también quién eligió Jefatura para ese turno (si ya eligió).
+      const f = txt(body.fecha, 10);
+      const t = txt(body.turno, 2);
+      let asignado = null;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(f) && ['T1', 'T2', 'T3'].includes(t)) {
+        const rr = await sr.RolVigilante.filter({ fecha: f, turno: t }, { limit: 1 });
+        const rec = (Array.isArray(rr) ? rr : rr?.items || [])[0];
+        asignado = rec?.asignado && nombres.includes(rec.asignado) ? rec.asignado : null;
+      }
+      return json({ nombres, asignado });
+    }
 
     if (body.accion === 'abrir') {
       const vigilante = txt(body.vigilante, 120);
