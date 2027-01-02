@@ -55,7 +55,7 @@ export default function VigMiTurno({ v, fecha, turno }) {
   const entregar = () => { pidiendo.current = ""; setSes(null); };
   const salir = () => { localStorage.removeItem(SES); base44.auth.logout(window.location.origin + "/login"); };
 
-  if (!ses) return <QuienTurno turno={turno} onPick={(vigilante) => setSes({ fecha, turno, vigilante })} />;
+  if (!ses) return <QuienTurno fecha={fecha} turno={turno} onPick={(vigilante) => setSes({ fecha, turno, vigilante })} />;
 
   if (!puesto) return (
     <div className={card + " p-5 flex flex-col gap-4 max-w-2xl"}>
