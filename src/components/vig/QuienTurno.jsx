@@ -1,14 +1,25 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { card, SH } from "@/lib/apr";
+import { sugeridoRol, primerNombre } from "@/lib/rolSeguridad";
+import NombresVig from "@/components/vig/NombresVig";
 
 // Al abrir el turno con la cuenta compartida: quién está de turno. Sin elegir, no se muestran las tareas.
-export default function QuienTurno({ turno, onPick }) {
+// Si Jefatura ya eligió al vigilante se muestra ese; si no, el que corresponde según la rotativa (solo sugerencia).
+export default function QuienTurno({ fecha, turno, onPick }) {
+  const [manual, setManual] = useState(false);
   const { data, isLoading, error, refetch } = useQuery({
-    queryKey: ["vig-nombres"],
-    queryFn: async () => (await base44.functions.invoke("turnoVigilante", { accion: "lista" })).data?.nombres || [],
-    staleTime: 5 * 60 * 1000,
+    queryKey: ["vig-nombres", fecha, turno],
+    queryFn: async () => {
+      const d = (await base44.functions.invoke("turnoVigilante", { accion: "lista", fecha, turno })).data || {};
+      return { nombres: d.nombres || [], asignado: d.asignado || null };
+    },
+    staleTime: 60 * 1000,
   });
+  const nombres = data?.nombres || [];
+  const rol = sugeridoRol(fecha, turno);
+  const propuesto = data?.asignado || (rol && nombres.includes(rol) ? rol : null);
   return (
     <div className={card + " p-5 flex flex-col gap-4 max-w-2xl"}>
       <div className="flex flex-col gap-1">
@@ -22,15 +33,23 @@ export default function QuienTurno({ turno, onPick }) {
           <button onClick={() => refetch()} className="self-start px-4 py-2 rounded-md border border-[#cdd4d4] text-[#1c2526]">Reintentar</button>
         </div>
       )}
-      {data && !data.length && <div className="text-sm text-[#5b6b80]">Aún no hay vigilantes en el equipo. Jefatura los agrega en Usuarios y perfiles.</div>}
-      {data?.length > 0 && (
-        <label className="flex flex-col gap-2">
-          <span className="text-sm font-medium text-[#16386a]">Vigilante de turno</span>
-          <select defaultValue="" onChange={(e) => e.target.value && onPick(e.target.value)} className="min-h-[56px] rounded-lg border-2 border-[#cdd4d4] focus:border-[#2a64b8] px-3 bg-white text-lg text-[#16386a]">
-            <option value="" disabled>Elige tu nombre…</option>
-            {data.map((n) => <option key={n} value={n}>{n}</option>)}
-          </select>
-        </label>
+      {data && !nombres.length && <div className="text-sm text-[#5b6b80]">Aún no hay vigilantes en el equipo. Jefatura los agrega en Usuarios y perfiles.</div>}
+      {nombres.length > 0 && propuesto && !manual && (
+        <div className="flex flex-col gap-3 rounded-lg bg-[#f4f7fc] border border-[#dde5e4] p-4">
+          <span className="text-sm text-[#5b6b80]">{data.asignado ? "Jefatura asignó este turno a" : "Según la rotativa corresponde"}</span>
+          <span className="font-heading text-2xl text-[#16386a]">{propuesto}</span>
+          <div className="grid sm:grid-cols-2 gap-2.5">
+            <button onClick={() => onPick(propuesto)} className="min-h-[56px] rounded-lg bg-[#2a64b8] hover:bg-[#16386a] text-white text-lg font-medium transition-colors">Elegir a {primerNombre(propuesto)}</button>
+            <button onClick={() => setManual(true)} className="min-h-[56px] rounded-lg border-2 border-[#cdd4d4] hover:border-[#2a64b8] bg-white text-lg font-medium text-[#16386a] transition-colors">Elegir manualmente</button>
+          </div>
+        </div>
+      )}
+      {nombres.length > 0 && (!propuesto || manual) && (
+        <div className="flex flex-col gap-2">
+          <span className="text-sm font-medium text-[#16386a]">Toca tu nombre</span>
+          <NombresVig nombres={nombres} onPick={onPick} />
+          {propuesto && <button onClick={() => setManual(false)} className="self-start text-sm text-[#5b6b80] underline">Volver a la sugerencia</button>}
+        </div>
       )}
       <button onClick={() => base44.auth.logout(window.location.origin + "/login")} className="self-start text-sm text-[#5b6b80] underline">Cerrar sesión</button>
     </div>
