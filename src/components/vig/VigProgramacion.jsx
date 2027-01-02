@@ -3,6 +3,7 @@ import { card, chipCls, SH } from "@/lib/apr";
 import { PUESTOS, GRUPOS, tareasPuesto } from "@/lib/vigilantes";
 import ManualesVig from "@/components/vig/ManualesVig";
 import PlanMesVig from "@/components/vig/PlanMesVig";
+import RolTurnoVig from "@/components/vig/RolTurnoVig";
 
 // Programación sencilla: las fijas ya están; Jefatura solo suma tareas manuales.
 export default function VigProgramacion({ v, fecha, turno }) {
@@ -11,6 +12,7 @@ export default function VigProgramacion({ v, fecha, turno }) {
   return (
     <div className="flex flex-wrap gap-5 items-start">
       <div className="flex-[1_1_560px] min-w-0 flex flex-col gap-4">
+        <RolTurnoVig fecha={fecha} turno={turno} />
         <div className={card + " p-4 flex flex-col gap-3"}>
           <span className="font-heading text-xl">Puesto · {SH[turno].name}</span>
           <div className="flex gap-1.5 flex-wrap">{PUESTOS.map(([k, l]) => <button key={k} onClick={() => setPuesto(k)} className={chipCls(puesto === k)}>{l}</button>)}</div>
